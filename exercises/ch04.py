@@ -7,8 +7,8 @@ import re
 def clean(page):
     """Remove comments, scripts and tags. Return the words."""
     # TODO: remove comments and whole script and style blocks first,
-    # with re.S so that '.' matches new lines. A comment that is
-    # never closed runs to the end of the page. Then put a space in
+    # with re.S so that '.' matches new lines. A comment or block
+    # that is never closed runs to the end of the page. Then put a space in
     # place of each tag, and turn every run of white space into one
     # space.
     raise NotImplementedError("step 1")

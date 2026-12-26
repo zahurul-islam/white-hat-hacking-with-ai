@@ -44,6 +44,7 @@ class Breaker:
     def __init__(self, clock, limit=3, rest=60):
         self.clock, self.limit, self.rest = clock, limit, rest
         self.failures, self.opened = 0, None
+        self.testing = False
 
     def call(self, action):
         """Run action, or raise Temporary while it is open."""

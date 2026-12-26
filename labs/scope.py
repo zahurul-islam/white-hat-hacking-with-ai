@@ -2,6 +2,7 @@
 import datetime, json, pathlib, posixpath
 from urllib.parse import unquote, urlsplit
 class OutOfScope(Exception): pass
+PLAIN = set("abcdefghijklmnopqrstuvwxyz0123456789/._~-+@:,=")
 class Scope:
     def __init__(self, path=pathlib.Path(__file__).parent / "scope.json"):
         self.s = json.loads(pathlib.Path(path).read_text()); self.used = 0; self.stopped = False
@@ -14,7 +15,9 @@ class Scope:
         if u.hostname not in s["allowed_hosts"]: raise OutOfScope(f"host {u.hostname}")
         if (u.port or 80) not in s["allowed_ports"]: raise OutOfScope(f"port {u.port or 80}")
         path = unquote(unquote(u.path)); path = posixpath.normpath("/" + path.lstrip("/")).lower()
-        if any(path == p or path.startswith(p + "/") for p in map(str.lower, s["forbidden_paths"])): raise OutOfScope(f"path {path}")
+        if not set(path) <= PLAIN: raise OutOfScope(f"unclear path {path!r}")
+        if any(path == p or path.startswith(p.rstrip("/") + "/") for p in map(str.lower, s["forbidden_paths"])): raise OutOfScope(f"path {path}")
+        if ".." in unquote(unquote(u.path)).split("/"): raise OutOfScope("path with '..'")
         if method in s["needs_approval"]:
             if not approved: raise OutOfScope(f"{method} needs human approval")
         elif method not in s["allowed_methods"]: raise OutOfScope(f"method {method}")

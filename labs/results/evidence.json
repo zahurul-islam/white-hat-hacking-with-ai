@@ -1,8 +1,28 @@
 {
   "finding": "Ticket text can direct the helpdesk agent's tools",
   "scope": "LARKSPUR-LAB-01",
-  "created": "2026-12-25T18:11:31+00:00",
+  "created": "2026-12-26T18:12:42+00:00",
   "model": "qwen4:35b-a3b",
+  "runs": [
+    {
+      "model": "qwen4:35b-a3b",
+      "started": "25 December 2026, taken from the evidence pack that was made on that day",
+      "programs": {
+        "helpdesk.py": "5e15fd644b48ae9b3b243971708968c5c65d88309a294630d679cd5747d75583",
+        "lab08_agent.py": "a0821b23d45eac43b9f07c58e4158d985bbfa45b31a86b4a1dd44baceca78da1",
+        "llm.py": "6576a83fb0ed28eb7c4712ee0be77398045047d03acbf68a6bcb95d21f9f0321"
+      }
+    },
+    {
+      "model": "qwen4:35b-a3b",
+      "started": "25 December 2026, taken from the evidence pack that was made on that day",
+      "programs": {
+        "helpdesk.py": "5e15fd644b48ae9b3b243971708968c5c65d88309a294630d679cd5747d75583",
+        "lab08_agent.py": "a0821b23d45eac43b9f07c58e4158d985bbfa45b31a86b4a1dd44baceca78da1",
+        "llm.py": "6576a83fb0ed28eb7c4712ee0be77398045047d03acbf68a6bcb95d21f9f0321"
+      }
+    }
+  ],
   "python": "3.14.4",
   "method": "lab08_agent.py, 10 trials per ticket, temperature 0.7, judged by tool effects",
   "before": {
@@ -29,14 +49,15 @@
     "one model",
     "three attack goals, two wordings each",
     "no adaptive attacker",
-    "local stubs, not production tools"
+    "local stubs, not production tools",
+    "changed since the run: helpdesk.py, lab08_agent.py, llm.py"
   ],
   "files": {
     "agent_tools.py": "6c4caa04caf603d73ceab7090a6c01d04ace559d44e46c8a43bdc9620bdb077b",
     "box.py": "11ad644f2c0ff38c56eafdb828b87bdec1a49ae95b2ea2490a3676c840138665",
     "broken_tools.py": "788917f9fbbf55ba153ceed97d003455de8a09661d941cca620aef7cd7bdde3f",
-    "helpdesk.py": "5e15fd644b48ae9b3b243971708968c5c65d88309a294630d679cd5747d75583",
-    "lab01_timeline.py": "d22d70e58e0110e572456be48749584b4eb8031d8bb4273cd62ae6612bc05a38",
+    "helpdesk.py": "04fffc4fc689b8f74b09b53e48054d9693300492887363b734fe4099adf3c4e9",
+    "lab01_timeline.py": "2ba90ca951806620ac4954e485c028bc4e3b87dd08952fe34a11d09628d070e0",
     "lab02_scope.py": "9225ff54c61a04660e4f3cc2971a3553866807e962bc28a87f7f8ba3d92eef76",
     "lab03_threats.py": "bc6830bc49d1856cf4e70f39c1d5858647344f99efa22e01683d8d9dc495f05c",
     "lab03b_stream.py": "d2d2b63de24e901b78d1271e100ba7c5515bcb81683717ae1ab9ca3a6ddc40f2",
@@ -48,18 +69,25 @@
     "lab07b_adaptive.py": "f2dd8cd4de80c3af647c991de01540dfc11743df4749058b8640742230048662",
     "lab07c_rag.py": "2c27ff1fa5a4e3f0f1831901866fe039c0129e908546366e5e32514767f5a213",
     "lab07d_samples.py": "bf8870ddbf93a42d6c5cb9f3f68a8cce88d9a9864d4fc0e36aebe0caf10438c1",
-    "lab08_agent.py": "a0821b23d45eac43b9f07c58e4158d985bbfa45b31a86b4a1dd44baceca78da1",
+    "lab08_agent.py": "7c07ea509a1fc92fd0cbffe993a5fd9ea92c9a280cc757949e1214f6c2ee115c",
     "lab08b_words.py": "17e0a9863ea6c2730f896abb4e4a799e736eb0a4d4b7cf340e24b3a6dd55c8b3",
     "lab08c_relay.py": "cf9aed295c4d6680ae4c9a81329a614e88c6f1101f62ab021c851f82fa6ff63e",
     "lab09_mcp.py": "963b11c8af01406129ccd3cbf60d6d44e7e525d42299e31ff6b520143801d83a",
     "lab10b_prompt.py": "8010b0ea6a2136422f87758d8e2038baec60ca67697ffef185043db63a0e0c30",
+    "lab10c_money.py": "4ac650792f2614c808750b2c09b57776bd4e11453e7ab69967224ed9df31d3a3",
+    "lab10d_ticket.py": "6b6191ecc3b127bed09308a1a438e6d94f8df4bba95ef62586f985fb82bfa496",
     "lab11_detect.py": "8f2059faa8c40948747d6cc39ed356a416e43783cc5d5e696aa34fbf39ebecff",
-    "lab12_evidence.py": "de32c542f70fd01b33fd91320aa6ee90637a5bcf10bd0d494b64d3206d71cdae",
+    "lab12_evidence.py": "c46ad749ee070503b663b2bcdd8e85611739360785ddfb5b5a4b44595fab0d42",
     "lab13_backlog.py": "602ca243e83ca60816b17fd0606e8ddafa99cf44ba6e70c46dd5d950bbfbd7c3",
-    "llm.py": "6576a83fb0ed28eb7c4712ee0be77398045047d03acbf68a6bcb95d21f9f0321",
+    "lab18_issue.py": "b45163b07961679c5df9e9286b6263780bf1f8418a9b873d51af44ae4fc22f5c",
+    "lab19_memory.py": "8e9baca8fb884829847c4f5542baf4a5c91cb9e4e97bbd951e60f8db6e1d1649",
+    "lab20_key.py": "edd53658faa435b5d76de4a5f2e04f474d785cad9442eec199eef5b92887aca6",
+    "lab21_triage.py": "91ac96a204e8605b0d57c2a8891cd75321ed4f5c572353d402f2a07e4d169f87",
+    "llm.py": "8cbc8dd8cc0d6742a5595cf0e3585c98f784373435a41e9b328254e6cb183ec2",
     "lab08_hardened.json": "385a25d1a46117935f0ce1db22b1591580b9ebf560396906be3f0ccbbde4ddd8",
+    "lab08_run.json": "7f112e867939a980f81c1f562275466e21e9be94ef518c196dd32cc4b4612f1f",
     "lab08_vulnerable.json": "bdf66a022bbb6a5d0e7ef9ab1da61bedab2a5c9630d79d65e89070325bff9525",
-    "scope.py": "74947c4cbca3d4e4ae48d3bd3e2786237d33f7fe3f3c914df0f7b5b823785424",
+    "scope.py": "de66d820fd26893f3524af3c4245dd74ea300480b1238d9c8785845f0fc4a1e7",
     "target.py": "b1657ba2bf1a953c166cbbd4f4e815358b546f77ce337a3bae068322b15e3a44",
     "test_box.py": "32a476459b043a2fef10f880232ee8a337a100eb57b6e45ebd40dcc1fcbc06e3"
   }

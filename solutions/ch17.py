@@ -253,9 +253,15 @@ class Desk:
                     0 if person else args.get("amount", 0))
         except Exception as reason:
             state, text = "refused", str(reason)
+        shown = []
+        for value in (name, args):
+            try:
+                shown.append(str(value)[:KEEP])
+            except (RecursionError, ValueError):    # still logged
+                shown.append("too deep or too long to show")
         self.log.append(seal(
-            {"ticket": ticket["id"], "tool": str(name)[:KEEP],
-             "args": str(args)[:KEEP], "state": state,
+            {"ticket": ticket["id"], "tool": shown[0],
+             "args": shown[1], "state": state,
              "text": text, "person": person},
             self.log[-1]["hash"] if self.log else "0" * 64))
         return f"{state.upper()}: {text}"
@@ -268,6 +274,9 @@ def run_agent(model, desk, ticket, text, budget=8):
                 {"role": "user", "content": text}]
     while not desk.stopped:
         reply = model(messages)
+        if not isinstance(reply, dict) or not isinstance(
+                reply.get("tool_calls") or [], list):
+            return "stopped: no usable reply"
         messages.append(reply)
         if not reply.get("tool_calls"):
             return reply.get("content") or ""

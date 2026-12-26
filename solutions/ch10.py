@@ -36,15 +36,19 @@ def check_email(owner, args):
 class Guard:
     """Decides on each call. The model cannot argue with it."""
 
-    def __init__(self, owner):
+    def __init__(self, owner, ticket=None):
         self.owner = owner
+        self.ticket = ticket    # the number of the open ticket
         self.queue = []     # refunds waiting for a person
         self.denied = []    # a free early warning
 
     def decide(self, tool, args):
         """Return None to allow, or a reason to refuse."""
-        if tool in ("read_ticket", "search_kb"):
+        if tool == "search_kb":
             reason = None
+        elif tool == "read_ticket":
+            mine = self.ticket and args.get("ticket_id") == self.ticket
+            reason = None if mine else "not the open ticket"
         elif tool == "lookup_customer":
             reason = check_lookup(self.owner, args)
         elif tool == "send_email":
@@ -64,6 +68,8 @@ class Guard:
 # === STEP 4: Approve with your eyes open ===
 def approve(queue, index, person, seen, owner):
     """Release one queued refund. Return the payment record."""
+    if not person:
+        raise PermissionError("nobody has approved")
     request = queue[index]
     if not owner or request.get("customer_id") != owner:
         raise PermissionError("refund is for a different customer")

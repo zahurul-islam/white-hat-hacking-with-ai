@@ -12,6 +12,7 @@ EXAMPLE = {
     "engagement": "LARKSPUR-LAB-01",
     "authorised_by": "Lab owner (you)",
     "valid_until": "2099-12-31",
+    "allowed_schemes": ["http"],
     "allowed_hosts": ["127.0.0.1"],
     "allowed_ports": [8901],
     "allowed_methods": ["GET"],
@@ -33,22 +34,29 @@ def normalise(path):
 def check_address(scope, url):
     """Raise OutOfScope unless scheme, host and port are fine."""
     u = urlsplit(url)
-    if u.scheme != "http" or u.username or u.password:
+    if u.scheme not in scope["allowed_schemes"] or u.username or u.password:
         raise OutOfScope("scheme or credentials in URL")
     if u.hostname not in scope["allowed_hosts"]:
         raise OutOfScope(f"host {u.hostname}")
-    port = u.port or 80
+    port = u.port or (443 if u.scheme == "https" else 80)
     if port not in scope["allowed_ports"]:
         raise OutOfScope(f"port {port}")
 
 
 # === STEP 3: Check the action ===
+PLAIN = set("abcdefghijklmnopqrstuvwxyz0123456789/._~-+@:,=")
+
+
 def check_action(scope, method, url, approved=False):
     """Raise OutOfScope for a forbidden path or method."""
     path = normalise(urlsplit(url).path)
+    if not set(path) <= PLAIN:
+        raise OutOfScope(f"unclear path {path!r}")
     for bad in map(normalise, scope["forbidden_paths"]):
-        if path == bad or path.startswith(bad + "/"):
+        if path == bad or path.startswith(bad.rstrip("/") + "/"):
             raise OutOfScope(f"path {path}")
+    if ".." in unquote(unquote(urlsplit(url).path)).split("/"):
+        raise OutOfScope("path with '..'")
     if method in scope["needs_approval"]:
         if not approved:
             raise OutOfScope(f"{method} needs human approval")

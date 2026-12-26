@@ -123,6 +123,7 @@ class Test(Case):
         now[0] = 61
 
         def slow():
+            now[0] += 500               # longer than the rest
             try:
                 breaker.call(lambda: "second call")
             except self.m.Temporary:

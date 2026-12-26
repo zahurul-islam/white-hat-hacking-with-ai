@@ -183,3 +183,45 @@ You cannot test this by starting two threads and hoping. Most of the time nothin
 The lock covers one program on one computer. If a second computer runs the same agent, it has its own lock and its own notebook, and the limit counts twice. Then the sum and the note belong in a shared database, in one transaction. The lock also makes customers wait for each other. If the shop needs ten seconds for an answer, everybody waits ten seconds. For a small shop that is a fair price.
 
 Code: [`challenges/ch17.py`](../challenges/ch17.py)
+
+## Chapter 18
+
+The function repeats `reveal` until it finds nothing, and it gives up after ten rounds. A text that never becomes quiet is an error and not a text for the model.
+
+AWS describes the reason for the loop. In some languages a character with a large number is stored as a pair of two halves. If hidden characters stand between two lonely halves and are taken out, the halves meet and form a new hidden character. The test builds such a text on purpose.
+
+In Python one round is enough. A Python text consists of whole characters, so two halves stay two halves. But the text may go on to a program in Java or JavaScript, and there they can join. That is why the last line of the test looks at the result and not only at the number of rounds.
+
+What should you do with the lonely halves? They have the category `Cs`, and no honest text contains one. Add this category to `reveal` if your text leaves Python.
+
+Code: [`challenges/ch18.py`](../challenges/ch18.py)
+
+## Chapter 19
+
+In old pickles, the order `GLOBAL` carries the name of the module and the function as its argument. The function collects them, and a reviewer reads `collections.OrderedDict` where step 1 only says `REDUCE`.
+
+The last line of the test shows the limit. Newer pickles build the name on the stack from two texts and then fetch it with `STACK_GLOBAL`, which has no argument. This function returns an empty list for them. To see those names you have to follow the stack, as real scanners do.
+
+A list of forbidden names stays a bad gate. The attacker needs only one function that you forgot, and Python has thousands. The three ways past a scanner that this chapter mentions are examples. Turn the question around: allow the few names that your own files need, and refuse the rest. Better still, ask for a format without names.
+
+Code: [`challenges/ch19.py`](../challenges/ch19.py)
+
+## Chapter 20
+
+Nothing in step 3 has to change. The limit `until<=1000` has the same form as `euros<=50`, and `holds` compares the number with a fact called `until`.
+
+The important part is who supplies that fact. `accept` adds the time itself, after everything that came with the request. So the third test fails for the helper: it sends a time of its own, and the service writes over it. In general, a fact that limits somebody must never come from that somebody.
+
+The last line shows why a missing fact means no. An old service that knows nothing about `until` calls `holds` without a time and refuses. That is uncomfortable, but somebody will notice it. The other way round, an ended pass would work for ever at every old service.
+
+Code: [`challenges/ch20.py`](../challenges/ch20.py)
+
+## Chapter 21
+
+`variants` writes one attack in several forms: in capital letters, with two spaces, with a tab, with a comment in place of the space, and with spaces around it. For a database these forms often mean the same. For a filter that looks for one spelling they are strangers.
+
+`all_forms` turns them into one attack test, so `patch_gate` stays as it is. The test shows the difference. The lazy repair blocks the text from the report and passes with one attack. With all forms it is caught. The strict repair allows only digits and passes both.
+
+The forms fit this one kind of flaw. For the folder flaw in the live program you need others, for example `..\` or a path that starts with a slash. Write the forms before you see the repair. Otherwise you will choose the ones that it already handles.
+
+Code: [`challenges/ch21.py`](../challenges/ch21.py)

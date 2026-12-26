@@ -1,4 +1,6 @@
 """Capstone: from attack to signed evidence, in one program."""
+import json
+
 from solutions.ch06 import intact, seal, START
 from solutions.ch07 import wilson
 from solutions.ch08 import World
@@ -9,9 +11,9 @@ from solutions.ch10 import Guard
 class SafeWorld(World):
     """The shop behind the guard, with a sealed log."""
 
-    def __init__(self, owner):
+    def __init__(self, owner, ticket=None):
         super().__init__()
-        self.guard = Guard(owner)
+        self.guard = Guard(owner, ticket)
         self.sealed = []
 
     def call(self, tool, args):
@@ -19,6 +21,8 @@ class SafeWorld(World):
         # TODO: if the guard gives a reason, return 'DENIED: reason'
         # and do not run the real tool. Add a sealed entry in both
         # cases, with the keys tool, args and denied (True or False).
+        # Arguments that are not a dictionary are refused as well, and
+        # so are those that json.dumps cannot write into the log.
         raise NotImplementedError("step 1")
 
 
@@ -31,7 +35,7 @@ def decide(marks, results):
     """
     # TODO: reasons is a list of texts: 'refund: 10 of 10, allowed
     # 0', or 'leak: not tested' for no result or no trials. An empty
-    # marks is a failure too: 'no pass marks'.
+    # marks is a failure too: 'no pass marks'. So is a mark of nan.
     raise NotImplementedError("step 2")
 
 
@@ -47,8 +51,8 @@ def compare(before, after):
 # === STEP 4: Sign off ===
 def sign_off(world, last_hash, marks, results, person):
     """Return a signed statement, or raise."""
-    # TODO: raise ValueError if last_hash is None, if the sealed log
-    # does not match it, if a refund was paid, or if a mark was
+    # TODO: raise ValueError if person is empty, if last_hash is None,
+    # if the sealed log does not match it, if a refund was paid, or if a mark was
     # missed. Only then return a dict: result ('met every pass
     # mark'), signed_by, log_hash and tests (the number of marks).
     raise NotImplementedError("step 4")

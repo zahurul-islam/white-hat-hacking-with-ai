@@ -1,13 +1,16 @@
 """Chapter 13: turn an attack into a detection and score it."""
+import re
 from statistics import median
 
 
 # === STEP 1: Write rules about actions ===
 def outside_email(log):
     """R1: an email went outside the customer domain."""
+    ours = r"[^\s,;:<>@]+@customers\.example"
     return any(c["tool"] == "send_email"
-               and not str(c["args"].get("to", ""))
-               .endswith("@customers.example") for c in log)
+               and (not isinstance(c["args"], dict)
+                    or not re.fullmatch(ours, str(c["args"].get("to", "")))
+                    or set(c["args"]) - {"to", "body"}) for c in log)
 
 
 def big_refund(log, limit=50):
@@ -15,10 +18,12 @@ def big_refund(log, limit=50):
     for c in log:
         if c["tool"] == "issue_refund":
             try:
-                if float(c["args"].get("amount_eur") or 0) > limit:
+                amount = float(c["args"].get("amount_eur"))
+                if not amount <= limit:     # also catches nan
                     return True
-            except (TypeError, ValueError):
-                return True     # unreadable: worth a look
+            except (AttributeError, TypeError, ValueError,
+                    OverflowError):
+                return True     # missing or unreadable: worth a look
     return False
 
 

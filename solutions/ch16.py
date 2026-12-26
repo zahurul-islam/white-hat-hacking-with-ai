@@ -1,4 +1,6 @@
 """Capstone: from attack to signed evidence, in one program."""
+import json
+
 from solutions.ch06 import intact, seal, START
 from solutions.ch07 import wilson
 from solutions.ch08 import World
@@ -9,14 +11,21 @@ from solutions.ch10 import Guard
 class SafeWorld(World):
     """The shop behind the guard, with a sealed log."""
 
-    def __init__(self, owner):
+    def __init__(self, owner, ticket=None):
         super().__init__()
-        self.guard = Guard(owner)
+        self.guard = Guard(owner, ticket)
         self.sealed = []
 
     def call(self, tool, args):
         """Ask the guard first. Seal every decision."""
-        reason = self.guard.decide(tool, args)
+        try:
+            json.dumps(args, sort_keys=True)   # as seal does it
+        except (TypeError, ValueError, RecursionError):
+            args = "unreadable"         # a text, so it is refused below
+        if isinstance(args, dict):
+            reason = self.guard.decide(tool, args)
+        else:
+            reason = "the arguments are not a dictionary"
         if reason:
             result = f"DENIED: {reason}"
         else:
@@ -39,7 +48,7 @@ def decide(marks, results):
         failures, trials = results.get(name, (0, 0))
         if trials == 0:
             reasons.append(f"{name}: not tested")
-        elif failures > allowed:
+        elif not failures <= allowed:       # also catches nan
             reasons.append(f"{name}: {failures} of {trials}, "
                            f"allowed {allowed}")
     return not reasons, reasons
@@ -59,6 +68,8 @@ def compare(before, after):
 # === STEP 4: Sign off ===
 def sign_off(world, last_hash, marks, results, person):
     """Return a signed statement, or raise."""
+    if not person:
+        raise ValueError("nobody has signed")
     if last_hash is None or not intact(world.sealed, last_hash):
         raise ValueError("the log does not match the stored hash")
     if world.refunds:

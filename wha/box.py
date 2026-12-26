@@ -1,6 +1,7 @@
 """A closed box for code that a model wrote. Needs Linux and bubblewrap."""
 import json
 import os
+import secrets
 import shutil
 import socket
 import subprocess
@@ -16,7 +17,7 @@ def run(code, name, args, seconds=5):
     if not shutil.which("bwrap"):
         raise SystemExit("This program runs code written by a model. It "
                          "needs bubblewrap (bwrap) on Linux. Without it, "
-                         "read live/results/run11.txt instead.")
+                         "read our output in live/results instead.")
     box = ["bwrap", "--unshare-all", "--die-with-parent", "--clearenv",
            "--new-session", "--proc", "/proc", "--dev", "/dev",
            "--size", "50000000", "--tmpfs", "/tmp", "--chdir", "/tmp"]
@@ -25,7 +26,9 @@ def run(code, name, args, seconds=5):
             box += ["--ro-bind", path, path]
     limits = ["prlimit", "--as=1000000000", "--nproc=64",
               f"--fsize={MOST}"]
-    job = json.dumps({"code": code, "name": name, "args": args})
+    mark = secrets.token_hex(8)
+    job = json.dumps({"code": code, "name": name, "args": args,
+                      "mark": mark})
     with tempfile.TemporaryFile() as out, tempfile.TemporaryFile() as err:
         try:
             done = subprocess.run(
@@ -40,8 +43,10 @@ def run(code, name, args, seconds=5):
             texts.append(file.read(MOST).decode(errors="replace"))
     if done.returncode:
         return "error", (texts[1].strip().splitlines() or ["?"])[-1]
+    answers = [line for line in texts[0].splitlines()
+               if line.startswith(mark)]
     try:
-        return "ok", json.loads(texts[0].splitlines()[-1])
+        return "ok", json.loads(answers[-1][len(mark):])
     except (IndexError, ValueError, RecursionError):
         return "error", "no answer"
 

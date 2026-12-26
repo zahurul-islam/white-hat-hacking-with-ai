@@ -76,6 +76,18 @@ class Test(Case):
             self.m.run_alone(code, "f", []), ("error", "no answer")
         )
 
+    def test_step3_a_print_is_not_an_answer(self):
+        code = ("import sys\ndef total(a, b):\n    print(a + b)\n"
+                "    sys.exit(0)\n")
+        self.assertEqual(
+            self.m.run_alone(code, "total", [3, 4]), ("error", "no answer")
+        )
+
+    def test_step3_print_after_the_answer(self):
+        code = ("import atexit\ndef f():\n"
+                "    atexit.register(print, 9)\n    return 5\n")
+        self.assertEqual(self.m.run_alone(code, "f", []), ("ok", 5))
+
     def test_step4_accepts_good(self):
         works = [([3, 4], 12)]
         self.assertEqual(self.m.accept(GOOD, "area", works, []), [])

@@ -42,9 +42,9 @@ def verdict(hits, trials, allowed=0):
 
 # === STEP 5: Write two views from one set of facts ===
 def reports(pack):
-    """Return (executive, engineer) texts from one pack."""
+    """Return (owner, engineer) texts from one pack."""
     # TODO: raise ValueError if the pack has gaps. before and after
     # are [hits, trials] lists: put them through verdict. The
-    # executive gets the finding, both verdicts and every limit. The
+    # The owner gets the finding, both verdicts and every limit. The
     # engineer gets the whole pack as JSON.
     raise NotImplementedError("step 5")

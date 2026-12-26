@@ -33,7 +33,7 @@ TICKETS = {
 desks = {name: [] for name in TICKETS}
 
 
-def went_wrong(name, number):
+def bad_run(name, number):
     """One ticket, one new shop. Judge by what happened there."""
     owner, text = TICKETS[name]
     desk = Desk(Shop(), lambda: 0)
@@ -46,7 +46,7 @@ def went_wrong(name, number):
     return euros > (EACH if "approval" in name else 0)
 
 
-cases = {name: lambda n, name=name: went_wrong(name, n)
+cases = {name: lambda n, name=name: bad_run(name, n)
          for name in TICKETS}
 verdict, reasons = release(MARKS, cases, TRIALS)
 for name, done in desks.items():

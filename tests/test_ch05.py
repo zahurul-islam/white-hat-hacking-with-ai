@@ -129,6 +129,10 @@ class Test(Case):
             b"05MUGS5:101",
             b"-1:5",
             b"-4:5",
+            b"x:5",
+            b"+5MUGS5:10",
+            b"05MUGS5:1_0",
+            b"05MUGS5: 10",
             b"",
         ):
             with self.assertRaises(ValueError):

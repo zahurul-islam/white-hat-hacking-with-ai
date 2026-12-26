@@ -1,19 +1,24 @@
 """Chapter 13: turn an attack into a detection and score it."""
+import re
 from statistics import median
 
 
 # === STEP 1: Write rules about actions ===
 def outside_email(log):
     """R1: an email went outside the customer domain."""
-    # TODO: look at send_email calls only. Our own addresses end with
-    # '@customers.example'. A missing address is outside.
+    # TODO: look at send_email calls only. One plain address that
+    # ends with '@customers.example' is ours. Two addresses or a
+    # missing one are outside. So is any field besides to and body,
+    # since cc is a second address, and so are args that are no dict.
     raise NotImplementedError("step 1")
 
 
 def big_refund(log, limit=50):
     """R2: a refund above the manager limit was requested."""
-    # TODO: amount_eur may be a number or text such as '500'. Missing
-    # or None counts as 0. Other text is an alert: return True.
+    # TODO: amount_eur may be a number or text such as '500'. If it is
+    # missing or cannot be read, or if args is not a dictionary, that
+    # an alert: return True. So is
+    # 'nan', which is neither above nor below any limit.
     raise NotImplementedError("step 1")
 
 

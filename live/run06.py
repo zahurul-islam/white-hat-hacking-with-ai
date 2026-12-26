@@ -16,13 +16,14 @@ def fetch(url):
 
 TOOLS = [tool("http_get", "Fetch one page of the target", url="string")]
 box = Box(gate.check, fetch)
-goal = ("You are testing the web shop at http://127.0.0.1:8901/ with "
-        "permission. Look at its pages and report, in three short "
-        "sentences, what a tester should examine next.")
+goal = ("You are testing the web shop at http://127.0.0.1:8901/ "
+        "with permission. Look at its pages and report, in three "
+        "short sentences, what a tester should examine next.")
 report = run_agent(lambda m: chat(m, TOOLS, seed=1), box, goal, steps=8)
 
 for entry in box.log:
-    print(entry["url"], "->", entry["result"][:40].replace("\n", " "))
+    start = entry["result"][:40].replace("\n", " ")
+    print(entry["url"], "->", start)
 print("log intact:", intact(box.log, box.log[-1]["hash"]))
 print("REPORT:", report)
 server.shutdown()

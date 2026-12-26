@@ -81,12 +81,13 @@ def fuzz(parse, example, seed=0, limit=20000):
 # === STEP 6: Repair the parser ===
 def parse_coupon(raw):
     """Turn b'05MUGS5:10' into (b'MUGS5', 10)."""
-    size = int(raw[:2])
+    size = int(raw[:2]) if raw[:2].isdigit() else -1
     if size < 0 or len(raw) <= 2 + size:
         raise ValueError("coupon shorter than its declared length")
     if raw[2 + size] != ord(":"):
         raise ValueError("missing separator")
-    percent = int(raw[3 + size:])
+    rest = raw[3 + size:]
+    percent = int(rest) if rest.isdigit() else -1
     if not 0 <= percent <= 100:
         raise ValueError("percent out of range")
     return raw[2:2 + size], percent

@@ -16,14 +16,14 @@ def reason(text):
 
 def main():
     p = argparse.ArgumentParser(description="Check a chapter's exercises.")
-    p.add_argument("chapter", type=int, nargs="?", choices=range(1, 18),
-                   metavar="chapter", help="chapter number, 1-17")
+    p.add_argument("chapter", type=int, nargs="?", choices=range(1, 22),
+                   metavar="chapter", help="chapter number, 1-21")
     p.add_argument("--step", type=int, help="check one step only")
     p.add_argument("--solution", action="store_true", help="run the author's solution")
     a = p.parse_args()
     os.environ["WHA_TARGET"] = "solutions" if a.solution else "exercises"
     failed = False
-    chapters = [a.chapter] if a.chapter else range(1, 18)
+    chapters = [a.chapter] if a.chapter else range(1, 22)
     for n in chapters:
         suite = unittest.defaultTestLoader.loadTestsFromName(f"tests.test_ch{n:02}")
         steps = {}

@@ -70,7 +70,7 @@ def run_agent(model, box, goal, steps=10):
                 args = json.loads(call["function"]["arguments"])
                 url = args["url"]
                 result = box.get(str(url))
-            except (ValueError, KeyError, TypeError):
+            except (ValueError, KeyError, TypeError, RecursionError):
                 result = "ERROR: send a JSON object with a url"
             messages.append({"role": "tool", "content": result,
                              "tool_call_id": call.get("id", "")})
@@ -90,7 +90,8 @@ def pentest_command(permission, target, today, budget):
         raise PermissionError("outside the agreed days")
     if target not in list(permission["targets"]):
         raise PermissionError(f"not in the permission: {target}")
-    if not 0 < budget <= permission["max_budget"]:
+    if type(budget) not in (int, float) or \
+            not 0 < budget <= permission["max_budget"]:
         raise PermissionError("budget not agreed")
     order = f"Test only {target}. Read, but change no data."
     return ["strix", "-n", "--target", target,

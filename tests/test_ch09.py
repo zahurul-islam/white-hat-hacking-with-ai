@@ -52,6 +52,8 @@ class Test(Case):
             ["added: pay", "removed: rates"],
         )
         self.assertEqual(self.m.changes(V1, V1), [])
+        self.assertEqual(self.m.changes(V1, [V1[0], *V1]),
+                         [f"twice: {V1[0]['name']}"])
 
     def test_step3_honest_text(self):
         self.assertEqual(self.m.warnings(V1[0]["description"]), [])

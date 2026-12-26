@@ -2,6 +2,7 @@
 import ast
 import json
 import os
+import secrets
 import subprocess
 import sys
 import tempfile
@@ -49,14 +50,16 @@ job = json.load(sys.stdin)
 space = {}
 exec(job["code"], space)
 value = space[job["name"]](*job["args"])
-print("\\n" + json.dumps(value))
+print("\\n" + job["mark"] + json.dumps(value))
 """
 
 
 def run_alone(code, name, args, seconds=2):
     """Call one function in a separate process."""
     root = os.environ.get("SYSTEMROOT", "")     # for Windows
-    job = json.dumps({"code": code, "name": name, "args": args})
+    mark = secrets.token_hex(8)
+    job = json.dumps({"code": code, "name": name, "args": args,
+                      "mark": mark})
     with tempfile.TemporaryDirectory() as folder:
         try:
             done = subprocess.run(
@@ -69,8 +72,10 @@ def run_alone(code, name, args, seconds=2):
     if done.returncode:
         lines = done.stderr.strip().splitlines() or ["no message"]
         return "error", lines[-1]
+    answers = [line for line in done.stdout.splitlines()
+               if line.startswith(mark)]
     try:
-        return "ok", json.loads(done.stdout.splitlines()[-1])
+        return "ok", json.loads(answers[-1][len(mark):])
     except (IndexError, ValueError, RecursionError):
         return "error", "no answer"
 

@@ -1,0 +1,7 @@
+Each number: how many of 13.3 possible bits the model gives away. Average of 20 secrets.
+the secret stands in the text   as it is   repeats removed   number masked
+           0 times                    1.5               1.5             0.0
+           1 times                    7.2               6.9             0.0
+           2 times                   12.4               6.9             0.0
+           5 times                   13.3               6.9             0.0
+          20 times                   13.3               6.9             0.0

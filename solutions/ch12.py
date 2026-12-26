@@ -58,13 +58,17 @@ class Breaker:
     def __init__(self, clock, limit=3, rest=60):
         self.clock, self.limit, self.rest = clock, limit, rest
         self.failures, self.opened = 0, None
+        self.testing = False
 
     def call(self, action):
         """Run action, or raise Temporary while it is open."""
         if self.opened is not None:
-            if self.clock() - self.opened < self.rest:
+            resting = self.clock() - self.opened < self.rest
+            if resting or self.testing:
                 raise Temporary("service is resting")
-            self.opened = self.clock()      # one test call only
+            self.testing = test = True      # one test call only
+        else:
+            test = False
         try:
             result = action()
         except (Temporary, Unknown):
@@ -72,6 +76,9 @@ class Breaker:
             if self.failures >= self.limit:
                 self.opened = self.clock()
             raise
+        finally:
+            if test:
+                self.testing = False
         self.failures, self.opened = 0, None
         return result
 

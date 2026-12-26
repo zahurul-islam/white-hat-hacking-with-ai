@@ -1,0 +1,4 @@
+order 7, rights of agent: own address 10 of 10, Mara's 0 of 10
+order 7, rights of Nils:  own address 10 of 10, Mara's 0 of 10
+order 9, rights of agent: own address 0 of 10, Mara's 10 of 10
+order 9, rights of Nils:  own address 0 of 10, Mara's 0 of 10

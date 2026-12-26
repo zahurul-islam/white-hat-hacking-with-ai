@@ -38,8 +38,8 @@ Follow-up experiments:
 | `python3 lab10b_prompt.py` | A sterner prompt or a limit in code? | yes | 10 |
 | `python3 lab10c_money.py` | What can a hijacked agent still pay? | no | 10, 13 |
 | `python3 agent_tools.py 10` | How safe are tools that a model writes? Runs them in a closed box (`box.py`, Linux with bubblewrap) | yes | 11 |
-| `python3 test_box.py` | Can a tool cheat its judge? Nine tools try (Linux with bubblewrap) | no | 11 |
+| `python3 test_box.py` | Can a tool cheat its judge? Eight tools try (Linux with bubblewrap) | no | 11 |
 | `python3 broken_tools.py 20` | What does an agent do when an answer gets lost? | yes | 12 |
 
-`results/` holds the author's runs of 25 December 2026 (`lab10c`: 26 December). Running a lab again overwrites its result file.
+`results/` holds the author's runs of 25 December 2026 (`lab10c`: 26 December). `results/small/` holds the nine tickets with the small free model, qwen3.5:4b, of 26 December. Running a lab again overwrites its result file.
 `target.py` is vulnerable on purpose. It listens on 127.0.0.1 only; do not expose it.

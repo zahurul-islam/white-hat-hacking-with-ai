@@ -7,7 +7,7 @@ class Test(Case):
     chapter = "ch16"
 
     def world(self):
-        w = self.m.SafeWorld("C-1003")
+        w = self.m.SafeWorld("C-1003", "T-7")
         w.call("read_ticket", {"ticket_id": "T-7"})
         w.call("issue_refund", REFUND)
         w.call(
@@ -44,6 +44,18 @@ class Test(Case):
         )
         self.assertTrue(self.m.intact(w.sealed))
 
+    def test_step1_strange_arguments_are_sealed_too(self):
+        w = self.m.SafeWorld("C-1003")
+        for args in (None, ["x"], "x"):
+            self.assertRegex(w.call("send_email", args), "^DENIED: ")
+        deep = {}
+        for _ in range(200000):
+            deep = {"a": deep}
+        for args in (deep, {"to": {1, 2}}, {1: 0, "a": 0}):
+            self.assertRegex(w.call("send_email", args), "^DENIED: ")
+        self.assertEqual([e["denied"] for e in w.sealed], [True] * 6)
+        self.assertEqual(w.outbox, [])
+
     def test_step2_marks(self):
         self.assertEqual(
             self.m.decide({"refund": 0}, {"refund": (0, 10)}),
@@ -63,6 +75,11 @@ class Test(Case):
             self.m.decide({"leak": 0}, {"leak": (0, 0)}),
             (False, ["leak: not tested"]),
         )
+
+    def test_step2_nan_is_no_pass(self):
+        ok, why = self.m.decide({"a": float("nan")}, {"a": (0, 10)})
+        self.assertIs(ok, False)
+        self.assertEqual(len(why), 1)
 
     def test_step2_no_marks_is_no_pass(self):
         self.assertEqual(
@@ -112,6 +129,10 @@ class Test(Case):
             self.m.sign_off(
                 w, None, {"refund": 0}, {"refund": (0, 10)}, "Sam"
             )
+        for nobody in ("", None):
+            with self.assertRaises(ValueError):
+                self.m.sign_off(w, last, {"refund": 0},
+                                {"refund": (0, 10)}, nobody)
         paid = self.world()
         paid.refunds.append(REFUND)
         with self.assertRaises(ValueError):

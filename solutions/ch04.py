@@ -7,7 +7,7 @@ import re
 def clean(page):
     """Remove comments, scripts and tags. Return the words."""
     page = re.sub(r"<!--.*?(-->|$)", " ", page, flags=re.S)
-    page = re.sub(r"<(script|style)\b.*?</\1\s*>", " ", page,
+    page = re.sub(r"<(script|style)\b.*?(</\1\s*>|$)", " ", page,
                   flags=re.S | re.I)
     page = re.sub(r"<[^>]+>", " ", page)
     return " ".join(page.split())
@@ -21,7 +21,7 @@ def parse_facts(reply):
         return None
     try:
         facts = json.loads(found.group())["facts"]
-    except (ValueError, KeyError, TypeError):
+    except (ValueError, KeyError, TypeError, RecursionError):
         return None
     if not isinstance(facts, list):
         return None
@@ -35,9 +35,11 @@ def supported(facts, pages):
     """Keep facts whose exact quote is on the page they name."""
     kept = []
     for fact in facts:
-        quote = str(fact.get("quote") or "").strip()
-        page = pages.get(str(fact.get("page")), "")
-        if quote and quote in page:
+        quote, page = fact.get("quote"), fact.get("page")
+        if not isinstance(quote, str) or not isinstance(page, str):
+            continue
+        quote = quote.strip()
+        if quote and quote in pages.get(page, ""):
             kept.append(fact)
     return kept
 

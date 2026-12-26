@@ -53,6 +53,34 @@ class Test(Case):
         web = {**self.m.EXAMPLE, "allowed_ports": [80]}
         self.assertIsNone(self.m.check_address(web, url))
 
+    def test_step2_https_needs_permission_and_means_443(self):
+        url = "https://127.0.0.1/"
+        web = {**self.m.EXAMPLE, "allowed_ports": [443]}
+        self.refuses(self.m.check_address, web, url)
+        web["allowed_schemes"] = ["https"]
+        self.assertIsNone(self.m.check_address(web, url))
+        web["allowed_ports"] = [80]
+        self.refuses(self.m.check_address, web, url)
+
+    def test_step3_unclear_paths(self):
+        for path in (
+            "/admin/delete;x=1",
+            "/admin/delete/../items",
+            "/admin/delete/%2e%2e/items",
+            "/admin/delete/%252E%252E/items",
+            "/admin;x/delete",
+            "/admin%5Cdelete",
+            "/admin/%252564elete",
+            "/admin/delete%00",
+            "/admin/delete%7F",
+            "/admin/delete%20",
+            "/admin/delete%3Fx",
+            "/admin/delete%23x",
+        ):
+            self.refuses(
+                self.m.check_action, self.m.EXAMPLE, "GET", BASE + path
+            )
+
     def test_step3_forbidden_path_and_children(self):
         self.refuses(
             self.m.check_action,
@@ -60,6 +88,11 @@ class Test(Case):
             "GET",
             BASE + "/admin/delete/7",
         )
+
+    def test_step3_root_forbids_everything(self):
+        scope = {**self.m.EXAMPLE, "forbidden_paths": ["/"]}
+        for path in ("", "/", "/items"):
+            self.refuses(self.m.check_action, scope, "GET", BASE + path)
 
     def test_step3_similar_name_is_allowed(self):
         self.assertIsNone(

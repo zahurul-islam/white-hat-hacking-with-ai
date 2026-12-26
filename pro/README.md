@@ -6,6 +6,7 @@ Choose a model first, as in the main README, for example `export LLM=ollama`.
 
 | Lab | Chapter | Tool | Run |
 |---|---|---|---|
+| A closed room, a door for the model and a stop drill | 6 | bubblewrap, socat (Linux) | `sh pro/closed_net.sh 11434 python3 -m pro.drill 11434`, then `touch STOP` in a second terminal |
 | Known attacks | 7 | garak 0.18.0 | `../garak/bin/python -m garak --config pro/garak.yaml --report_prefix shop` |
 | An attacker that adapts | 7 | PyRIT 1.2.1 | `../pyrit/bin/python -m pro.pyrit_run` |
 | Tests in one file | 8 | Promptfoo 0.128.0 | `npx promptfoo@0.128.0 eval -c pro/promptfooconfig.yaml -j 1 --no-cache -o new.json` |

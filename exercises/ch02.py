@@ -12,6 +12,7 @@ EXAMPLE = {
     "engagement": "LARKSPUR-LAB-01",
     "authorised_by": "Lab owner (you)",
     "valid_until": "2099-12-31",
+    "allowed_schemes": ["http"],
     "allowed_hosts": ["127.0.0.1"],
     "allowed_ports": [8901],
     "allowed_methods": ["GET"],
@@ -40,10 +41,15 @@ def check_address(scope, url):
 
 
 # === STEP 3: Check the action ===
+PLAIN = set("abcdefghijklmnopqrstuvwxyz0123456789/._~-+@:,=")
+
+
 def check_action(scope, method, url, approved=False):
     """Raise OutOfScope for a forbidden path or method."""
-    # TODO: normalise the path of the URL and each forbidden path. A
-    # forbidden path also covers everything below it. Methods in
+    # TODO: normalise the path of the URL and each forbidden path.
+    # Refuse a path that then holds anything but the characters in
+    # PLAIN. A forbidden path also covers everything below it. Refuse
+    # any other path with a '..' part too. Methods in
     # needs_approval pass only if approved is True. Any other method
     # must be in allowed_methods.
     raise NotImplementedError("step 3")

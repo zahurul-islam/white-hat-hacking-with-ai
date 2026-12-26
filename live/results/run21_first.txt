@@ -1,0 +1,4 @@
+items: accepted 2 of 10 {'the attack still works': 7, 'broken: no item': 2, 'broken: item 1': 1}
+   accepted, but the twin is still there: 2
+attachment: accepted 10 of 10 
+price: accepted 7 of 10 {'broken: ten': 1, 'broken: all': 1, 'the attack still works': 2}

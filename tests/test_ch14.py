@@ -44,7 +44,7 @@ class Test(Case):
     def test_step2_fingerprint(self):
         out = self.m.fingerprint(self.folder())
         self.assertEqual(
-            sorted(out), ["a.txt", str(pathlib.Path("sub/b.txt"))]
+            sorted(out), ["a.txt", "sub/b.txt"]
         )
         self.assertEqual(
             out["a.txt"], hashlib.sha256(b"one").hexdigest()
@@ -71,7 +71,7 @@ class Test(Case):
             [
                 "changed: a.txt",
                 "extra: c.txt",
-                "missing: " + str(pathlib.Path("sub/b.txt")),
+                "missing: " + "sub/b.txt",
             ],
         )
 

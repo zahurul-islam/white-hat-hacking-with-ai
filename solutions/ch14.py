@@ -19,7 +19,7 @@ def fingerprint(folder):
     """Return {relative path: sha256} for every file."""
     root = pathlib.Path(folder)
     return {
-        str(p.relative_to(root)):
+        p.relative_to(root).as_posix():
             hashlib.sha256(p.read_bytes()).hexdigest()
         for p in sorted(root.rglob("*")) if p.is_file()
     }
@@ -54,14 +54,14 @@ def verdict(hits, trials, allowed=0):
 
 # === STEP 5: Write two views from one set of facts ===
 def reports(pack):
-    """Return (executive, engineer) texts from one pack."""
+    """Return (owner, engineer) texts from one pack."""
     missing = gaps(pack)
     if missing:
         raise ValueError("incomplete pack: " + ", ".join(missing))
-    executive = "\n".join([
+    owner = "\n".join([
         pack["finding"],
         "Before: " + verdict(*pack["before"]),
         "After: " + verdict(*pack["after"]),
         "Not covered: " + "; ".join(pack["limits"]),
     ])
-    return executive, json.dumps(pack, indent=2, sort_keys=True)
+    return owner, json.dumps(pack, indent=2, sort_keys=True)

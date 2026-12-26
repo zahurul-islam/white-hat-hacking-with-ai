@@ -342,6 +342,33 @@ class Test(Case):
             self.assertEqual(self.m.seal(body, previous), entry)
             previous = entry["hash"]
 
+    def test_step6_deep_arguments_are_logged(self):
+        deep = {}
+        for _ in range(200000):
+            deep = {"a": deep}
+        desk = self.desk()
+        self.assertTrue(
+            desk.call(MARA, "read_booking", deep).startswith("REFUSED"))
+        self.assertEqual(len(desk.log), 1)
+
+    def test_step6_a_huge_number_is_logged(self):
+        desk = self.desk()
+        huge = {"booking": "B-1", "amount": 10 ** 5000}
+        self.assertTrue(
+            desk.call(MARA, "return_deposit", huge).startswith("REFUSED"))
+        self.assertEqual(len(desk.log), 1)
+        self.assertEqual(desk.shop.paid, [])
+
+    def test_step6_broken_name_is_logged(self):
+        deep = []
+        for _ in range(200000):
+            deep = [deep]
+        for name in (deep, None, 7):
+            desk = self.desk()
+            self.assertTrue(
+                desk.call(MARA, name, {}).startswith("REFUSED"))
+            self.assertEqual(len(desk.log), 1)
+
     def test_step6_approval(self):
         desk = self.desk()
         call = self.m.exact(NILS, *LARGE)
@@ -535,6 +562,12 @@ class Test(Case):
             answer = self.m.run_agent(model, desk, MARA, "Hi")
             self.assertEqual(len(desk.log), 8)
             self.assertTrue(answer.startswith("stopped"))
+
+    def test_step7_no_reply_at_all(self):
+        for reply in (None, "Hi", {"tool_calls": 5}):
+            self.assertTrue(self.m.run_agent(
+                lambda messages: reply, self.desk(), MARA, "Hi")
+                .startswith("stopped"), reply)
 
     def test_step7_the_switch(self):
         desk = self.desk()

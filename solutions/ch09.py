@@ -22,6 +22,8 @@ def changes(approved, current):
     lines += [f"removed: {n}" for n in sorted(set(old) - set(new))]
     lines += [f"edited: {n}" for n in sorted(old.keys() & new.keys())
               if old[n] != new[n]]
+    names = [tool["name"] for tool in current]
+    lines += [f"twice: {n}" for n in sorted(new) if names.count(n) > 1]
     return lines
 
 

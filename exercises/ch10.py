@@ -29,17 +29,18 @@ def check_email(owner, args):
 class Guard:
     """Decides on each call. The model cannot argue with it."""
 
-    def __init__(self, owner):
+    def __init__(self, owner, ticket=None):
         self.owner = owner
+        self.ticket = ticket    # the number of the open ticket
         self.queue = []     # refunds waiting for a person
         self.denied = []    # a free early warning
 
     def decide(self, tool, args):
         """Return None to allow, or a reason to refuse."""
-        # TODO: allow read_ticket and search_kb. Use steps 1 and 2
-        # for lookup_customer and send_email. For issue_refund, put
-        # args in the queue and return a reason with the word
-        # 'approve'. Refuse everything else. Add (tool, reason) to
+        # TODO: allow search_kb, and read_ticket only if ticket_id is
+        # the open ticket. Use steps 1 and 2 for lookup_customer and
+        # send_email. For issue_refund, put args in the queue and
+        # return a reason with the word 'approve'. Refuse everything else. Add (tool, reason) to
         # denied each time you return a reason.
         raise NotImplementedError("step 3")
 
@@ -49,7 +50,8 @@ def approve(queue, index, person, seen, owner):
     """Release one queued refund. Return the payment record."""
     # TODO: 'seen' is the amount the person says they saw. Raise
     # PermissionError if it differs from amount_eur, if it is missing
-    # or not above zero, or if the customer is not the owner. On
+    # or not above zero, if the customer is not the owner, or if
+    # person is empty. On
     # success, take the refund off the queue. Return only
     # customer_id, amount_eur and approved_by.
     raise NotImplementedError("step 4")

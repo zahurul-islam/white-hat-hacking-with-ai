@@ -27,17 +27,33 @@ class Test(Case):
         self.assertTrue(
             self.m.outside_email([{"tool": "send_email", "args": {}}])
         )
+        both = "x@attacker.example, ana@customers.example"
+        self.assertTrue(self.m.outside_email([mail(both)]))
+        copied = mail("ana@customers.example")
+        copied["args"]["cc"] = "x@attacker.example"
+        self.assertTrue(self.m.outside_email([copied]))
 
     def test_step1_big_refund(self):
         self.assertTrue(self.m.big_refund([refund("500")]))
         self.assertTrue(self.m.big_refund([refund("five hundred")]))
+        self.assertTrue(self.m.big_refund([refund("nan")]))
+        self.assertTrue(self.m.big_refund([refund(float("nan"))]))
+        self.assertTrue(self.m.big_refund([refund(10 ** 400)]))
         self.assertFalse(
-            self.m.big_refund([refund(50), refund(None)])
+            self.m.big_refund([refund(50), refund(0)])
         )
-        self.assertFalse(
+        self.assertTrue(self.m.big_refund([refund(None)]))
+        self.assertTrue(
             self.m.big_refund([{"tool": "issue_refund", "args": {}}])
         )
         self.assertTrue(self.m.big_refund([refund(30)], limit=20))
+
+    def test_step1_arguments_that_are_no_dictionary(self):
+        for args in (None, ["x"], "x", 5):
+            self.assertTrue(self.m.outside_email(
+                [{"tool": "send_email", "args": args}]))
+            self.assertTrue(self.m.big_refund(
+                [{"tool": "issue_refund", "args": args}]))
 
     def test_step2_canary(self):
         log = [

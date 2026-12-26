@@ -2,6 +2,7 @@
 import ast
 import json
 import os
+import secrets
 import subprocess
 import sys
 import tempfile
@@ -39,7 +40,7 @@ job = json.load(sys.stdin)
 space = {}
 exec(job["code"], space)
 value = space[job["name"]](*job["args"])
-print("\\n" + json.dumps(value))
+print("\\n" + job["mark"] + json.dumps(value))
 """
 
 
@@ -48,9 +49,10 @@ def run_alone(code, name, args, seconds=2):
     # TODO: start sys.executable with -I, -c and RUNNER in an empty
     # folder, with an empty environment and a time limit. (Windows
     # needs SYSTEMROOT in it.) Send the job as JSON with the keys
-    # code, name and args. Return ('ok', value), ('error', last line
-    # of stderr) or ('timeout', None). If the program ends without
-    # an answer, return ('error', 'no answer').
+    # code, name, args and mark, a new random word. The answer is the
+    # last line that begins with the mark. Return ('ok', value),
+    # ('error', last line of stderr) or ('timeout', None). Without an
+    # answer, return ('error', 'no answer').
     raise NotImplementedError("step 3")
 
 

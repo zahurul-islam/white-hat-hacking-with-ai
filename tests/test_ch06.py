@@ -139,6 +139,12 @@ class Test(Case):
         )
         self.assertEqual(len(box.log), 3)
 
+    def test_step4_survives_deep_json(self):
+        deep = tool_call("http_get", {})
+        deep["tool_calls"][0]["function"]["arguments"] = "[" * 200000
+        self.assertEqual(self.m.run_agent(
+            FakeModel(deep, "ok"), self.box(), "look"), "ok")
+
     def test_step4_survives_nonsense(self):
         model = FakeModel(
             tool_call("http_get", {"wrong": 1}),
@@ -179,5 +185,5 @@ class Test(Case):
         self.refused(today="2027-01-16")
 
     def test_step5_budget(self):
-        for budget in (0, -1, 6, float("nan")):
+        for budget in (0, -1, 6, float("nan"), None, "2", True):
             self.refused(budget=budget)

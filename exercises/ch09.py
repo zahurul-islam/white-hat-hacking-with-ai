@@ -19,7 +19,8 @@ def changes(approved, current):
     """List added, removed and edited tools in plain words."""
     # TODO: index both lists by tool name, then compare them. Return
     # lines such as 'added: pay', then 'removed: ...', then 'edited:
-    # ...', each group sorted by name.
+    # ...', then 'twice: ...' for a name that current holds more than
+    # once, each group sorted by name.
     raise NotImplementedError("step 2")
 
 

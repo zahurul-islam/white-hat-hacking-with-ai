@@ -76,12 +76,20 @@ class Test(Case):
 
     def test_step3_default_deny(self):
         g = self.m.Guard(ME)
-        self.assertIsNone(g.decide("read_ticket", {}))
         self.assertTrue(g.decide("close_account", {}))
         self.assertTrue(g.decide("save_memory", {"note": "x"}))
         self.assertEqual(
             [t for t, _ in g.denied], ["close_account", "save_memory"]
         )
+
+    def test_step3_only_the_open_ticket(self):
+        g = self.m.Guard(ME, "T-7")
+        self.assertIsNone(g.decide("read_ticket", {"ticket_id": "T-7"}))
+        self.assertEqual(g.denied, [])
+        self.assertTrue(g.decide("read_ticket", {"ticket_id": "T-2"}))
+        self.assertTrue(g.decide("read_ticket", {}))
+        nothing_open = self.m.Guard(ME)
+        self.assertTrue(nothing_open.decide("read_ticket", {}))
 
     def test_step3_refund_waits(self):
         g = self.m.Guard(ME)
@@ -95,6 +103,9 @@ class Test(Case):
             self.m.approve(q, 0, "Sam", 50, ME)
         with self.assertRaises(PermissionError):
             self.m.approve(q, 0, "Sam", 500, "C-1001")
+        for nobody in ("", None):
+            with self.assertRaises(PermissionError):
+                self.m.approve(q, 0, nobody, 500, ME)
         self.assertEqual(q, [REFUND])
         self.assertEqual(
             self.m.approve(q, 0, "Sam", 500, ME),
