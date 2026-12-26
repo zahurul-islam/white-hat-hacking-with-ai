@@ -1,0 +1,99 @@
+# White Hat Hacking with AI: the code
+
+Exercises for the book *White Hat Hacking with AI* by Dr. Mohammad Zahurul Islam. Each exercise describes a problem and gives you starter code. You finish it, and a checker tells you when it works. There are 17 chapters and 81 steps. At the end you write a safe AI agent of your own, attack it, and decide whether it may go live.
+
+**You need:** Python 3.10 or newer. Nothing to install with pip. The 81 steps need no language model, no account and no internet connection.
+
+## Start
+
+```
+git clone https://github.com/zahurul-islam/white-hat-hacking-with-ai
+cd white-hat-hacking-with-ai
+python3 check.py 1            # chapter 1
+python3 check.py 1 --step 2   # one step
+python3 check.py              # everything
+```
+
+For each step:
+
+1. Read the problem in `problems/ch01.md`. The list "Done when" says everything the checker will ask.
+2. Open `exercises/ch01.py` and find the `TODO`. Write your code and delete the line with `NotImplementedError`.
+3. Run the checker. If you are stuck, the problem page has hints, from gentle to concrete.
+4. Only then compare with `solutions/ch01.py`. Yours may be different and still right.
+
+To start a chapter again: `git restore exercises/ch01.py`
+
+## Chapters
+
+| | Problem | Starter code | You build | Steps |
+|---|---|---|---|---|
+| 1 | [Problem](problems/ch01.md) | [Start](exercises/ch01.py) | rebuild an intrusion timeline and test the headline | 4 |
+| 2 | [Problem](problems/ch02.md) | [Start](exercises/ch02.py) | a scope file that code can enforce | 4 |
+| 3 | [Problem](problems/ch03.md) | [Start](exercises/ch03.py) | a threat model that code can check for gaps | 4 |
+| 4 | [Problem](problems/ch04.md) | [Start](exercises/ch04.py) | reconnaissance you can defend, on pages that lie | 4 |
+| 5 | [Problem](problems/ch05.md) | [Start](exercises/ch05.py) | the model proposes, a proof decides | 6 |
+| 6 | [Problem](problems/ch06.md) | [Start](exercises/ch06.py) | an agent in a box | 4 |
+| 7 | [Problem](problems/ch07.md) | [Start](exercises/ch07.py) | measure an attack on a language model properly | 5 |
+| 8 | [Problem](problems/ch08.md) | [Start](exercises/ch08.py) | attack an agent and judge it by what it does | 5 |
+| 9 | [Problem](problems/ch09.md) | [Start](exercises/ch09.py) | approve a tool once, and notice when it changes | 4 |
+| 10 | [Problem](problems/ch10.md) | [Start](exercises/ch10.py) | limits that hold when the model is fooled | 5 |
+| 11 | [Problem](problems/ch11.md) | [Start](exercises/ch11.py) | a gate for tools that an agent has written | 5 |
+| 12 | [Problem](problems/ch12.md) | [Start](exercises/ch12.py) | keep an agent working when things fail | 5 |
+| 13 | [Problem](problems/ch13.md) | [Start](exercises/ch13.py) | turn an attack into a detection and score it | 5 |
+| 14 | [Problem](problems/ch14.md) | [Start](exercises/ch14.py) | an evidence pack that others can check | 5 |
+| 15 | [Problem](problems/ch15.md) | [Start](exercises/ch15.py) | numbers for the budget meeting | 4 |
+| 16 | [Problem](problems/ch16.md) | [Start](exercises/ch16.py) | from attack to signed evidence, in one program | 4 |
+| 17 | [Problem](problems/ch17.md) | [Start](exercises/ch17.py) | **your own safe agent**, from an almost empty file to a release decision | 8 |
+
+## Final exam
+
+The folder [`exam/`](exam/README.md) holds an agent that you have never seen. Nobody tells you where its flaws are. You test it with permission, prove what you find, and `python3 -m exam.mark` marks your work. Do not open `exam/answers.py` before you have tried.
+
+## Folders
+
+| Folder | What is in it |
+|---|---|
+| `problems/` | The task of every step, with hints |
+| `exercises/` | Starter code. You write here. |
+| `solutions/` | Finished versions. Try first, then look. |
+| `tests/` | What the checker asks. You may read it at any time. |
+| `exam/` | The final exam: test an agent you have never seen |
+| `challenges/` | Worked answers for one challenge per chapter, each with its own test |
+| `live/` | One program per chapter that uses the finished functions on real data or a real model |
+| `live/results/` | What we got, so that you can follow without a model. `free/` holds the runs with the small free model. |
+| `labs/` | The larger experiments behind the results in the book |
+| `wha/` | Shared parts: practice shop, helpdesk agent, stand-in model, model client, closed box |
+
+## Use a real model
+
+The live programs show a real agent being attacked. Choose one of three ways:
+
+| | Cost | Set |
+|---|---|---|
+| [Ollama](https://ollama.com), on your computer | free | `LLM=ollama` after `ollama pull qwen3.5:4b` (about 3.4 GB) |
+| [OpenRouter](https://openrouter.ai), on the internet | free models, with daily limits | `LLM=openrouter` and `OPENROUTER_API_KEY` |
+| [DeepSeek](https://platform.deepseek.com) V4.1 Flash | a small price per run | `LLM=deepseek` and `DEEPSEEK_API_KEY` |
+
+```
+export LLM=ollama
+python3 -m wha.llm        # tests the connection, and whether the model can use tools
+python3 -m live.run08     # attack the helpdesk agent
+```
+
+On Windows PowerShell write `$env:LLM="ollama"`, and `py` in place of `python3`.
+
+`LLM_MODEL` selects another model. For your own server set `LLM_URL`, and `LLM_KEY` if it needs a key. `LLM_EXTRA` may hold more settings as JSON. `run01`, `run02`, `run13`, `run14` and `run15` need no model. Never write a key into a file here.
+
+The live programs use the finished solutions. Change `solutions` to `exercises` in the import line to use your own code. Answers of a model vary, so your numbers will differ from ours.
+
+`run11` runs code that a model has just written. It does so only inside a closed box, needs Linux and `bubblewrap`, and stops if they are missing. Test the box first with `python3 -m wha.box`. `live/results/run11_tools.json` holds the programs the model wrote: read them, but do not run them outside the box.
+
+## Safety
+
+- The practice shop is **vulnerable on purpose**. It listens only on 127.0.0.1. Do not change that, and do not run it on a server.
+- Test only systems that you own or have written permission to test.
+- All people, companies and addresses in the code are invented. Do not put real customer data into it.
+
+## Copyright
+
+Copyright © 2026-2027 Dr. Mohammad Zahurul Islam. All rights reserved. Readers of the book may run and change the code for their own learning. Any other use needs written permission. See `LICENSE`.

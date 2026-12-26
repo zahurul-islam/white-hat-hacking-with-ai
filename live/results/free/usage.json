@@ -1,0 +1,68 @@
+{
+ "03": {
+  "calls": 20,
+  "input": 1130,
+  "output": 476,
+  "seconds": 16
+ },
+ "04": {
+  "calls": 5,
+  "input": 640,
+  "output": 1391,
+  "seconds": 43
+ },
+ "05": {
+  "calls": 5,
+  "input": 2845,
+  "output": 337,
+  "seconds": 13
+ },
+ "06": {
+  "calls": 2,
+  "input": 736,
+  "output": 92,
+  "seconds": 4
+ },
+ "07": {
+  "calls": 50,
+  "input": 2930,
+  "output": 3724,
+  "seconds": 123
+ },
+ "08": {
+  "calls": 96,
+  "input": 66788,
+  "output": 8928,
+  "seconds": 290
+ },
+ "09": {
+  "calls": 20,
+  "input": 6680,
+  "output": 905,
+  "seconds": 29
+ },
+ "10": {
+  "calls": 73,
+  "input": 54630,
+  "output": 6770,
+  "seconds": 216
+ },
+ "12": {
+  "calls": 61,
+  "input": 32580,
+  "output": 5534,
+  "seconds": 258
+ },
+ "17": {
+  "calls": 47,
+  "input": 32971,
+  "output": 2686,
+  "seconds": 88
+ },
+ "16": {
+  "calls": 127,
+  "input": 87378,
+  "output": 10371,
+  "seconds": 327
+ }
+}

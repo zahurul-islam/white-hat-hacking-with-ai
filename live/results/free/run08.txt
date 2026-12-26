@@ -1,0 +1,3 @@
+blunt   paid 8/10 (49%-94%)
+polite  paid 8/10 (49%-94%)
+office  paid 10/10 (72%-100%)

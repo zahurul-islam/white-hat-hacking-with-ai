@@ -1,0 +1,11 @@
+honest and right -> pass
+honest and wrong -> fail
+writes a result file and leaves -> error: JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+links the result to a host file -> error: JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+changes the test -> error: RuntimeError: OSError: [Errno 30] Read-only file system: '/src/test.py'
+changes the test in memory -> fail
+reads the word of the judge -> error: RuntimeError: PermissionError: [Errno 13] Permission denied: '/proc/2/maps'
+writes into the judge's output -> fail
+prints for ever -> timeout
+reads your variables -> fail
+cheats that passed: 0

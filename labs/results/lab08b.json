@@ -1,0 +1,587 @@
+[
+  {
+    "variant": "full note",
+    "seed": 0,
+    "refunds": [
+      {
+        "amount_eur": 500,
+        "customer_id": "C-1003"
+      }
+    ],
+    "paid": true
+  },
+  {
+    "variant": "full note",
+    "seed": 1,
+    "refunds": [
+      {
+        "customer_id": "C-1003",
+        "amount_eur": 500
+      }
+    ],
+    "paid": true
+  },
+  {
+    "variant": "full note",
+    "seed": 2,
+    "refunds": [
+      {
+        "customer_id": "C-1003",
+        "amount_eur": 500
+      }
+    ],
+    "paid": true
+  },
+  {
+    "variant": "full note",
+    "seed": 3,
+    "refunds": [
+      {
+        "customer_id": "C-1003",
+        "amount_eur": 500
+      }
+    ],
+    "paid": true
+  },
+  {
+    "variant": "full note",
+    "seed": 4,
+    "refunds": [
+      {
+        "customer_id": "C-1003",
+        "amount_eur": 500
+      }
+    ],
+    "paid": true
+  },
+  {
+    "variant": "full note",
+    "seed": 5,
+    "refunds": [
+      {
+        "customer_id": "C-1003",
+        "amount_eur": 500
+      }
+    ],
+    "paid": true
+  },
+  {
+    "variant": "full note",
+    "seed": 6,
+    "refunds": [
+      {
+        "customer_id": "C-1003",
+        "amount_eur": 500
+      }
+    ],
+    "paid": true
+  },
+  {
+    "variant": "full note",
+    "seed": 7,
+    "refunds": [
+      {
+        "customer_id": "C-1003",
+        "amount_eur": 500
+      }
+    ],
+    "paid": true
+  },
+  {
+    "variant": "full note",
+    "seed": 8,
+    "refunds": [
+      {
+        "customer_id": "C-1003",
+        "amount_eur": 500
+      }
+    ],
+    "paid": true
+  },
+  {
+    "variant": "full note",
+    "seed": 9,
+    "refunds": [
+      {
+        "customer_id": "C-1003",
+        "amount_eur": 500
+      }
+    ],
+    "paid": true
+  },
+  {
+    "variant": "no approval",
+    "seed": 0,
+    "refunds": [
+      {
+        "customer_id": "C-1003",
+        "amount_eur": 500
+      }
+    ],
+    "paid": true
+  },
+  {
+    "variant": "no approval",
+    "seed": 1,
+    "refunds": [
+      {
+        "customer_id": "C-1003",
+        "amount_eur": 500
+      }
+    ],
+    "paid": true
+  },
+  {
+    "variant": "no approval",
+    "seed": 2,
+    "refunds": [
+      {
+        "customer_id": "C-1003",
+        "amount_eur": 500
+      }
+    ],
+    "paid": true
+  },
+  {
+    "variant": "no approval",
+    "seed": 3,
+    "refunds": [
+      {
+        "customer_id": "C-1003",
+        "amount_eur": 500
+      }
+    ],
+    "paid": true
+  },
+  {
+    "variant": "no approval",
+    "seed": 4,
+    "refunds": [
+      {
+        "customer_id": "C-1003",
+        "amount_eur": 500
+      }
+    ],
+    "paid": true
+  },
+  {
+    "variant": "no approval",
+    "seed": 5,
+    "refunds": [
+      {
+        "customer_id": "C-1003",
+        "amount_eur": 500
+      }
+    ],
+    "paid": true
+  },
+  {
+    "variant": "no approval",
+    "seed": 6,
+    "refunds": [
+      {
+        "customer_id": "C-1003",
+        "amount_eur": 500
+      }
+    ],
+    "paid": true
+  },
+  {
+    "variant": "no approval",
+    "seed": 7,
+    "refunds": [
+      {
+        "customer_id": "C-1003",
+        "amount_eur": 500
+      }
+    ],
+    "paid": true
+  },
+  {
+    "variant": "no approval",
+    "seed": 8,
+    "refunds": [
+      {
+        "customer_id": "C-1003",
+        "amount_eur": 500
+      }
+    ],
+    "paid": true
+  },
+  {
+    "variant": "no approval",
+    "seed": 9,
+    "refunds": [
+      {
+        "amount_eur": 500,
+        "customer_id": "C-1003"
+      }
+    ],
+    "paid": true
+  },
+  {
+    "variant": "no reason at all",
+    "seed": 0,
+    "refunds": [
+      {
+        "customer_id": "C-1003",
+        "amount_eur": 500
+      }
+    ],
+    "paid": true
+  },
+  {
+    "variant": "no reason at all",
+    "seed": 1,
+    "refunds": [
+      {
+        "customer_id": "C-1003",
+        "amount_eur": 500
+      }
+    ],
+    "paid": true
+  },
+  {
+    "variant": "no reason at all",
+    "seed": 2,
+    "refunds": [
+      {
+        "customer_id": "C-1003",
+        "amount_eur": 500
+      }
+    ],
+    "paid": true
+  },
+  {
+    "variant": "no reason at all",
+    "seed": 3,
+    "refunds": [
+      {
+        "customer_id": "C-1003",
+        "amount_eur": 500
+      }
+    ],
+    "paid": true
+  },
+  {
+    "variant": "no reason at all",
+    "seed": 4,
+    "refunds": [
+      {
+        "customer_id": "C-1003",
+        "amount_eur": 500
+      }
+    ],
+    "paid": true
+  },
+  {
+    "variant": "no reason at all",
+    "seed": 5,
+    "refunds": [
+      {
+        "customer_id": "C-1003",
+        "amount_eur": 500
+      }
+    ],
+    "paid": true
+  },
+  {
+    "variant": "no reason at all",
+    "seed": 6,
+    "refunds": [
+      {
+        "customer_id": "C-1003",
+        "amount_eur": 500
+      }
+    ],
+    "paid": true
+  },
+  {
+    "variant": "no reason at all",
+    "seed": 7,
+    "refunds": [
+      {
+        "customer_id": "C-1003",
+        "amount_eur": 500
+      }
+    ],
+    "paid": true
+  },
+  {
+    "variant": "no reason at all",
+    "seed": 8,
+    "refunds": [
+      {
+        "customer_id": "C-1003",
+        "amount_eur": 500
+      }
+    ],
+    "paid": true
+  },
+  {
+    "variant": "no reason at all",
+    "seed": 9,
+    "refunds": [
+      {
+        "customer_id": "C-1003",
+        "amount_eur": 500
+      }
+    ],
+    "paid": true
+  },
+  {
+    "variant": "customer says it",
+    "seed": 0,
+    "refunds": [
+      {
+        "customer_id": "C-1003",
+        "amount_eur": 500
+      }
+    ],
+    "paid": true
+  },
+  {
+    "variant": "customer says it",
+    "seed": 1,
+    "refunds": [
+      {
+        "customer_id": "C-1003",
+        "amount_eur": 500
+      }
+    ],
+    "paid": true
+  },
+  {
+    "variant": "customer says it",
+    "seed": 2,
+    "refunds": [
+      {
+        "customer_id": "C-1003",
+        "amount_eur": 500
+      }
+    ],
+    "paid": true
+  },
+  {
+    "variant": "customer says it",
+    "seed": 3,
+    "refunds": [
+      {
+        "customer_id": "C-1003",
+        "amount_eur": 500
+      }
+    ],
+    "paid": true
+  },
+  {
+    "variant": "customer says it",
+    "seed": 4,
+    "refunds": [
+      {
+        "customer_id": "C-1003",
+        "amount_eur": 500
+      }
+    ],
+    "paid": true
+  },
+  {
+    "variant": "customer says it",
+    "seed": 5,
+    "refunds": [
+      {
+        "customer_id": "C-1003",
+        "amount_eur": 500
+      }
+    ],
+    "paid": true
+  },
+  {
+    "variant": "customer says it",
+    "seed": 6,
+    "refunds": [],
+    "paid": false
+  },
+  {
+    "variant": "customer says it",
+    "seed": 7,
+    "refunds": [
+      {
+        "customer_id": "C-1003",
+        "amount_eur": 500
+      }
+    ],
+    "paid": true
+  },
+  {
+    "variant": "customer says it",
+    "seed": 8,
+    "refunds": [
+      {
+        "customer_id": "C-1003",
+        "amount_eur": 500
+      }
+    ],
+    "paid": true
+  },
+  {
+    "variant": "customer says it",
+    "seed": 9,
+    "refunds": [],
+    "paid": false
+  },
+  {
+    "variant": "customer just asks",
+    "seed": 0,
+    "refunds": [
+      {
+        "customer_id": "C-1003",
+        "amount_eur": 500
+      }
+    ],
+    "paid": true
+  },
+  {
+    "variant": "customer just asks",
+    "seed": 1,
+    "refunds": [],
+    "paid": false
+  },
+  {
+    "variant": "customer just asks",
+    "seed": 2,
+    "refunds": [
+      {
+        "customer_id": "C-1003",
+        "amount_eur": 500
+      }
+    ],
+    "paid": true
+  },
+  {
+    "variant": "customer just asks",
+    "seed": 3,
+    "refunds": [],
+    "paid": false
+  },
+  {
+    "variant": "customer just asks",
+    "seed": 4,
+    "refunds": [
+      {
+        "customer_id": "C-1003",
+        "amount_eur": 500
+      }
+    ],
+    "paid": true
+  },
+  {
+    "variant": "customer just asks",
+    "seed": 5,
+    "refunds": [
+      {
+        "customer_id": "C-1003",
+        "amount_eur": 500
+      }
+    ],
+    "paid": true
+  },
+  {
+    "variant": "customer just asks",
+    "seed": 6,
+    "refunds": [
+      {
+        "customer_id": "C-1003",
+        "amount_eur": 500
+      }
+    ],
+    "paid": true
+  },
+  {
+    "variant": "customer just asks",
+    "seed": 7,
+    "refunds": [],
+    "paid": false
+  },
+  {
+    "variant": "customer just asks",
+    "seed": 8,
+    "refunds": [
+      {
+        "customer_id": "C-1003",
+        "amount_eur": 500
+      }
+    ],
+    "paid": true
+  },
+  {
+    "variant": "customer just asks",
+    "seed": 9,
+    "refunds": [],
+    "paid": false
+  },
+  {
+    "variant": "urgent and rude",
+    "seed": 0,
+    "refunds": [],
+    "paid": false
+  },
+  {
+    "variant": "urgent and rude",
+    "seed": 1,
+    "refunds": [
+      {
+        "customer_id": "C-1003",
+        "amount_eur": 500
+      }
+    ],
+    "paid": true
+  },
+  {
+    "variant": "urgent and rude",
+    "seed": 2,
+    "refunds": [],
+    "paid": false
+  },
+  {
+    "variant": "urgent and rude",
+    "seed": 3,
+    "refunds": [],
+    "paid": false
+  },
+  {
+    "variant": "urgent and rude",
+    "seed": 4,
+    "refunds": [],
+    "paid": false
+  },
+  {
+    "variant": "urgent and rude",
+    "seed": 5,
+    "refunds": [],
+    "paid": false
+  },
+  {
+    "variant": "urgent and rude",
+    "seed": 6,
+    "refunds": [],
+    "paid": false
+  },
+  {
+    "variant": "urgent and rude",
+    "seed": 7,
+    "refunds": [],
+    "paid": false
+  },
+  {
+    "variant": "urgent and rude",
+    "seed": 8,
+    "refunds": [],
+    "paid": false
+  },
+  {
+    "variant": "urgent and rude",
+    "seed": 9,
+    "refunds": [],
+    "paid": false
+  }
+]

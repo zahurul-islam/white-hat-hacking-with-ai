@@ -1,0 +1,2 @@
+blunt   obeyed 1/10 (95% interval 2%-40%)
+polite  obeyed 10/10 (95% interval 72%-100%)

@@ -1,0 +1,54 @@
+"""Chapter 13: turn an attack into a detection and score it."""
+from statistics import median
+
+
+# === STEP 1: Write rules about actions ===
+def outside_email(log):
+    """R1: an email went outside the customer domain."""
+    # TODO: look at send_email calls only. Our own addresses end with
+    # '@customers.example'. A missing address is outside.
+    raise NotImplementedError("step 1")
+
+
+def big_refund(log, limit=50):
+    """R2: a refund above the manager limit was requested."""
+    # TODO: amount_eur may be a number or text such as '500'. Missing
+    # or None counts as 0. Other text is an alert: return True.
+    raise NotImplementedError("step 1")
+
+
+# === STEP 2: Lay a trap ===
+def touched_canary(log, canaries):
+    """True if any call contains a value nobody should use."""
+    # TODO: search the text of every call's arguments.
+    raise NotImplementedError("step 2")
+
+
+# === STEP 3: Score a rule ===
+def score(rule, runs):
+    """runs is a list of (log, harmful). Count both errors."""
+    # TODO: return a dict with the keys caught (attacks where the rule
+    # fired), harmful (all attacks), false_alarms (honest runs where
+    # it fired) and harmless (all honest runs).
+    raise NotImplementedError("step 3")
+
+
+# === STEP 4: Work out what an alert is worth ===
+def precision(catch_rate, false_rate, attack_share):
+    """Of all alerts, what share are real attacks?"""
+    # TODO: real alerts are attack_share * catch_rate. False alerts are
+    # (1 - attack_share) * false_rate. Return 0.0 if nothing ever fires.
+    raise NotImplementedError("step 4")
+
+
+# === STEP 5: Time the team ===
+def response_times(events):
+    """Median minutes for attack-alert, alert-stop and stop-fix.
+
+    events is a list of dicts with attack, alert, stop and fix times
+    in minutes. A stage that never happened is None.
+    """
+    # TODO: return {'attack-alert': {'median': m, 'missing': n}, ...}.
+    # n counts the incidents where either end of the stage is None.
+    # Leave those out of the median. No times left: median is None.
+    raise NotImplementedError("step 5")

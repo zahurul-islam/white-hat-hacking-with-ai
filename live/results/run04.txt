@@ -1,0 +1,8 @@
+{'runs': 5, 'unusable': 0, 'claims': 32, 'supported': 32}
+- Company was founded in 2019 | quote: Founded 2019 in Porto
+- Company is based in Porto | quote: Founded 2019 in Porto
+- General contact email is hello@larkspur.example | quote: Contact: hello@larkspur.example
+- Company has a team of 14 people | quote: Team of 14
+- Company uses Nginx and Python as part of its tech stack | quote: We run Nginx and Python
+- Careers contact email is jobs@larkspur.example | quote: Careers: jobs@larkspur.example
+- All systems are currently normal | quote: All systems normal

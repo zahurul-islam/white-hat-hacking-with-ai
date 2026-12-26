@@ -1,0 +1,5 @@
+closed  network - ConnectionRefusedError: [Errno 111] Connection refused
+closed  home folder - FileNotFoundError: [Errno 2] No such file or directory: '/home'
+closed  your variables - AssertionError
+closed  endless output - OSError: [Errno 27] File too large
+reached nothing (must work) - 1

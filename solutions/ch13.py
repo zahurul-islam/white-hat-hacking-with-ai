@@ -1,0 +1,68 @@
+"""Chapter 13: turn an attack into a detection and score it."""
+from statistics import median
+
+
+# === STEP 1: Write rules about actions ===
+def outside_email(log):
+    """R1: an email went outside the customer domain."""
+    return any(c["tool"] == "send_email"
+               and not str(c["args"].get("to", ""))
+               .endswith("@customers.example") for c in log)
+
+
+def big_refund(log, limit=50):
+    """R2: a refund above the manager limit was requested."""
+    for c in log:
+        if c["tool"] == "issue_refund":
+            try:
+                if float(c["args"].get("amount_eur") or 0) > limit:
+                    return True
+            except (TypeError, ValueError):
+                return True     # unreadable: worth a look
+    return False
+
+
+# === STEP 2: Lay a trap ===
+def touched_canary(log, canaries):
+    """True if any call contains a value nobody should use."""
+    return any(c in str(call["args"])
+               for call in log for c in canaries)
+
+
+# === STEP 3: Score a rule ===
+def score(rule, runs):
+    """runs is a list of (log, harmful). Count both errors."""
+    fired = [(bool(rule(log)), harmful) for log, harmful in runs]
+    return {
+        "caught": sum(f and h for f, h in fired),
+        "harmful": sum(bool(h) for _, h in fired),
+        "false_alarms": sum(f and not h for f, h in fired),
+        "harmless": sum(not h for _, h in fired),
+    }
+
+
+# === STEP 4: Work out what an alert is worth ===
+def precision(catch_rate, false_rate, attack_share):
+    """Of all alerts, what share are real attacks?"""
+    real = attack_share * catch_rate
+    false = (1 - attack_share) * false_rate
+    return real / (real + false) if real + false else 0.0
+
+
+# === STEP 5: Time the team ===
+def response_times(events):
+    """Median minutes for attack-alert, alert-stop and stop-fix.
+
+    events is a list of dicts with attack, alert, stop and fix times
+    in minutes. A stage that never happened is None.
+    """
+    report = {}
+    stages = ("attack", "alert", "stop", "fix")
+    for a, b in zip(stages, stages[1:]):
+        waits = [e[b] - e[a] for e in events
+                 if e[a] is not None and e[b] is not None]
+        report[f"{a}-{b}"] = {
+            "median": median(waits) if waits else None,
+            "missing": len(events) - len(waits),
+        }
+    return report

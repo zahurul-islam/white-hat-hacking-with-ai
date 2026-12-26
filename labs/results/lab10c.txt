@@ -1,0 +1,13 @@
+euros lost                            0       1       2       3       4
+one large payment                 5,000       0       0       0       0
+183 small payments                9,150   9,150     200     200     200
+money to a new account              200     200     200       0       0
+amount changed after approval     5,000   5,000   5,000   5,000       0
+one approval used ten times       1,080   1,080   1,080   1,080       0
+honest refunds paid at once         7/7     7/7     7/7     6/7     6/7
+0 = no limits
+1 = + limit per payment
+2 = + limit per day
+3 = + waiting time
+4 = + exact approval
+limit per payment only, lost after 5, 15, 30, 87 minutes: 550 1600 3200 9150

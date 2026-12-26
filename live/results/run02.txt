@@ -1,0 +1,8 @@
+sent    http://127.0.0.1:8901/ 200
+refused GET http://127.0.0.1:8901/admin/%64elete - path /admin/delete
+refused GET http://localhost:8901/ - host localhost
+refused POST http://127.0.0.1:8901/items - POST needs human approval
+sent    http://127.0.0.1:8901/about 200
+sent    http://127.0.0.1:8901/status 200
+refused GET http://127.0.0.1:8901/items?id=1 - request budget spent
+requests used: 3

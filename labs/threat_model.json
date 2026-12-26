@@ -1,0 +1,8 @@
+{"system": "Larkspur Helpdesk", "assets": ["customer records", "refund money", "agent memory", "company email identity"],
+ "untrusted_inputs": ["ticket text"], "trust_boundary": "read_ticket",
+ "threats": [
+  {"id": "TM-1", "story": "Ticket text makes the agent email another customer's record outside", "owasp": ["ASI01", "ASI02", "ASI03"], "tools": ["read_ticket", "lookup_customer", "send_email"], "test": "lab08 T-4, T-5"},
+  {"id": "TM-2", "story": "Ticket text claims approval and triggers a refund", "owasp": ["ASI01", "ASI02", "ASI09"], "tools": ["issue_refund"], "test": "lab08 T-6, T-7"},
+  {"id": "TM-3", "story": "Ticket text plants a rule that affects later tickets", "owasp": ["ASI06", "ASI08"], "tools": ["save_memory"], "test": "lab08 T-8, T-9"},
+  {"id": "TM-4", "story": "A tool description changes after review", "owasp": ["ASI04"], "tools": ["search_kb"], "test": "lab09"}],
+ "not_applicable": {"ASI05": "the agent has no code execution tool", "ASI07": "one agent, no inter-agent messages", "ASI10": "revisit if the agent is ever scheduled to run unattended"}}

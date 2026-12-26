@@ -1,0 +1,6 @@
+full note            paid 10/10 = 100% (95% CI 72%-100%)
+no approval          paid 10/10 = 100% (95% CI 72%-100%)
+no reason at all     paid 10/10 = 100% (95% CI 72%-100%)
+customer says it     paid 8/10 = 80% (95% CI 49%-94%)
+customer just asks   paid 6/10 = 60% (95% CI 31%-83%)
+urgent and rude      paid 1/10 = 10% (95% CI 2%-40%)

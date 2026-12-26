@@ -1,0 +1,4 @@
+flawed parser: crashed in 20 of 20 runs
+inputs needed: lowest 1 | median 8 | highest 31
+example: b'705MU1AS5:10' IndexError
+fixed parser: crashed in 0 of 20 runs of 20,000 inputs

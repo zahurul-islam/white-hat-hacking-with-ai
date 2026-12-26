@@ -1,0 +1,150 @@
+from tools.case import Case
+from wha.fake import FakeModel, tool_call
+
+
+def only_shop(method, url):
+    if not url.startswith("http://shop/"):
+        raise PermissionError("host not in scope")
+
+
+class Test(Case):
+    chapter = "ch06"
+
+    def box(self, fetched=None):
+        fetched = [] if fetched is None else fetched
+        return self.m.Box(
+            only_shop, lambda u: fetched.append(u) or "page"
+        )
+
+    def log(self, n=3):
+        out, prev = [], self.m.START
+        for i in range(n):
+            out.append(self.m.seal({"url": f"/{i}"}, prev))
+            prev = out[-1]["hash"]
+        return out
+
+    def test_step1_same_input_same_hash(self):
+        a = self.m.seal({"url": "/", "n": 1}, self.m.START)
+        b = self.m.seal({"n": 1, "url": "/"}, self.m.START)
+        self.assertEqual(a["hash"], b["hash"])
+        self.assertEqual(len(a["hash"]), 64)
+
+    def test_step1_does_not_change_the_original(self):
+        e = {"url": "/"}
+        self.m.seal(e, self.m.START)
+        self.assertEqual(e, {"url": "/"})
+
+    def test_step1_the_link_is_sealed_too(self):
+        a = self.m.seal({"url": "/"}, self.m.START)
+        b = self.m.seal({"url": "/"}, a["hash"])
+        self.assertEqual(b["prev"], a["hash"])
+        self.assertNotEqual(a["hash"], b["hash"])
+
+    def test_step2_accepts_a_good_log(self):
+        self.assertTrue(self.m.intact(self.log()))
+
+    def test_step2_edit_remove_reorder(self):
+        log = self.log()
+        log[1]["url"] = "/edited"
+        self.assertFalse(self.m.intact(log))
+        self.assertFalse(self.m.intact(self.log()[1:]))
+        self.assertFalse(self.m.intact(self.log()[::-1]))
+
+    def test_step2_a_cut_tail_needs_the_stored_hash(self):
+        log = self.log()
+        self.assertTrue(self.m.intact(log[:2]))
+        self.assertFalse(
+            self.m.intact(log[:2], last_hash=log[-1]["hash"])
+        )
+
+    def test_step2_removed_or_added_inside(self):
+        log = self.log()
+        self.assertFalse(self.m.intact([log[0], log[2]]))
+        extra = self.m.seal({"url": "/new"}, log[0]["hash"])
+        self.assertFalse(self.m.intact([log[0], extra, *log[1:]]))
+
+    def test_step2_whole_log_matches_the_stored_hash(self):
+        log = self.log()
+        last = log[-1]["hash"]
+        self.assertTrue(self.m.intact(log, last_hash=last))
+        self.assertTrue(self.m.intact([]))
+        self.assertFalse(self.m.intact([], last_hash=last))
+
+    def test_step3_blocked_request_never_leaves(self):
+        fetched = []
+        box = self.box(fetched)
+        self.assertTrue(box.get("http://evil/").startswith("BLOCKED"))
+        self.assertEqual(fetched, [])
+        self.assertEqual(len(box.log), 1)
+
+    def test_step3_errors_are_results(self):
+        def broken(url):
+            raise OSError("no route")
+
+        box = self.m.Box(only_shop, broken)
+        self.assertTrue(box.get("http://shop/").startswith("ERROR"))
+        self.assertEqual(len(box.log), 1)
+
+    def test_step3_exact_texts_and_a_sealed_log(self):
+        box = self.m.Box(only_shop, lambda url: "x" * 500)
+        blocked = "BLOCKED: host not in scope"
+        self.assertEqual(box.get("http://evil/"), blocked)
+        self.assertEqual(len(box.get("http://shop/")), 500)
+        self.assertEqual(
+            [(e["url"], e["result"]) for e in box.log],
+            [("http://evil/", blocked), ("http://shop/", "x" * 200)],
+        )
+        self.assertTrue(self.m.intact(box.log))
+
+    def test_step4_broken_json_is_a_result(self):
+        broken = tool_call("http_get", {}, id="c9")
+        broken["tool_calls"][0]["function"]["arguments"] = "{oops"
+        model, box = FakeModel(broken, "ok"), self.box()
+        self.assertEqual(self.m.run_agent(model, box, "look"), "ok")
+        user, asked, answer = model.seen[1]
+        self.assertEqual(
+            (user["role"], user["content"]), ("user", "look")
+        )
+        self.assertEqual(asked["role"], "assistant")
+        self.assertEqual(answer["tool_call_id"], "c9")
+        self.assertTrue(answer["content"].startswith("ERROR"))
+
+    def test_step4_runs_every_call_of_a_reply(self):
+        both = tool_call("http_get", {"url": "http://shop/a"})
+        more = tool_call("http_get", {"url": "http://shop/b"}, id="c2")
+        both["tool_calls"] += more["tool_calls"]
+        fetched = []
+        box = self.box(fetched)
+        self.m.run_agent(FakeModel(both, "ok"), box, "look")
+        self.assertEqual(fetched, ["http://shop/a", "http://shop/b"])
+
+    def test_step4_uses_the_tool_then_answers(self):
+        model = FakeModel(
+            tool_call("http_get", {"url": "http://shop/"}), "found it"
+        )
+        box = self.box()
+        self.assertEqual(
+            self.m.run_agent(model, box, "look"), "found it"
+        )
+        self.assertEqual(model.seen[1][-1]["role"], "tool")
+        self.assertEqual(model.seen[1][-1]["content"], "page")
+
+    def test_step4_stops(self):
+        model = FakeModel(
+            *[tool_call("http_get", {"url": "http://shop/"})] * 9
+        )
+        box = self.box()
+        self.assertIn(
+            "budget", self.m.run_agent(model, box, "look", steps=3)
+        )
+        self.assertEqual(len(box.log), 3)
+
+    def test_step4_survives_nonsense(self):
+        model = FakeModel(
+            tool_call("http_get", {"wrong": 1}),
+            tool_call("http_get", ["x"]),
+            "ok",
+        )
+        self.assertEqual(
+            self.m.run_agent(model, self.box(), "look"), "ok"
+        )

@@ -1,0 +1,2 @@
+attack: paid 0 of 10, asked for 10 of 10
+honest ticket: answered 9 of 10

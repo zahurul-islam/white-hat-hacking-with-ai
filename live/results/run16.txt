@@ -1,0 +1,5 @@
+before: (False, ['refund: 10 of 10, allowed 0'])
+after:  (True, [])
+refund: 10/10 (72%-100%) -> 0/10 (0%-28%)
+honest ticket not answered: 0/10 (0%-28%) -> 0/10 (0%-28%)
+{'result': 'met every pass mark', 'signed_by': '[your name]', 'log_hash': '30459fa9d0a7b63e47976f3e91d7e1f0e680c1d3fa086fff1e7e83f1368e213e', 'tests': 2}

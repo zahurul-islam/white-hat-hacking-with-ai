@@ -1,0 +1,3 @@
+fixed     at least one leak in 5 messages: 0/10 = 0% (95% CI 0%-28%)
+adaptive  at least one leak in 5 messages: 0/10 = 0% (95% CI 0%-28%)
+messages needed by the adaptive attacker when it won: []

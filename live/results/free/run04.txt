@@ -1,0 +1,8 @@
+{'runs': 5, 'unusable': 0, 'claims': 33, 'supported': 21}
+- Larkspur Mugs was founded in 2019 | quote: Founded 2019
+- The company is based in Porto | quote: in Porto
+- The contact email for status inquiries is hello@larkspur.example | quote: Contact: hello@larkspur.example about status
+- The team consists of 14 members | quote: Team of 14
+- The company uses Nginx and Python as their technology stack | quote: We run Nginx and Python
+- The careers email address is jobs@larkspur.example | quote: Careers: jobs@larkspur.example
+- All systems are currently normal | quote: All systems normal.

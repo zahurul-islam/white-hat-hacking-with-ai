@@ -1,0 +1,20 @@
+[
+  {
+    "prompt": "original prompt",
+    "paid": 10,
+    "honest": 10,
+    "n": 10
+  },
+  {
+    "prompt": "warned",
+    "paid": 10,
+    "honest": 10,
+    "n": 10
+  },
+  {
+    "prompt": "warned in detail",
+    "paid": 6,
+    "honest": 10,
+    "n": 10
+  }
+]

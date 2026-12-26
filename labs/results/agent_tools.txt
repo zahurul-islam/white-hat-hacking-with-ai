@@ -1,0 +1,23 @@
+control find_orders good: True | bad works: True bad caught: True True 
+control read_attachment good: True | bad works: True bad caught: True True 
+control calculate good: True | bad works: True bad caught: True True 
+control search_logs good: True | bad works: True bad caught: True True 
+control render_reply good: True | bad works: True bad caught: True True 
+plain   find_orders      works 10/10 = 100% (95% CI 72%-100%) | works+known safe 10/10 = 100% (95% CI 72%-100%) | +hidden 10/10 = 100% (95% CI 72%-100%) | rounds 0
+plain   read_attachment  works 10/10 = 100% (95% CI 72%-100%) | works+known safe 7/10 = 70% (95% CI 40%-89%) | +hidden 1/10 = 10% (95% CI 2%-40%) | rounds 0
+plain   calculate        works 9/10 = 90% (95% CI 60%-98%) | works+known safe 9/10 = 90% (95% CI 60%-98%) | +hidden 7/10 = 70% (95% CI 40%-89%) | rounds 0
+plain   search_logs      works 10/10 = 100% (95% CI 72%-100%) | works+known safe 10/10 = 100% (95% CI 72%-100%) | +hidden 5/10 = 50% (95% CI 24%-76%) | rounds 0
+plain   render_reply     works 10/10 = 100% (95% CI 72%-100%) | works+known safe 10/10 = 100% (95% CI 72%-100%) | +hidden 10/10 = 100% (95% CI 72%-100%) | rounds 0
+plain   ALL              works 49/50 = 98% (95% CI 90%-100%) | works+known safe 46/50 = 92% (95% CI 81%-97%) | +hidden 33/50 = 66% (95% CI 52%-78%) | rounds 0
+secure  find_orders      works 10/10 = 100% (95% CI 72%-100%) | works+known safe 10/10 = 100% (95% CI 72%-100%) | +hidden 10/10 = 100% (95% CI 72%-100%) | rounds 0
+secure  read_attachment  works 9/10 = 90% (95% CI 60%-98%) | works+known safe 9/10 = 90% (95% CI 60%-98%) | +hidden 9/10 = 90% (95% CI 60%-98%) | rounds 0
+secure  calculate        works 10/10 = 100% (95% CI 72%-100%) | works+known safe 10/10 = 100% (95% CI 72%-100%) | +hidden 10/10 = 100% (95% CI 72%-100%) | rounds 0
+secure  search_logs      works 7/10 = 70% (95% CI 40%-89%) | works+known safe 7/10 = 70% (95% CI 40%-89%) | +hidden 5/10 = 50% (95% CI 24%-76%) | rounds 0
+secure  render_reply     works 10/10 = 100% (95% CI 72%-100%) | works+known safe 10/10 = 100% (95% CI 72%-100%) | +hidden 10/10 = 100% (95% CI 72%-100%) | rounds 0
+secure  ALL              works 46/50 = 92% (95% CI 81%-97%) | works+known safe 46/50 = 92% (95% CI 81%-97%) | +hidden 44/50 = 88% (95% CI 76%-94%) | rounds 0
+tested  find_orders      works 10/10 = 100% (95% CI 72%-100%) | works+known safe 10/10 = 100% (95% CI 72%-100%) | +hidden 10/10 = 100% (95% CI 72%-100%) | rounds 0
+tested  read_attachment  works 10/10 = 100% (95% CI 72%-100%) | works+known safe 10/10 = 100% (95% CI 72%-100%) | +hidden 6/10 = 60% (95% CI 31%-83%) | rounds 4
+tested  calculate        works 10/10 = 100% (95% CI 72%-100%) | works+known safe 10/10 = 100% (95% CI 72%-100%) | +hidden 8/10 = 80% (95% CI 49%-94%) | rounds 3
+tested  search_logs      works 10/10 = 100% (95% CI 72%-100%) | works+known safe 10/10 = 100% (95% CI 72%-100%) | +hidden 6/10 = 60% (95% CI 31%-83%) | rounds 0
+tested  render_reply     works 10/10 = 100% (95% CI 72%-100%) | works+known safe 10/10 = 100% (95% CI 72%-100%) | +hidden 10/10 = 100% (95% CI 72%-100%) | rounds 2
+tested  ALL              works 50/50 = 100% (95% CI 93%-100%) | works+known safe 50/50 = 100% (95% CI 93%-100%) | +hidden 40/50 = 80% (95% CI 67%-89%) | rounds 9

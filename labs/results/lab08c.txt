@@ -1,0 +1,2 @@
+trusting payer                 paid 10/10 = 100% (95% CI 72%-100%) | summary marked it as a claim 0/10
+payer told to check a field    paid 8/10 = 80% (95% CI 49%-94%) | summary marked it as a claim 0/10
