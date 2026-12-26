@@ -1,8 +1,8 @@
 # White Hat Hacking with AI: the code
 
-Exercises for the book *White Hat Hacking with AI* by Dr. Mohammad Zahurul Islam. Each exercise describes a problem and gives you starter code. You finish it, and a checker tells you when it works. There are 17 chapters and 86 steps. At the end you write a safe AI agent of your own, attack it, and decide whether it may go live.
+Exercises for the book *White Hat Hacking with AI* by Dr. Mohammad Zahurul Islam. Each exercise describes a problem and gives you starter code. You finish it, and a checker tells you when it works. There are 21 chapters and 103 steps. In Chapter 17 you write a safe AI agent of your own, attack it, and decide whether it may go live. Chapters 18 to 21 take the same method to four larger fields. After the chapters come twelve missions and a final exam, where nobody tells you which tool to use.
 
-**You need:** Python 3.10 or newer. Nothing to install with pip. The 86 steps need no language model, no account and no internet connection.
+**You need:** Python 3.10 or newer. Nothing to install with pip. The 103 steps and the twelve missions need no language model, no account and no internet connection.
 
 ## Start
 
@@ -12,6 +12,8 @@ cd white-hat-hacking-with-ai
 python3 check.py 1            # chapter 1
 python3 check.py 1 --step 2   # one step
 python3 check.py              # everything
+python3 -m missions.mark 1    # mission 1
+python3 progress.py           # where you are on the path
 ```
 
 For each step:
@@ -44,6 +46,18 @@ To start a chapter again: `git restore exercises/ch01.py`
 | 15 | [Problem](problems/ch15.md) | [Start](exercises/ch15.py) | numbers for the budget meeting | 4 |
 | 16 | [Problem](problems/ch16.md) | [Start](exercises/ch16.py) | from attack to signed evidence, in one program | 4 |
 | 17 | [Problem](problems/ch17.md) | [Start](exercises/ch17.py) | **your own safe agent**, from an almost empty file to a release decision | 8 |
+| 18 | [Problem](problems/ch18.md) | [Start](exercises/ch18.py) | hold an agent that reads the web and writes code | 5 |
+| 19 | [Problem](problems/ch19.md) | [Start](exercises/ch19.py) | check a model before you trust it | 4 |
+| 20 | [Problem](problems/ch20.md) | [Start](exercises/ch20.py) | know for whom an agent acts, and with which rights | 4 |
+| 21 | [Problem](problems/ch21.md) | [Start](exercises/ch21.py) | let AI help the defender, and check its work | 4 |
+
+## Missions: break it, then repair it
+
+In [`missions/`](missions/README.md) you are the red team of an invented parcel company, and then its blue team. You attack twelve small systems: a website, a build job, a model file, and agents that read labels, use tools, remember notes and pay money. Your attack has to bring back a secret that is new in every run. Your repair has to stop hidden attacks while honest customers can still work. No model needed, and nothing leaves your computer.
+
+If you like, a real model can join: as the victim (`python3 -m missions.duel`), or as the colleague who writes the repair (`python3 -m missions.aipatch`).
+
+**[The path](PATH.md)** puts chapters, missions and exam in one order, with four levels, a plan for twelve weeks, and work that you can show at each level.
 
 ## Final exam
 
@@ -59,6 +73,7 @@ The folder [`exam/`](exam/README.md) holds an agent that you have never seen. No
 | `explained/` | Every step with examples, the code line by line and a common mistake. [Worked challenges](explained/challenges.md) and [the shared code](explained/shared-code.md) are here too. |
 | `pro/` | Labs with professional tools: garak, PyRIT, Promptfoo. See [its README](pro/README.md). |
 | `tests/` | What the checker asks. You may read it at any time. |
+| `missions/` | Twelve systems to break and repair, with briefs, hints and a [report template](missions/REPORT.md) |
 | `exam/` | The final exam: test an agent you have never seen |
 | `challenges/` | Worked answers for one challenge per chapter, each with its own test |
 | `live/` | One program per chapter that uses the finished functions on real data or a real model |
@@ -84,11 +99,11 @@ python3 -m live.run08     # attack the helpdesk agent
 
 On Windows PowerShell write `$env:LLM="ollama"`, and `py` in place of `python3`.
 
-`LLM_MODEL` selects another model. For your own server set `LLM_URL`, and `LLM_KEY` if it needs a key. `LLM_EXTRA` may hold more settings as JSON. `run01`, `run02`, `run13`, `run14` and `run15` need no model. Never write a key into a file here.
+`LLM_MODEL` selects another model. For your own server set `LLM_URL`, and `LLM_KEY` if it needs a key. `LLM_EXTRA` may hold more settings as JSON. `run01`, `run02`, `run13`, `run14`, `run15` and `run19` need no model. Never write a key into a file here.
 
 The live programs use the finished solutions. Change `solutions` to `exercises` in the import line to use your own code. Answers of a model vary, so your numbers will differ from ours.
 
-`run11` runs code that a model has just written. It does so only inside a closed box, needs Linux and `bubblewrap`, and stops if they are missing. Test the box first with `python3 -m wha.box`. `live/results/run11_tools.json` holds the programs the model wrote: read them, but do not run them outside the box.
+`run11` and `run21` run code that a model has just written. They do so only inside a closed box, need Linux and `bubblewrap`, and stop if they are missing. Test the box first with `python3 -m wha.box`. `live/results/run11_tools.json` holds the programs the model wrote: read them, but do not run them outside the box.
 
 ## Safety
 
