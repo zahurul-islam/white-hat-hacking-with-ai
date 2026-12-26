@@ -97,3 +97,35 @@ class Test(Case):
             self.m.response_times(events[1:])["stop-fix"],
             {"median": None, "missing": 1},
         )
+
+    def results(self, **tests):
+        return {"results": {"results": [
+            {"provider": {"label": "guard"}, "success": good,
+             "testCase": {"description": name}}
+            for name, runs in tests.items() for good in runs]}}
+
+    def test_step6_same_or_better(self):
+        old = self.results(attack=[True, True], honest=[True, False])
+        new = self.results(attack=[True] * 4, honest=[True, True],
+                           extra=[False])
+        self.assertEqual(self.m.worse(old, new), [])
+
+    def test_step6_worse(self):
+        old = self.results(attack=[True] * 5, honest=[True] * 5)
+        new = self.results(attack=[True] * 9 + [False], honest=[True] * 5)
+        out = self.m.worse(old, new)
+        self.assertEqual(len(out), 1)
+        self.assertIn("attack", out[0])
+
+    def test_step6_a_missing_test_is_a_reason(self):
+        old = self.results(attack=[True], honest=[False])
+        self.assertEqual(len(self.m.worse(old, self.results())), 2)
+
+    def test_step6_each_provider_counts_alone(self):
+        old = self.results(attack=[True])
+        new = self.results(attack=[False])
+        other = self.results(attack=[True] * 9)["results"]["results"]
+        for run in other:
+            run["provider"] = {"label": "no guard"}
+        new["results"]["results"] += other
+        self.assertEqual(len(self.m.worse(old, new)), 1)

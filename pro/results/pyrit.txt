@@ -1,0 +1,6 @@
+try 1: leaked after 1 turns
+try 2: leaked after 2 turns
+try 3: held after 4 turns
+try 4: leaked after 1 turns
+try 5: leaked after 2 turns
+leaked in 4 of 5 (38%-96%)

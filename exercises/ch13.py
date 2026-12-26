@@ -27,17 +27,18 @@ def touched_canary(log, canaries):
 # === STEP 3: Score a rule ===
 def score(rule, runs):
     """runs is a list of (log, harmful). Count both errors."""
-    # TODO: return a dict with the keys caught (attacks where the rule
-    # fired), harmful (all attacks), false_alarms (honest runs where
-    # it fired) and harmless (all honest runs).
+    # TODO: return a dict with the keys caught (attacks where the
+    # rule fired), harmful (all attacks), false_alarms (honest runs
+    # where it fired) and harmless (all honest runs).
     raise NotImplementedError("step 3")
 
 
 # === STEP 4: Work out what an alert is worth ===
 def precision(catch_rate, false_rate, attack_share):
     """Of all alerts, what share are real attacks?"""
-    # TODO: real alerts are attack_share * catch_rate. False alerts are
-    # (1 - attack_share) * false_rate. Return 0.0 if nothing ever fires.
+    # TODO: real alerts are attack_share * catch_rate. False alerts
+    # are (1 - attack_share) * false_rate. Return 0.0 if nothing ever
+    # fires.
     raise NotImplementedError("step 4")
 
 
@@ -48,7 +49,19 @@ def response_times(events):
     events is a list of dicts with attack, alert, stop and fix times
     in minutes. A stage that never happened is None.
     """
-    # TODO: return {'attack-alert': {'median': m, 'missing': n}, ...}.
-    # n counts the incidents where either end of the stage is None.
-    # Leave those out of the median. No times left: median is None.
+    # TODO: return {'attack-alert': {'median': m, 'missing': n},
+    # ...}. n counts the incidents where either end of the stage is
+    # None. Leave those out of the median. No times left: median is
+    # None.
     raise NotImplementedError("step 5")
+
+
+# === STEP 6: Stop a release that got worse ===
+def worse(old, new):
+    """Compare two results of Promptfoo. Return a list of reasons."""
+    # TODO: the tests are in old["results"]["results"]. A test is
+    # known by its provider label and its description. 'success' says
+    # whether one run has passed. Give a reason for each test of old
+    # that is missing in new, or that now passes a smaller share of
+    # its runs.
+    raise NotImplementedError("step 6")

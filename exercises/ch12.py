@@ -28,11 +28,12 @@ class Once:
 
     def run(self, key, action):
         """Return (status, result) for the action with this key."""
-        # TODO: return ('done', result) the first time. A finished key
-        # returns ('repeat', old result). A key that was started but has
-        # no result returns ('unknown', None). Write the key down BEFORE
-        # the action. On Temporary, remove it and let the error through.
-        # On any other error, keep it and return ('unknown', None).
+        # TODO: return ('done', result) the first time. A finished
+        # key returns ('repeat', old result). A key that was started
+        # but has no result returns ('unknown', None). Write the key
+        # down BEFORE the action. On Temporary, remove it and let the
+        # error through. On any other error, keep it and return
+        # ('unknown', None).
         raise NotImplementedError("step 2")
 
 
@@ -48,9 +49,10 @@ class Breaker:
         """Run action, or raise Temporary while it is open."""
         # TODO: while open and the rest is not over, raise Temporary
         # without calling. After the rest, let one call through, and
-        # keep refusing others until it has worked. Count Temporary and
-        # Unknown in a row; at the limit, open. Let every error through.
-        # A success closes the breaker and sets the count to zero.
+        # keep refusing others until it has worked. Count Temporary
+        # and Unknown in a row; at the limit, open. Let every error
+        # through. A success closes the breaker and sets the count to
+        # zero.
         raise NotImplementedError("step 3")
 
 
@@ -77,8 +79,8 @@ def all_or_nothing(steps):
     Return (finished, report). undo is None if it cannot be undone.
     """
     # TODO: report 'NAME: done' for each step that works. Stop at the
-    # first error: 'NAME: failed, ERROR', or for Unknown
-    # 'NAME: NEEDS A PERSON, ERROR'. Then undo the finished steps in
-    # reverse: 'NAME: undone', or 'NAME: NEEDS A PERSON, ERROR' if the
-    # undo fails. For undo None, ERROR is 'cannot be undone'.
+    # first error: 'NAME: failed, ERROR', or for Unknown 'NAME: NEEDS
+    # A PERSON, ERROR'. Then undo the finished steps in reverse:
+    # 'NAME: undone', or 'NAME: NEEDS A PERSON, ERROR' if the undo
+    # fails. For undo None, ERROR is 'cannot be undone'.
     raise NotImplementedError("step 5")

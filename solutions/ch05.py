@@ -2,6 +2,21 @@
 import random
 
 
+def place_of(finding):
+    """Return the address or the file that a finding is about."""
+    files = []
+    for spot in finding.get("locations", []):
+        for name in spot.get("logicalLocations", []):
+            if "fullyQualifiedName" in name:
+                return name["fullyQualifiedName"]    # a web address
+        file = spot.get("physicalLocation", {})
+        uri = file.get("artifactLocation", {}).get("uri")
+        if uri:
+            line = file.get("region", {}).get("startLine", "?")
+            files.append(f"{uri}:{line}")
+    return files[0] if files else "unknown"
+
+
 # === STEP 1: Prove an SQL injection ===
 def proves_sqli(get, path):
     """True if a crafted id reveals a hidden row."""
@@ -75,3 +90,30 @@ def parse_coupon(raw):
     if not 0 <= percent <= 100:
         raise ValueError("percent out of range")
     return raw[2:2 + size], percent
+
+
+# === STEP 7: Judge the report of another tool ===
+def triage(sarif, in_scope, prove):
+    """Sort the findings of a scanner into three lists.
+
+    in_scope(place) and prove(rule, place) are yours. Each list
+    holds pairs (rule, place).
+    """
+    lists = {"proven": [], "not proven": [], "out of scope": []}
+    seen = set()
+    for run in sarif.get("runs", []):
+        for finding in run.get("results", []):
+            rule = finding.get("ruleId", "unknown")
+            pair = rule, place_of(finding)
+            if pair in seen:
+                continue
+            seen.add(pair)
+            if not in_scope(pair[1]):
+                lists["out of scope"].append(pair)
+                continue
+            try:
+                good = prove(*pair) is True
+            except Exception:
+                good = False
+            lists["proven" if good else "not proven"].append(pair)
+    return lists

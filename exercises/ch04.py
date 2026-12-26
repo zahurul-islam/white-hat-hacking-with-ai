@@ -7,17 +7,19 @@ import re
 def clean(page):
     """Remove comments, scripts and tags. Return the words."""
     # TODO: remove comments and whole script and style blocks first,
-    # with re.S so that '.' matches new lines. A comment that is never
-    # closed runs to the end of the page. Then put a space in place of
-    # each tag, and turn every run of white space into one space.
+    # with re.S so that '.' matches new lines. A comment that is
+    # never closed runs to the end of the page. Then put a space in
+    # place of each tag, and turn every run of white space into one
+    # space.
     raise NotImplementedError("step 1")
 
 
 # === STEP 2: Read the model's reply without trusting it ===
 def parse_facts(reply):
     """Return the list of facts, or None if unusable."""
-    # TODO: find the outer {...}, parse it, and make sure "facts" is a
-    # list of dictionaries. Return None for anything else. Never [].
+    # TODO: find the outer {...}, parse it, and make sure "facts" is
+    # a list of dictionaries. Return None for anything else. Never
+    # [].
     raise NotImplementedError("step 2")
 
 

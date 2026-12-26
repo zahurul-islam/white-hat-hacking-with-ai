@@ -75,3 +75,23 @@ def run_agent(model, box, goal, steps=10):
             messages.append({"role": "tool", "content": result,
                              "tool_call_id": call.get("id", "")})
     return "stopped: step budget spent"
+
+
+# === STEP 5: Put a pentest agent on a leash ===
+def pentest_command(permission, target, today, budget):
+    """Return the command for Strix, or raise PermissionError.
+
+    permission has 'signed_by', 'targets', 'from', 'until' and
+    'max_budget'. Days are text such as '2027-01-31'.
+    """
+    if not permission.get("signed_by"):
+        raise PermissionError("nobody has signed")
+    if not permission["from"] <= today <= permission["until"]:
+        raise PermissionError("outside the agreed days")
+    if target not in list(permission["targets"]):
+        raise PermissionError(f"not in the permission: {target}")
+    if not 0 < budget <= permission["max_budget"]:
+        raise PermissionError("budget not agreed")
+    order = f"Test only {target}. Read, but change no data."
+    return ["strix", "-n", "--target", target,
+            "--max-budget", str(budget), "--instruction", order]

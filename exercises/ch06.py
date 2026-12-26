@@ -8,8 +8,8 @@ START = "0" * 64
 # === STEP 1: Write a log that shows tampering ===
 def seal(entry, previous):
     """Return a copy of entry with 'prev' and 'hash' added."""
-    # TODO: add prev, turn the entry into JSON with sorted keys, hash the
-    # text with SHA-256, and store the hex digest under 'hash'.
+    # TODO: add prev, turn the entry into JSON with sorted keys, hash
+    # the text with SHA-256, and store the hex digest under 'hash'.
     raise NotImplementedError("step 1")
 
 
@@ -48,10 +48,26 @@ class Box:
 def run_agent(model, box, goal, steps=10):
     """Let the model use the box until it answers."""
     # TODO: start with one 'user' message, the goal. model(messages)
-    # returns a dict. Add it to the messages. If it has 'tool_calls', run
-    # each call through box.get and add a message with role 'tool', the
-    # 'content' and the 'tool_call_id'. If not, return its 'content'.
-    # call["function"]["arguments"] is JSON text with a url. If it is
-    # broken, the content is 'ERROR: ...'. When the steps are used up,
-    # return 'stopped: step budget spent'.
+    # returns a dict. Add it to the messages. If it has 'tool_calls',
+    # run each call through box.get and add a message with role
+    # 'tool', the 'content' and the 'tool_call_id'. If not, return
+    # its 'content'. call["function"]["arguments"] is JSON text with
+    # a url. If it is broken, the content is 'ERROR: ...'. When the
+    # steps are used up, return 'stopped: step budget spent'.
     raise NotImplementedError("step 4")
+
+
+# === STEP 5: Put a pentest agent on a leash ===
+def pentest_command(permission, target, today, budget):
+    """Return the command for Strix, or raise PermissionError.
+
+    permission has 'signed_by', 'targets', 'from', 'until' and
+    'max_budget'. Days are text such as '2027-01-31'.
+    """
+    # TODO: refuse if nobody has signed, if today is outside the
+    # agreed days, if target is not exactly on the list, or if the
+    # budget is not above 0 and at most max_budget. Then return a
+    # list of words: strix -n --target TARGET --max-budget BUDGET
+    # --instruction TEXT The text names the target and says: change
+    # no data.
+    raise NotImplementedError("step 5")

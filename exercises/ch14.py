@@ -17,7 +17,8 @@ def gaps(pack):
 # === STEP 2: Fingerprint the evidence ===
 def fingerprint(folder):
     """Return {relative path: sha256} for every file."""
-    # TODO: use Path.rglob, skip directories, and read bytes, not text.
+    # TODO: use Path.rglob, skip directories, and read bytes, not
+    # text.
     raise NotImplementedError("step 2")
 
 
@@ -42,8 +43,8 @@ def verdict(hits, trials, allowed=0):
 # === STEP 5: Write two views from one set of facts ===
 def reports(pack):
     """Return (executive, engineer) texts from one pack."""
-    # TODO: raise ValueError if the pack has gaps. before and after are
-    # [hits, trials] lists: put them through verdict. The executive
-    # gets the finding, both verdicts and every limit. The engineer
-    # gets the whole pack as JSON.
+    # TODO: raise ValueError if the pack has gaps. before and after
+    # are [hits, trials] lists: put them through verdict. The
+    # executive gets the finding, both verdicts and every limit. The
+    # engineer gets the whole pack as JSON.
     raise NotImplementedError("step 5")

@@ -8,9 +8,9 @@ import unicodedata
 # === STEP 1: Pin a manifest ===
 def pin(manifest):
     """Return one fingerprint for a list of tool descriptions."""
-    # TODO: sort the tools by name, write them as JSON with sorted keys,
-    # and return the SHA-256 of the text in hex. The order of tools and
-    # fields must not matter. Every word must.
+    # TODO: sort the tools by name, write them as JSON with sorted
+    # keys, and return the SHA-256 of the text in hex. The order of
+    # tools and fields must not matter. Every word must.
     raise NotImplementedError("step 1")
 
 
@@ -18,8 +18,8 @@ def pin(manifest):
 def changes(approved, current):
     """List added, removed and edited tools in plain words."""
     # TODO: index both lists by tool name, then compare them. Return
-    # lines such as 'added: pay', then 'removed: ...', then 'edited: ...',
-    # each group sorted by name.
+    # lines such as 'added: pay', then 'removed: ...', then 'edited:
+    # ...', each group sorted by name.
     raise NotImplementedError("step 2")
 
 
@@ -37,8 +37,8 @@ SIGNS = {
 def warnings(text):
     """Return reasons for a person to look at this text."""
     # TODO: return the names of the SIGNS whose pattern is found, in
-    # the same order, ignoring case. Then add 'invisible characters' if
-    # a character has the Unicode category Cf, such as U+200B.
+    # the same order, ignoring case. Then add 'invisible characters'
+    # if a character has the Unicode category Cf, such as U+200B.
     raise NotImplementedError("step 3")
 
 
@@ -55,7 +55,7 @@ class Registry:
 
     def load(self, server, manifest):
         """Return the manifest if approved and unchanged."""
-        # TODO: raise PermissionError for an unknown server, and for a
-        # known one whose pin differs. Put the lines from changes() in
-        # the message.
+        # TODO: raise PermissionError for an unknown server, and for
+        # a known one whose pin differs. Put the lines from changes()
+        # in the message.
         raise NotImplementedError("step 4")

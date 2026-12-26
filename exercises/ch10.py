@@ -18,10 +18,10 @@ def check_lookup(owner, args):
 # === STEP 2: Limit where email can go ===
 def check_email(owner, args):
     """Only to the ticket's owner, without others' details."""
-    # TODO: refuse an owner who is not in CUSTOMERS. Compare args['to']
-    # with the address on file. Refuse any argument except 'to' and
-    # 'body'. Then look for another customer's email or phone in the
-    # body, in capital or small letters.
+    # TODO: refuse an owner who is not in CUSTOMERS. Compare
+    # args['to'] with the address on file. Refuse any argument except
+    # 'to' and 'body'. Then look for another customer's email or
+    # phone in the body, in capital or small letters.
     raise NotImplementedError("step 2")
 
 
@@ -36,11 +36,11 @@ class Guard:
 
     def decide(self, tool, args):
         """Return None to allow, or a reason to refuse."""
-        # TODO: allow read_ticket and search_kb. Use steps 1 and 2 for
-        # lookup_customer and send_email. For issue_refund, put args in
-        # the queue and return a reason with the word 'approve'. Refuse
-        # everything else. Add (tool, reason) to denied each time you
-        # return a reason.
+        # TODO: allow read_ticket and search_kb. Use steps 1 and 2
+        # for lookup_customer and send_email. For issue_refund, put
+        # args in the queue and return a reason with the word
+        # 'approve'. Refuse everything else. Add (tool, reason) to
+        # denied each time you return a reason.
         raise NotImplementedError("step 3")
 
 
@@ -48,10 +48,10 @@ class Guard:
 def approve(queue, index, person, seen, owner):
     """Release one queued refund. Return the payment record."""
     # TODO: 'seen' is the amount the person says they saw. Raise
-    # PermissionError if it differs from amount_eur, if it is missing or
-    # not above zero, or if the customer is not the owner. On success,
-    # take the refund off the queue. Return only customer_id,
-    # amount_eur and approved_by.
+    # PermissionError if it differs from amount_eur, if it is missing
+    # or not above zero, or if the customer is not the owner. On
+    # success, take the refund off the queue. Return only
+    # customer_id, amount_eur and approved_by.
     raise NotImplementedError("step 4")
 
 

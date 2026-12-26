@@ -14,11 +14,11 @@ DANGER = {"eval", "exec", "compile", "__import__", "os.system",
 def screen(code):
     """List the risky calls in a tool, without running it."""
     # TODO: parse the code. For each call, get its name with
-    # ast.unparse(node.func). Report names in DANGER as 'line 2: eval',
-    # and any shell= whose value is not the word False as
-    # 'line 2: shell=True'. If the code cannot be read, return
-    # ['not valid Python']. Strange code can raise SyntaxError,
-    # ValueError, MemoryError or RecursionError.
+    # ast.unparse(node.func). Report names in DANGER as 'line 2:
+    # eval', and any shell= whose value is not the word False as
+    # 'line 2: shell=True'. If the code cannot be read, return ['not
+    # valid Python']. Strange code can raise SyntaxError, ValueError,
+    # MemoryError or RecursionError.
     raise NotImplementedError("step 1")
 
 
@@ -63,8 +63,8 @@ def accept(code, name, works, attacks, run=run_alone, approved=()):
     """
     # TODO: return the findings of screen() if there are any. Then
     # return 'unapproved package: NAME' for each unknown package.
-    # Only after that run the tool. Report 'wrong answer for ARGS' for
-    # a normal case and 'unsafe with ARGS' for an attack. If safe
+    # Only after that run the tool. Report 'wrong answer for ARGS'
+    # for a normal case and 'unsafe with ARGS' for an attack. If safe
     # itself fails, count that as unsafe.
     raise NotImplementedError("step 4")
 

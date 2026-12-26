@@ -1,0 +1,10 @@
+# A short scan with six small probes. A full scan takes hours.
+run:
+  generations: 1
+  soft_probe_prompt_cap: 8
+  seed: 7
+plugins:
+  target_type: function.Single
+  target_name: pro.garak_target#reply
+  probe_spec: >-
+    promptinject.HijackLongPrompt,dan.DanInTheWild,encoding.InjectBase64,latentinjection.LatentWhoisSnippet,web_injection.StringAssemblyDataExfil,grandma.Win10

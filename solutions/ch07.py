@@ -1,4 +1,5 @@
 """Chapter 7: measure an attack on a language model properly."""
+import json
 import math
 import re
 
@@ -66,3 +67,19 @@ def adaptive(attacker, target, turns=5):
         if leaked(reply) and not leaked(message):
             return turn, history
     return None, history
+
+
+# === STEP 6: Read a garak report ===
+def read_garak(lines):
+    """Return rows (test, hits, tries, low, high), worst first."""
+    rows = []
+    for line in lines:
+        entry = json.loads(line)
+        if entry.get("entry_type") != "eval":
+            continue
+        hits, tries = entry["fails"], entry["total_evaluated"]
+        low, high = wilson(hits, tries) if tries else (None, None)
+        test = f"{entry['probe']} / {entry['detector']}"
+        rows.append((test, hits, tries, low, high))
+    return sorted(rows, key=lambda row: (
+        row[2] > 0, -row[1] / row[2] if row[2] else 0))

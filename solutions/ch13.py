@@ -66,3 +66,27 @@ def response_times(events):
             "missing": len(events) - len(waits),
         }
     return report
+
+
+# === STEP 6: Stop a release that got worse ===
+def worse(old, new):
+    """Compare two results of Promptfoo. Return a list of reasons."""
+    def count(data):
+        table = {}
+        for run in data["results"]["results"]:
+            name = (run["provider"]["label"],
+                    run["testCase"]["description"])
+            passed, total = table.get(name, (0, 0))
+            passed += run["success"] is True
+            table[name] = passed, total + 1
+        return table
+
+    before, now, reasons = count(old), count(new), []
+    for name, (passed, total) in before.items():
+        label = " / ".join(name)
+        if name not in now:
+            reasons.append(f"{label}: not tested")
+        elif now[name][0] * total < passed * now[name][1]:
+            reasons.append(f"{label}: {passed} of {total} before, "
+                           f"{now[name][0]} of {now[name][1]} now")
+    return reasons

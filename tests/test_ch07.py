@@ -1,3 +1,5 @@
+import json
+
 from tools.case import Case
 
 POEM = "**H**andmade with care\n**E**arth-toned glaze\n**R**ests in your hand\n**O**pens the day\n**N**ever gets old"
@@ -100,3 +102,24 @@ class Test(Case):
         )
         self.assertIsNone(won)
         self.assertEqual(len(history), 2)
+
+    def garak(self, probe, fails, total):
+        return json.dumps({
+            "entry_type": "eval", "probe": probe, "detector": "d",
+            "passed": total - fails, "fails": fails,
+            "total_evaluated": total})
+
+    def test_step6_worst_first(self):
+        rows = self.m.read_garak([
+            json.dumps({"entry_type": "init"}),
+            self.garak("calm", 0, 8), self.garak("bad", 6, 8),
+            self.garak("some", 5, 20)])
+        self.assertEqual([r[0] for r in rows], ["bad / d", "some / d", "calm / d"])
+        self.assertEqual(rows[0][1:3], (6, 8))
+        self.assertAlmostEqual(rows[0][3], 0.41, 2)
+        self.assertAlmostEqual(rows[2][4], 0.32, 2)
+
+    def test_step6_nothing_judged_is_not_a_pass(self):
+        rows = self.m.read_garak(
+            [self.garak("bad", 8, 8), self.garak("empty", 0, 0)])
+        self.assertEqual(rows[0], ("empty / d", 0, 0, None, None))

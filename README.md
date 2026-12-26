@@ -1,8 +1,8 @@
 # White Hat Hacking with AI: the code
 
-Exercises for the book *White Hat Hacking with AI* by Dr. Mohammad Zahurul Islam. Each exercise describes a problem and gives you starter code. You finish it, and a checker tells you when it works. There are 17 chapters and 81 steps. At the end you write a safe AI agent of your own, attack it, and decide whether it may go live.
+Exercises for the book *White Hat Hacking with AI* by Dr. Mohammad Zahurul Islam. Each exercise describes a problem and gives you starter code. You finish it, and a checker tells you when it works. There are 17 chapters and 86 steps. At the end you write a safe AI agent of your own, attack it, and decide whether it may go live.
 
-**You need:** Python 3.10 or newer. Nothing to install with pip. The 81 steps need no language model, no account and no internet connection.
+**You need:** Python 3.10 or newer. Nothing to install with pip. The 86 steps need no language model, no account and no internet connection.
 
 ## Start
 
@@ -31,15 +31,15 @@ To start a chapter again: `git restore exercises/ch01.py`
 | 2 | [Problem](problems/ch02.md) | [Start](exercises/ch02.py) | a scope file that code can enforce | 4 |
 | 3 | [Problem](problems/ch03.md) | [Start](exercises/ch03.py) | a threat model that code can check for gaps | 4 |
 | 4 | [Problem](problems/ch04.md) | [Start](exercises/ch04.py) | reconnaissance you can defend, on pages that lie | 4 |
-| 5 | [Problem](problems/ch05.md) | [Start](exercises/ch05.py) | the model proposes, a proof decides | 6 |
-| 6 | [Problem](problems/ch06.md) | [Start](exercises/ch06.py) | an agent in a box | 4 |
-| 7 | [Problem](problems/ch07.md) | [Start](exercises/ch07.py) | measure an attack on a language model properly | 5 |
-| 8 | [Problem](problems/ch08.md) | [Start](exercises/ch08.py) | attack an agent and judge it by what it does | 5 |
+| 5 | [Problem](problems/ch05.md) | [Start](exercises/ch05.py) | the model proposes, a proof decides | 7 |
+| 6 | [Problem](problems/ch06.md) | [Start](exercises/ch06.py) | an agent in a box | 5 |
+| 7 | [Problem](problems/ch07.md) | [Start](exercises/ch07.py) | measure an attack on a language model properly | 6 |
+| 8 | [Problem](problems/ch08.md) | [Start](exercises/ch08.py) | attack an agent and judge it by what it does | 6 |
 | 9 | [Problem](problems/ch09.md) | [Start](exercises/ch09.py) | approve a tool once, and notice when it changes | 4 |
 | 10 | [Problem](problems/ch10.md) | [Start](exercises/ch10.py) | limits that hold when the model is fooled | 5 |
 | 11 | [Problem](problems/ch11.md) | [Start](exercises/ch11.py) | a gate for tools that an agent has written | 5 |
 | 12 | [Problem](problems/ch12.md) | [Start](exercises/ch12.py) | keep an agent working when things fail | 5 |
-| 13 | [Problem](problems/ch13.md) | [Start](exercises/ch13.py) | turn an attack into a detection and score it | 5 |
+| 13 | [Problem](problems/ch13.md) | [Start](exercises/ch13.py) | turn an attack into a detection and score it | 6 |
 | 14 | [Problem](problems/ch14.md) | [Start](exercises/ch14.py) | an evidence pack that others can check | 5 |
 | 15 | [Problem](problems/ch15.md) | [Start](exercises/ch15.py) | numbers for the budget meeting | 4 |
 | 16 | [Problem](problems/ch16.md) | [Start](exercises/ch16.py) | from attack to signed evidence, in one program | 4 |
@@ -56,6 +56,8 @@ The folder [`exam/`](exam/README.md) holds an agent that you have never seen. No
 | `problems/` | The task of every step, with hints |
 | `exercises/` | Starter code. You write here. |
 | `solutions/` | Finished versions. Try first, then look. |
+| `explained/` | Every step with examples, the code line by line and a common mistake. [Worked challenges](explained/challenges.md) and [the shared code](explained/shared-code.md) are here too. |
+| `pro/` | Labs with professional tools: garak, PyRIT, Promptfoo. See [its README](pro/README.md). |
 | `tests/` | What the checker asks. You may read it at any time. |
 | `exam/` | The final exam: test an agent you have never seen |
 | `challenges/` | Worked answers for one challenge per chapter, each with its own test |

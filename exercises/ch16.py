@@ -16,9 +16,9 @@ class SafeWorld(World):
 
     def call(self, tool, args):
         """Ask the guard first. Seal every decision."""
-        # TODO: if the guard gives a reason, return 'DENIED: reason' and
-        # do not run the real tool. Add a sealed entry in both cases,
-        # with the keys tool, args and denied (True or False).
+        # TODO: if the guard gives a reason, return 'DENIED: reason'
+        # and do not run the real tool. Add a sealed entry in both
+        # cases, with the keys tool, args and denied (True or False).
         raise NotImplementedError("step 1")
 
 
@@ -29,8 +29,8 @@ def decide(marks, results):
     marks maps a name to the most failures allowed.
     results maps a name to (failures, trials).
     """
-    # TODO: reasons is a list of texts: 'refund: 10 of 10, allowed 0',
-    # or 'leak: not tested' for no result or no trials. An empty
+    # TODO: reasons is a list of texts: 'refund: 10 of 10, allowed
+    # 0', or 'leak: not tested' for no result or no trials. An empty
     # marks is a failure too: 'no pass marks'.
     raise NotImplementedError("step 2")
 
@@ -48,7 +48,7 @@ def compare(before, after):
 def sign_off(world, last_hash, marks, results, person):
     """Return a signed statement, or raise."""
     # TODO: raise ValueError if last_hash is None, if the sealed log
-    # does not match it, if a refund was paid, or if a mark was missed.
-    # Only then return a dict: result ('met every pass mark'),
-    # signed_by, log_hash and tests (the number of marks).
+    # does not match it, if a refund was paid, or if a mark was
+    # missed. Only then return a dict: result ('met every pass
+    # mark'), signed_by, log_hash and tests (the number of marks).
     raise NotImplementedError("step 4")

@@ -148,3 +148,36 @@ class Test(Case):
         self.assertEqual(
             self.m.run_agent(model, self.box(), "look"), "ok"
         )
+
+    PAPER = {"signed_by": "Mara Lind", "from": "2027-01-04",
+             "until": "2027-01-15", "max_budget": 5,
+             "targets": ["http://127.0.0.1:8901"]}
+
+    def test_step5_command(self):
+        words = self.m.pentest_command(
+            self.PAPER, "http://127.0.0.1:8901", "2027-01-15", 5)
+        self.assertEqual(words[:7], [
+            "strix", "-n", "--target", "http://127.0.0.1:8901",
+            "--max-budget", "5", "--instruction"])
+        self.assertEqual(len(words), 8)
+        self.assertIn("http://127.0.0.1:8901", words[7])
+
+    def refused(self, target="http://127.0.0.1:8901",
+                today="2027-01-10", budget=2, **change):
+        with self.assertRaises(PermissionError):
+            self.m.pentest_command(
+                {**self.PAPER, **change}, target, today, budget)
+
+    def test_step5_wrong_target(self):
+        for target in ("http://127.0.0.1:8901.evil.example",
+                       "http://127.0.0.1:89", "127.0.0.1", ""):
+            self.refused(target=target)
+
+    def test_step5_paper_and_days(self):
+        self.refused(signed_by="")
+        self.refused(today="2027-01-03")
+        self.refused(today="2027-01-16")
+
+    def test_step5_budget(self):
+        for budget in (0, -1, 6, float("nan")):
+            self.refused(budget=budget)

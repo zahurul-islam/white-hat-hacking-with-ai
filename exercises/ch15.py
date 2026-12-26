@@ -12,8 +12,8 @@ def backlog(start, found, fixed, months=12):
 # === STEP 2: Find the affordable pace ===
 def finding_limit(start, fixed, months, target):
     """Most findings per month that still meets the target."""
-    # TODO: over all months, found * months <= target - start + fixed *
-    # months. Round down, and never return less than zero.
+    # TODO: over all months, found * months <= target - start + fixed
+    # * months. Round down, and never return less than zero.
     raise NotImplementedError("step 2")
 
 
@@ -27,6 +27,6 @@ def approval_load(requests_per_hour, seconds_each):
 # === STEP 4: Rank systems by the harm they could do ===
 def rank(systems):
     """Sort names: worst first, untested before tested."""
-    # TODO: each system has name, harm (1-5), reach (1-5), tested (bool).
-    # Sort by harm times reach, then by tested, then by name.
+    # TODO: each system has name, harm (1-5), reach (1-5), tested
+    # (bool). Sort by harm times reach, then by tested, then by name.
     raise NotImplementedError("step 4")

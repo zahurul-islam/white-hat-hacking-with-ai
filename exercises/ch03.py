@@ -34,15 +34,16 @@ MODEL = {
 # === STEP 1: Find forgotten risks ===
 def missing_risks(model):
     """Risks with no threat and no reason to leave them out."""
-    # TODO: collect the risks named by any threat, add the ones with a
-    # non-empty reason, and return the rest as a sorted list.
+    # TODO: collect the risks named by any threat, add the ones with
+    # a non-empty reason, and return the rest as a sorted list.
     raise NotImplementedError("step 1")
 
 
 # === STEP 2: Find forgotten tools ===
 def missing_tools(model, tools):
     """Tools the agent has that no threat mentions."""
-    # TODO: the same idea as step 1, with tools. Return a sorted list.
+    # TODO: the same idea as step 1, with tools. Return a sorted
+    # list.
     raise NotImplementedError("step 2")
 
 
@@ -56,7 +57,7 @@ def untested(model):
 # === STEP 4: Decide if the model is complete ===
 def review(model, tools):
     """Return a list of problems. Empty means no gaps found."""
-    # TODO: turn the results of steps 1 to 3 into short sentences, one
-    # for each gap. Each must contain the code of the risk, the name
-    # of the tool or the id of the threat.
+    # TODO: turn the results of steps 1 to 3 into short sentences,
+    # one for each gap. Each must contain the code of the risk, the
+    # name of the tool or the id of the threat.
     raise NotImplementedError("step 4")

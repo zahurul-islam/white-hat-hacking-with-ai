@@ -24,8 +24,9 @@ EXAMPLE = {
 # === STEP 1: See through disguised paths ===
 def normalise(path):
     """Return the one plain spelling of a URL path."""
-    # TODO: decode %xx twice, collapse '//' and '..', and lower the case.
-    # posixpath.normpath does the collapsing if the path starts with '/'.
+    # TODO: decode %xx twice, collapse '//' and '..', and lower the
+    # case. posixpath.normpath does the collapsing if the path starts
+    # with '/'.
     raise NotImplementedError("step 1")
 
 
@@ -61,5 +62,6 @@ class Scope:
         """Allow the request and count it, or raise OutOfScope."""
         # TODO: refuse if stopped or expired; the day in valid_until
         # still counts. Then call the two checks above. Refuse if
-        # max_requests have been used. Count only when all have passed.
+        # max_requests have been used. Count only when all have
+        # passed.
         raise NotImplementedError("step 4")

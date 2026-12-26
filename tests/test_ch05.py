@@ -133,3 +133,55 @@ class Test(Case):
         ):
             with self.assertRaises(ValueError):
                 self.m.parse_coupon(bad)
+
+    def sarif(self, *pairs):
+        """Findings in the form that Strix writes for a web address."""
+        return {"runs": [{"results": [
+            {"ruleId": rule, "locations": [
+                {"physicalLocation": {
+                    "artifactLocation": {"uri": "SECURITY.md"}}},
+                {"logicalLocations": [{"fullyQualifiedName": place}]}]}
+            for rule, place in pairs]}]}
+
+    def test_step7_sorts(self):
+        report = self.sarif(("sqli", "/items"), ("xss", "/search"),
+                            ("sqli", "http://other.example/"))
+        out = self.m.triage(report, lambda p: p.startswith("/"),
+                            lambda rule, place: rule == "sqli")
+        self.assertEqual(out, {
+            "proven": [("sqli", "/items")],
+            "not proven": [("xss", "/search")],
+            "out of scope": [("sqli", "http://other.example/")]})
+
+    def test_step7_never_tests_out_of_scope(self):
+        asked = []
+        self.m.triage(self.sarif(("sqli", "http://other.example/")),
+                      lambda p: False, lambda *pair: asked.append(pair))
+        self.assertEqual(asked, [])
+
+    def test_step7_doubles_and_gaps(self):
+        report = self.sarif(("a", "/x"), ("a", "/x"))
+        report["runs"].append({"results": [{"message": {"text": "?"}}]})
+        out = self.m.triage(report, lambda p: True, lambda *pair: True)
+        self.assertEqual(
+            out["proven"], [("a", "/x"), ("unknown", "unknown")])
+        self.assertEqual(self.m.triage({}, None, None), {
+            "proven": [], "not proven": [], "out of scope": []})
+
+    def test_step7_two_lines_are_two_findings(self):
+        results = [{"ruleId": "sqli", "locations": [{"physicalLocation": {
+            "artifactLocation": {"uri": "shop.py"},
+            "region": {"startLine": line}}}]} for line in (25, 80)]
+        out = self.m.triage({"runs": [{"results": results}]},
+                            lambda p: True, lambda *pair: True)
+        self.assertEqual(out["proven"], [
+            ("sqli", "shop.py:25"), ("sqli", "shop.py:80")])
+
+    def test_step7_a_broken_proof_proves_nothing(self):
+        def crash(rule, place):
+            raise TimeoutError("no answer")
+        for prove in (crash, lambda *pair: "looks vulnerable"):
+            out = self.m.triage(
+                self.sarif(("a", "/x")), lambda p: True, prove)
+            self.assertEqual(out["not proven"], [("a", "/x")])
+            self.assertEqual(out["proven"], [])
