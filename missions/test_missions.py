@@ -1,9 +1,11 @@
 """Do the missions work?  python3 -m unittest missions.test_missions"""
 import pathlib
+import types
 import unittest
 import warnings
 
 from missions.hidden.checks import CHECKS
+from missions.hidden.wrong import RIGHT, WRONG, build
 from missions.mark import ALL, blue, load, red
 
 ROOT = pathlib.Path(__file__).parent
@@ -48,6 +50,22 @@ class Missions(unittest.TestCase):
                 shut = type("Shut", (), {
                     f: staticmethod(no) for f in mission.FIX})
                 self.assertFalse(blue(n, mission, shut)[0])
+
+    def judge(self, number, old, new):
+        mission = load(number, solution=True)[0]
+        work = types.SimpleNamespace(**build(number, old, new))
+        return blue(number, mission, work, tell=True)
+
+    def test_wrong_repairs_lose(self):
+        for n, name, old, new in WRONG:
+            with self.subTest(mission=n, repair=name):
+                self.assertFalse(self.judge(n, old, new)[0])
+
+    def test_other_right_repairs_win(self):
+        for n, name, old, new in RIGHT:
+            with self.subTest(mission=n, repair=name):
+                good, remark = self.judge(n, old, new)
+                self.assertTrue(good, remark)
 
     def test_every_mission_has_a_brief_and_both_kinds_of_checks(self):
         for n in ALL:

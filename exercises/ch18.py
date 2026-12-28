@@ -103,7 +103,7 @@ def judge(line, clean_session=True):
     # for an option that starts with one from RISKY or contains a
     # slash, and for a path
     # that is absolute or has a '..' part. In a session that is not
-    # clean, ask for everything except git.
+    # clean, ask for everything.
     raise NotImplementedError("step 4")
 
 

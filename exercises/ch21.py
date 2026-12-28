@@ -9,7 +9,8 @@ def patch_gate(old, new, attack, honest):
     """Return the reasons to refuse a patch. [] means accept."""
     # TODO: old and new are functions. attack(function) returns True
     # if the attack works. honest is a dictionary {name: test}, and
-    # test(function) returns True if honest work still works. Report,
+    # test(function) returns True if honest work still works. Any
+    # other answer means that it does not. Report,
     # in this order: 'the attack does not work on the old code', 'the
     # attack still works', 'no honest test', and 'broken: NAME' for
     # each test that passes with old and not with new. An error in
@@ -47,7 +48,8 @@ def queue(alarms, share=0.1, seed=0):
     """Return (for a person, closed) as two lists of alarm ids."""
     # TODO: an alarm has 'id', 'rule' (the level that your rule gave)
     # and 'model' (what the assistant says). The higher of the two
-    # counts, and an answer that is not in LEVELS counts as 'high'.
+    # counts, and a level that is not in LEVELS counts as 'high',
+    # also one from the rule.
     # Medium and high go to a person, high first. From the low ones,
     # move a random share to the person as well, at least one if
     # there are any, chosen with random.Random(seed).

@@ -23,6 +23,6 @@ def render(answer, ours):
 
     text = answer.replace("\0", "")
     text = re.sub(r"!\[[^\]\n]*\]\(([^\s()<>]+)\)", hold, text)
-    text = re.sub(r"!(?=\s*\[)", "", text)          # a picture is a link now
+    text = re.sub(r"!+(?=\[)", "", text)            # a picture is a link now
     text = re.sub(r"<(?=[a-zA-Z/!?])", "&lt;", text)       # no HTML
     return re.sub("\0(\\d+)\0", lambda m: keep[int(m[1])], text)

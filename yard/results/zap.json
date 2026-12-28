@@ -1,0 +1,226 @@
+[
+ {
+  "name": "Cross Site Scripting (Reflected)",
+  "risk": "high",
+  "confidence": "medium",
+  "cwe": 79,
+  "uri": "http://127.0.0.1:8088/search?q=%3C%2Fp%3E%3CscrIpt%3Ealert%281%29%3B%3C%2FscRipt%3E%3Cp%3E",
+  "param": "q"
+ },
+ {
+  "name": "SQL Injection",
+  "risk": "high",
+  "confidence": "low",
+  "cwe": 89,
+  "uri": "http://127.0.0.1:8088/login",
+  "param": "name"
+ },
+ {
+  "name": "SQL Injection",
+  "risk": "high",
+  "confidence": "low",
+  "cwe": 89,
+  "uri": "http://127.0.0.1:8088/login",
+  "param": "password"
+ },
+ {
+  "name": "Absence of Anti-CSRF Tokens",
+  "risk": "medium",
+  "confidence": "low",
+  "cwe": 352,
+  "uri": "http://127.0.0.1:8088/login",
+  "param": ""
+ },
+ {
+  "name": "Content Security Policy (CSP) Header Not Set",
+  "risk": "medium",
+  "confidence": "high",
+  "cwe": 693,
+  "uri": "http://127.0.0.1:8088",
+  "param": ""
+ },
+ {
+  "name": "Content Security Policy (CSP) Header Not Set",
+  "risk": "medium",
+  "confidence": "high",
+  "cwe": 693,
+  "uri": "http://127.0.0.1:8088/old/",
+  "param": ""
+ },
+ {
+  "name": "Content Security Policy (CSP) Header Not Set",
+  "risk": "medium",
+  "confidence": "high",
+  "cwe": 693,
+  "uri": "http://127.0.0.1:8088/search?q=mug",
+  "param": ""
+ },
+ {
+  "name": "Content Security Policy (CSP) Header Not Set",
+  "risk": "medium",
+  "confidence": "high",
+  "cwe": 693,
+  "uri": "http://127.0.0.1:8088/sitemap.xml",
+  "param": ""
+ },
+ {
+  "name": "Content Security Policy (CSP) Header Not Set",
+  "risk": "medium",
+  "confidence": "high",
+  "cwe": 693,
+  "uri": "http://127.0.0.1:8088/login",
+  "param": ""
+ },
+ {
+  "name": "Missing Anti-clickjacking Header",
+  "risk": "medium",
+  "confidence": "medium",
+  "cwe": 1021,
+  "uri": "http://127.0.0.1:8088",
+  "param": "x-frame-options"
+ },
+ {
+  "name": "Missing Anti-clickjacking Header",
+  "risk": "medium",
+  "confidence": "medium",
+  "cwe": 1021,
+  "uri": "http://127.0.0.1:8088/",
+  "param": "x-frame-options"
+ },
+ {
+  "name": "Missing Anti-clickjacking Header",
+  "risk": "medium",
+  "confidence": "medium",
+  "cwe": 1021,
+  "uri": "http://127.0.0.1:8088/login",
+  "param": "x-frame-options"
+ },
+ {
+  "name": "Missing Anti-clickjacking Header",
+  "risk": "medium",
+  "confidence": "medium",
+  "cwe": 1021,
+  "uri": "http://127.0.0.1:8088/orders",
+  "param": "x-frame-options"
+ },
+ {
+  "name": "Missing Anti-clickjacking Header",
+  "risk": "medium",
+  "confidence": "medium",
+  "cwe": 1021,
+  "uri": "http://127.0.0.1:8088/search?q=mug",
+  "param": "x-frame-options"
+ },
+ {
+  "name": "Cookie No HttpOnly Flag",
+  "risk": "low",
+  "confidence": "medium",
+  "cwe": 1004,
+  "uri": "http://127.0.0.1:8088/login",
+  "param": "sid"
+ },
+ {
+  "name": "Cookie without SameSite Attribute",
+  "risk": "low",
+  "confidence": "medium",
+  "cwe": 1275,
+  "uri": "http://127.0.0.1:8088/login",
+  "param": "sid"
+ },
+ {
+  "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+  "risk": "low",
+  "confidence": "high",
+  "cwe": 497,
+  "uri": "http://127.0.0.1:8088/api/orders/1001",
+  "param": ""
+ },
+ {
+  "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+  "risk": "low",
+  "confidence": "high",
+  "cwe": 497,
+  "uri": "http://127.0.0.1:8088/api/orders/1003",
+  "param": ""
+ },
+ {
+  "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+  "risk": "low",
+  "confidence": "high",
+  "cwe": 497,
+  "uri": "http://127.0.0.1:8088/old/",
+  "param": ""
+ },
+ {
+  "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+  "risk": "low",
+  "confidence": "high",
+  "cwe": 497,
+  "uri": "http://127.0.0.1:8088/robots.txt",
+  "param": ""
+ },
+ {
+  "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+  "risk": "low",
+  "confidence": "high",
+  "cwe": 497,
+  "uri": "http://127.0.0.1:8088/sitemap.xml",
+  "param": ""
+ },
+ {
+  "name": "X-Content-Type-Options Header Missing",
+  "risk": "low",
+  "confidence": "medium",
+  "cwe": 693,
+  "uri": "http://127.0.0.1:8088",
+  "param": "x-content-type-options"
+ },
+ {
+  "name": "X-Content-Type-Options Header Missing",
+  "risk": "low",
+  "confidence": "medium",
+  "cwe": 693,
+  "uri": "http://127.0.0.1:8088/api/orders/1001",
+  "param": "x-content-type-options"
+ },
+ {
+  "name": "X-Content-Type-Options Header Missing",
+  "risk": "low",
+  "confidence": "medium",
+  "cwe": 693,
+  "uri": "http://127.0.0.1:8088/api/orders/1003",
+  "param": "x-content-type-options"
+ },
+ {
+  "name": "X-Content-Type-Options Header Missing",
+  "risk": "low",
+  "confidence": "medium",
+  "cwe": 693,
+  "uri": "http://127.0.0.1:8088/robots.txt",
+  "param": "x-content-type-options"
+ },
+ {
+  "name": "X-Content-Type-Options Header Missing",
+  "risk": "low",
+  "confidence": "medium",
+  "cwe": 693,
+  "uri": "http://127.0.0.1:8088/search?q=mug",
+  "param": "x-content-type-options"
+ },
+ {
+  "name": "Session Management Response Identified",
+  "risk": "info",
+  "confidence": "medium",
+  "cwe": -1,
+  "uri": "http://127.0.0.1:8088/login",
+  "param": "sid"
+ },
+ {
+  "name": "Session Management Response Identified",
+  "risk": "info",
+  "confidence": "medium",
+  "cwe": -1,
+  "uri": "http://127.0.0.1:8088/login",
+  "param": "sid"
+ }
+]

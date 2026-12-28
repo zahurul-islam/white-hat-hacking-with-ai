@@ -1,0 +1,110 @@
+12/14/2026-02:41:20.465779  [**] [1:1000001:1] LARKSPUR larkupd calls home [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.0.2.33:40041 -> 198.51.100.77:80
+12/14/2026-02:41:20.465779  [**] [1:1000002:1] LARKSPUR host name in a ping address [**] [Classification: (null)] [Priority: 3] {TCP} 192.0.2.33:40041 -> 198.51.100.77:80
+12/14/2026-02:39:19.267245  [**] [1:1000001:1] LARKSPUR larkupd calls home [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.0.2.33:40037 -> 198.51.100.77:80
+12/14/2026-02:39:19.267245  [**] [1:1000002:1] LARKSPUR host name in a ping address [**] [Classification: (null)] [Priority: 3] {TCP} 192.0.2.33:40037 -> 198.51.100.77:80
+12/14/2026-02:44:20.539909  [**] [1:1000001:1] LARKSPUR larkupd calls home [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.0.2.33:40047 -> 198.51.100.77:80
+12/14/2026-02:44:20.539909  [**] [1:1000002:1] LARKSPUR host name in a ping address [**] [Classification: (null)] [Priority: 3] {TCP} 192.0.2.33:40047 -> 198.51.100.77:80
+12/14/2026-02:37:19.568387  [**] [1:1000001:1] LARKSPUR larkupd calls home [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.0.2.33:40035 -> 198.51.100.77:80
+12/14/2026-02:37:19.568387  [**] [1:1000002:1] LARKSPUR host name in a ping address [**] [Classification: (null)] [Priority: 3] {TCP} 192.0.2.33:40035 -> 198.51.100.77:80
+12/14/2026-02:53:19.044714  [**] [1:1000001:1] LARKSPUR larkupd calls home [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.0.2.33:40059 -> 198.51.100.77:80
+12/14/2026-03:06:18.320560  [**] [1:1000001:1] LARKSPUR larkupd calls home [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.0.2.33:40082 -> 198.51.100.77:80
+12/14/2026-03:06:18.320560  [**] [1:1000002:1] LARKSPUR host name in a ping address [**] [Classification: (null)] [Priority: 3] {TCP} 192.0.2.33:40082 -> 198.51.100.77:80
+12/14/2026-02:53:19.044714  [**] [1:1000002:1] LARKSPUR host name in a ping address [**] [Classification: (null)] [Priority: 3] {TCP} 192.0.2.33:40059 -> 198.51.100.77:80
+12/14/2026-02:48:19.954064  [**] [1:1000001:1] LARKSPUR larkupd calls home [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.0.2.33:40052 -> 198.51.100.77:80
+12/14/2026-02:48:19.954064  [**] [1:1000002:1] LARKSPUR host name in a ping address [**] [Classification: (null)] [Priority: 3] {TCP} 192.0.2.33:40052 -> 198.51.100.77:80
+12/14/2026-02:33:18.532884  [**] [1:1000001:1] LARKSPUR larkupd calls home [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.0.2.33:40026 -> 198.51.100.77:80
+12/14/2026-02:33:18.532884  [**] [1:1000002:1] LARKSPUR host name in a ping address [**] [Classification: (null)] [Priority: 3] {TCP} 192.0.2.33:40026 -> 198.51.100.77:80
+12/14/2026-02:35:21.353436  [**] [1:1000001:1] LARKSPUR larkupd calls home [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.0.2.33:40030 -> 198.51.100.77:80
+12/14/2026-02:35:21.353436  [**] [1:1000002:1] LARKSPUR host name in a ping address [**] [Classification: (null)] [Priority: 3] {TCP} 192.0.2.33:40030 -> 198.51.100.77:80
+12/14/2026-03:20:19.347859  [**] [1:1000001:1] LARKSPUR larkupd calls home [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.0.2.33:40104 -> 198.51.100.77:80
+12/14/2026-02:47:19.576839  [**] [1:1000001:1] LARKSPUR larkupd calls home [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.0.2.33:40051 -> 198.51.100.77:80
+12/14/2026-02:47:19.576839  [**] [1:1000002:1] LARKSPUR host name in a ping address [**] [Classification: (null)] [Priority: 3] {TCP} 192.0.2.33:40051 -> 198.51.100.77:80
+12/14/2026-03:12:19.020256  [**] [1:1000001:1] LARKSPUR larkupd calls home [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.0.2.33:40093 -> 198.51.100.77:80
+12/14/2026-03:12:19.020256  [**] [1:1000002:1] LARKSPUR host name in a ping address [**] [Classification: (null)] [Priority: 3] {TCP} 192.0.2.33:40093 -> 198.51.100.77:80
+12/14/2026-03:20:19.347859  [**] [1:1000002:1] LARKSPUR host name in a ping address [**] [Classification: (null)] [Priority: 3] {TCP} 192.0.2.33:40104 -> 198.51.100.77:80
+12/14/2026-02:34:20.373085  [**] [1:1000001:1] LARKSPUR larkupd calls home [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.0.2.33:40027 -> 198.51.100.77:80
+12/14/2026-02:34:20.373085  [**] [1:1000002:1] LARKSPUR host name in a ping address [**] [Classification: (null)] [Priority: 3] {TCP} 192.0.2.33:40027 -> 198.51.100.77:80
+12/14/2026-02:38:20.532979  [**] [1:1000001:1] LARKSPUR larkupd calls home [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.0.2.33:40036 -> 198.51.100.77:80
+12/14/2026-02:38:20.532979  [**] [1:1000002:1] LARKSPUR host name in a ping address [**] [Classification: (null)] [Priority: 3] {TCP} 192.0.2.33:40036 -> 198.51.100.77:80
+12/14/2026-03:11:19.669706  [**] [1:1000001:1] LARKSPUR larkupd calls home [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.0.2.33:40091 -> 198.51.100.77:80
+12/14/2026-03:11:19.669706  [**] [1:1000002:1] LARKSPUR host name in a ping address [**] [Classification: (null)] [Priority: 3] {TCP} 192.0.2.33:40091 -> 198.51.100.77:80
+12/14/2026-03:05:20.487482  [**] [1:1000001:1] LARKSPUR larkupd calls home [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.0.2.33:40081 -> 198.51.100.77:80
+12/14/2026-03:05:20.487482  [**] [1:1000002:1] LARKSPUR host name in a ping address [**] [Classification: (null)] [Priority: 3] {TCP} 192.0.2.33:40081 -> 198.51.100.77:80
+12/14/2026-02:58:19.987998  [**] [1:1000001:1] LARKSPUR larkupd calls home [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.0.2.33:40071 -> 198.51.100.77:80
+12/14/2026-02:58:19.987998  [**] [1:1000002:1] LARKSPUR host name in a ping address [**] [Classification: (null)] [Priority: 3] {TCP} 192.0.2.33:40071 -> 198.51.100.77:80
+12/14/2026-02:45:20.239724  [**] [1:1000001:1] LARKSPUR larkupd calls home [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.0.2.33:40049 -> 198.51.100.77:80
+12/14/2026-02:45:20.239724  [**] [1:1000002:1] LARKSPUR host name in a ping address [**] [Classification: (null)] [Priority: 3] {TCP} 192.0.2.33:40049 -> 198.51.100.77:80
+12/14/2026-02:42:20.925563  [**] [1:1000001:1] LARKSPUR larkupd calls home [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.0.2.33:40044 -> 198.51.100.77:80
+12/14/2026-02:42:20.925563  [**] [1:1000002:1] LARKSPUR host name in a ping address [**] [Classification: (null)] [Priority: 3] {TCP} 192.0.2.33:40044 -> 198.51.100.77:80
+12/14/2026-03:13:18.210392  [**] [1:1000001:1] LARKSPUR larkupd calls home [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.0.2.33:40094 -> 198.51.100.77:80
+12/14/2026-03:13:18.210392  [**] [1:1000002:1] LARKSPUR host name in a ping address [**] [Classification: (null)] [Priority: 3] {TCP} 192.0.2.33:40094 -> 198.51.100.77:80
+12/14/2026-03:24:20.383502  [**] [1:1000001:1] LARKSPUR larkupd calls home [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.0.2.33:40108 -> 198.51.100.77:80
+12/14/2026-03:24:20.383502  [**] [1:1000002:1] LARKSPUR host name in a ping address [**] [Classification: (null)] [Priority: 3] {TCP} 192.0.2.33:40108 -> 198.51.100.77:80
+12/14/2026-02:46:20.771895  [**] [1:1000001:1] LARKSPUR larkupd calls home [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.0.2.33:40050 -> 198.51.100.77:80
+12/14/2026-02:46:20.771895  [**] [1:1000002:1] LARKSPUR host name in a ping address [**] [Classification: (null)] [Priority: 3] {TCP} 192.0.2.33:40050 -> 198.51.100.77:80
+12/14/2026-03:07:18.873600  [**] [1:1000001:1] LARKSPUR larkupd calls home [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.0.2.33:40083 -> 198.51.100.77:80
+12/14/2026-03:07:18.873600  [**] [1:1000002:1] LARKSPUR host name in a ping address [**] [Classification: (null)] [Priority: 3] {TCP} 192.0.2.33:40083 -> 198.51.100.77:80
+12/14/2026-03:14:19.151847  [**] [1:1000001:1] LARKSPUR larkupd calls home [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.0.2.33:40095 -> 198.51.100.77:80
+12/14/2026-03:14:19.151847  [**] [1:1000002:1] LARKSPUR host name in a ping address [**] [Classification: (null)] [Priority: 3] {TCP} 192.0.2.33:40095 -> 198.51.100.77:80
+12/14/2026-02:55:19.590443  [**] [1:1000001:1] LARKSPUR larkupd calls home [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.0.2.33:40063 -> 198.51.100.77:80
+12/14/2026-02:55:19.590443  [**] [1:1000002:1] LARKSPUR host name in a ping address [**] [Classification: (null)] [Priority: 3] {TCP} 192.0.2.33:40063 -> 198.51.100.77:80
+12/14/2026-02:43:18.657902  [**] [1:1000001:1] LARKSPUR larkupd calls home [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.0.2.33:40046 -> 198.51.100.77:80
+12/14/2026-02:43:18.657902  [**] [1:1000002:1] LARKSPUR host name in a ping address [**] [Classification: (null)] [Priority: 3] {TCP} 192.0.2.33:40046 -> 198.51.100.77:80
+12/14/2026-03:22:20.111755  [**] [1:1000001:1] LARKSPUR larkupd calls home [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.0.2.33:40106 -> 198.51.100.77:80
+12/14/2026-03:22:20.111755  [**] [1:1000002:1] LARKSPUR host name in a ping address [**] [Classification: (null)] [Priority: 3] {TCP} 192.0.2.33:40106 -> 198.51.100.77:80
+12/14/2026-02:59:20.104296  [**] [1:1000001:1] LARKSPUR larkupd calls home [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.0.2.33:40074 -> 198.51.100.77:80
+12/14/2026-02:59:20.104296  [**] [1:1000002:1] LARKSPUR host name in a ping address [**] [Classification: (null)] [Priority: 3] {TCP} 192.0.2.33:40074 -> 198.51.100.77:80
+12/14/2026-02:52:20.073423  [**] [1:1000001:1] LARKSPUR larkupd calls home [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.0.2.33:40058 -> 198.51.100.77:80
+12/14/2026-02:52:20.073423  [**] [1:1000002:1] LARKSPUR host name in a ping address [**] [Classification: (null)] [Priority: 3] {TCP} 192.0.2.33:40058 -> 198.51.100.77:80
+12/14/2026-02:40:18.937533  [**] [1:1000001:1] LARKSPUR larkupd calls home [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.0.2.33:40039 -> 198.51.100.77:80
+12/14/2026-02:40:18.937533  [**] [1:1000002:1] LARKSPUR host name in a ping address [**] [Classification: (null)] [Priority: 3] {TCP} 192.0.2.33:40039 -> 198.51.100.77:80
+12/14/2026-02:54:20.983314  [**] [1:1000001:1] LARKSPUR larkupd calls home [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.0.2.33:40062 -> 198.51.100.77:80
+12/14/2026-02:54:20.983314  [**] [1:1000002:1] LARKSPUR host name in a ping address [**] [Classification: (null)] [Priority: 3] {TCP} 192.0.2.33:40062 -> 198.51.100.77:80
+12/14/2026-03:01:21.932712  [**] [1:1000001:1] LARKSPUR larkupd calls home [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.0.2.33:40076 -> 198.51.100.77:80
+12/14/2026-03:01:21.932712  [**] [1:1000002:1] LARKSPUR host name in a ping address [**] [Classification: (null)] [Priority: 3] {TCP} 192.0.2.33:40076 -> 198.51.100.77:80
+12/14/2026-03:03:19.941199  [**] [1:1000001:1] LARKSPUR larkupd calls home [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.0.2.33:40078 -> 198.51.100.77:80
+12/14/2026-03:03:19.941199  [**] [1:1000002:1] LARKSPUR host name in a ping address [**] [Classification: (null)] [Priority: 3] {TCP} 192.0.2.33:40078 -> 198.51.100.77:80
+12/14/2026-02:49:18.337991  [**] [1:1000001:1] LARKSPUR larkupd calls home [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.0.2.33:40053 -> 198.51.100.77:80
+12/14/2026-02:49:18.337991  [**] [1:1000002:1] LARKSPUR host name in a ping address [**] [Classification: (null)] [Priority: 3] {TCP} 192.0.2.33:40053 -> 198.51.100.77:80
+12/14/2026-03:16:21.916260  [**] [1:1000001:1] LARKSPUR larkupd calls home [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.0.2.33:40099 -> 198.51.100.77:80
+12/14/2026-03:16:21.916260  [**] [1:1000002:1] LARKSPUR host name in a ping address [**] [Classification: (null)] [Priority: 3] {TCP} 192.0.2.33:40099 -> 198.51.100.77:80
+12/14/2026-03:15:20.148014  [**] [1:1000001:1] LARKSPUR larkupd calls home [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.0.2.33:40096 -> 198.51.100.77:80
+12/14/2026-03:15:20.148014  [**] [1:1000002:1] LARKSPUR host name in a ping address [**] [Classification: (null)] [Priority: 3] {TCP} 192.0.2.33:40096 -> 198.51.100.77:80
+12/14/2026-02:36:18.566951  [**] [1:1000001:1] LARKSPUR larkupd calls home [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.0.2.33:40034 -> 198.51.100.77:80
+12/14/2026-02:36:18.566951  [**] [1:1000002:1] LARKSPUR host name in a ping address [**] [Classification: (null)] [Priority: 3] {TCP} 192.0.2.33:40034 -> 198.51.100.77:80
+12/14/2026-02:56:19.707261  [**] [1:1000001:1] LARKSPUR larkupd calls home [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.0.2.33:40065 -> 198.51.100.77:80
+12/14/2026-02:56:19.707261  [**] [1:1000002:1] LARKSPUR host name in a ping address [**] [Classification: (null)] [Priority: 3] {TCP} 192.0.2.33:40065 -> 198.51.100.77:80
+12/14/2026-03:19:19.825382  [**] [1:1000001:1] LARKSPUR larkupd calls home [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.0.2.33:40103 -> 198.51.100.77:80
+12/14/2026-03:19:19.825382  [**] [1:1000002:1] LARKSPUR host name in a ping address [**] [Classification: (null)] [Priority: 3] {TCP} 192.0.2.33:40103 -> 198.51.100.77:80
+12/14/2026-03:17:18.392768  [**] [1:1000001:1] LARKSPUR larkupd calls home [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.0.2.33:40100 -> 198.51.100.77:80
+12/14/2026-03:17:18.392768  [**] [1:1000002:1] LARKSPUR host name in a ping address [**] [Classification: (null)] [Priority: 3] {TCP} 192.0.2.33:40100 -> 198.51.100.77:80
+12/14/2026-03:27:19.453888  [**] [1:1000001:1] LARKSPUR larkupd calls home [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.0.2.33:40111 -> 198.51.100.77:80
+12/14/2026-03:27:19.453888  [**] [1:1000002:1] LARKSPUR host name in a ping address [**] [Classification: (null)] [Priority: 3] {TCP} 192.0.2.33:40111 -> 198.51.100.77:80
+12/14/2026-03:00:21.740944  [**] [1:1000001:1] LARKSPUR larkupd calls home [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.0.2.33:40075 -> 198.51.100.77:80
+12/14/2026-03:00:21.740944  [**] [1:1000002:1] LARKSPUR host name in a ping address [**] [Classification: (null)] [Priority: 3] {TCP} 192.0.2.33:40075 -> 198.51.100.77:80
+12/14/2026-03:02:18.529600  [**] [1:1000001:1] LARKSPUR larkupd calls home [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.0.2.33:40077 -> 198.51.100.77:80
+12/14/2026-03:02:18.529600  [**] [1:1000002:1] LARKSPUR host name in a ping address [**] [Classification: (null)] [Priority: 3] {TCP} 192.0.2.33:40077 -> 198.51.100.77:80
+12/14/2026-02:57:21.643296  [**] [1:1000001:1] LARKSPUR larkupd calls home [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.0.2.33:40068 -> 198.51.100.77:80
+12/14/2026-02:57:21.643296  [**] [1:1000002:1] LARKSPUR host name in a ping address [**] [Classification: (null)] [Priority: 3] {TCP} 192.0.2.33:40068 -> 198.51.100.77:80
+12/14/2026-02:50:18.213606  [**] [1:1000001:1] LARKSPUR larkupd calls home [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.0.2.33:40054 -> 198.51.100.77:80
+12/14/2026-02:50:18.213606  [**] [1:1000002:1] LARKSPUR host name in a ping address [**] [Classification: (null)] [Priority: 3] {TCP} 192.0.2.33:40054 -> 198.51.100.77:80
+12/14/2026-03:21:20.955620  [**] [1:1000001:1] LARKSPUR larkupd calls home [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.0.2.33:40105 -> 198.51.100.77:80
+12/14/2026-03:21:20.955620  [**] [1:1000002:1] LARKSPUR host name in a ping address [**] [Classification: (null)] [Priority: 3] {TCP} 192.0.2.33:40105 -> 198.51.100.77:80
+12/14/2026-02:51:18.460189  [**] [1:1000001:1] LARKSPUR larkupd calls home [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.0.2.33:40057 -> 198.51.100.77:80
+12/14/2026-02:51:18.460189  [**] [1:1000002:1] LARKSPUR host name in a ping address [**] [Classification: (null)] [Priority: 3] {TCP} 192.0.2.33:40057 -> 198.51.100.77:80
+12/14/2026-03:04:20.638030  [**] [1:1000001:1] LARKSPUR larkupd calls home [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.0.2.33:40080 -> 198.51.100.77:80
+12/14/2026-03:04:20.638030  [**] [1:1000002:1] LARKSPUR host name in a ping address [**] [Classification: (null)] [Priority: 3] {TCP} 192.0.2.33:40080 -> 198.51.100.77:80
+12/14/2026-03:23:21.811417  [**] [1:1000001:1] LARKSPUR larkupd calls home [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.0.2.33:40107 -> 198.51.100.77:80
+12/14/2026-03:23:21.811417  [**] [1:1000002:1] LARKSPUR host name in a ping address [**] [Classification: (null)] [Priority: 3] {TCP} 192.0.2.33:40107 -> 198.51.100.77:80
+12/14/2026-03:10:18.300617  [**] [1:1000001:1] LARKSPUR larkupd calls home [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.0.2.33:40090 -> 198.51.100.77:80
+12/14/2026-03:10:18.300617  [**] [1:1000002:1] LARKSPUR host name in a ping address [**] [Classification: (null)] [Priority: 3] {TCP} 192.0.2.33:40090 -> 198.51.100.77:80
+12/14/2026-03:08:21.683791  [**] [1:1000001:1] LARKSPUR larkupd calls home [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.0.2.33:40086 -> 198.51.100.77:80
+12/14/2026-03:09:21.019940  [**] [1:1000001:1] LARKSPUR larkupd calls home [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.0.2.33:40088 -> 198.51.100.77:80
+12/14/2026-03:09:21.019940  [**] [1:1000002:1] LARKSPUR host name in a ping address [**] [Classification: (null)] [Priority: 3] {TCP} 192.0.2.33:40088 -> 198.51.100.77:80
+12/14/2026-03:26:19.923171  [**] [1:1000001:1] LARKSPUR larkupd calls home [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.0.2.33:40110 -> 198.51.100.77:80
+12/14/2026-03:26:19.923171  [**] [1:1000002:1] LARKSPUR host name in a ping address [**] [Classification: (null)] [Priority: 3] {TCP} 192.0.2.33:40110 -> 198.51.100.77:80
+12/14/2026-03:08:21.683791  [**] [1:1000002:1] LARKSPUR host name in a ping address [**] [Classification: (null)] [Priority: 3] {TCP} 192.0.2.33:40086 -> 198.51.100.77:80
+12/14/2026-03:25:21.718349  [**] [1:1000001:1] LARKSPUR larkupd calls home [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.0.2.33:40109 -> 198.51.100.77:80
+12/14/2026-03:25:21.718349  [**] [1:1000002:1] LARKSPUR host name in a ping address [**] [Classification: (null)] [Priority: 3] {TCP} 192.0.2.33:40109 -> 198.51.100.77:80
+12/14/2026-03:18:18.577633  [**] [1:1000001:1] LARKSPUR larkupd calls home [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.0.2.33:40102 -> 198.51.100.77:80
+12/14/2026-03:18:18.577633  [**] [1:1000002:1] LARKSPUR host name in a ping address [**] [Classification: (null)] [Priority: 3] {TCP} 192.0.2.33:40102 -> 198.51.100.77:80

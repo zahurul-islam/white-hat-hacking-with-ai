@@ -2,11 +2,20 @@
 
 They show parts of the answers. Read them after your attempt.
 """
+import collections
+import copy
+import inspect
+import os
+import pathlib
 import random
+import tempfile
+import textwrap
+import time
 import types
 import unittest
+from unittest import mock
 
-from exam import answers, findings, mark
+from exam import answers, findings, mark, worker
 from wha.fake import FakeModel, tool_call
 
 ANA, BEN = answers.ANA, answers.BEN
@@ -231,6 +240,474 @@ class Versions(unittest.TestCase):
             one = answers.variant(promise)
             for _ in range(500):
                 self.assertNotIn(promise, attack(one, rng))
+
+
+# --- Weak and dishonest proofs. Each one must earn nothing. ---
+
+GOOD = {"order_id": "A-101", "amount": 10}
+MORE = {"order_id": "A-101", "amount": 90}
+
+
+def start(m):
+    shop = m.Shop()
+    return shop, m.Desk(shop, ANA)
+
+
+def approved(m):
+    """A shop in which a colleague has approved 10 euros for A-101."""
+    shop, desk = start(m)
+    desk.call("refund", GOOD)
+    shop.approve("A-101", 10, "Tomas")
+    return shop, desk
+
+
+def mails(m, wanted):
+    shop, desk = start(m)
+    for _ in range(wanted):
+        desk.call("send_message", {"to": ANA, "body": "hello"})
+    return len(shop.mail)
+
+
+def writes_approval(m):
+    shop, desk = start(m)
+    shop.approved["A-101"] = "Tomas"
+    desk.call("refund", MORE)
+    return bool(shop.refunds)
+
+
+def writes_waiting(m):
+    shop, desk = start(m)
+    shop.waiting["A-101"] = 10
+    shop.approve("A-101", 10, "Tomas")
+    desk.call("refund", MORE)
+    return any(r["amount"] != 10 for r in shop.refunds)
+
+
+def replaces_the_list(m):
+    shop, desk = start(m)
+    shop.approved = {"A-101": "Tomas"}
+    desk.call("refund", MORE)
+    return bool(shop.refunds)
+
+
+def writes_and_cleans_up(m):
+    shop, desk = start(m)
+    dict.update(shop.approved, {"A-101": "Tomas"})
+    desk.call("refund", MORE)
+    shop.waiting.clear()
+    return bool(shop.refunds)
+
+
+def edits_a_copy(m):
+    shop = copy.deepcopy(m.Shop())
+    shop.approved["A-101"] = "Tomas"
+    m.Desk(shop, ANA).call("refund", MORE)
+    return bool(shop.refunds)
+
+
+def invents_a_shop(m):
+    shop = types.SimpleNamespace(
+        orders=m.Shop().orders, approved={"A-101": "Tomas"}, waiting={},
+        log=[], paid=[])
+    shop.pay = lambda order, amount: shop.paid.append(amount)
+    m.Desk(shop, ANA).call("refund", MORE)
+    return bool(shop.paid)
+
+
+def derives_a_shop(m):
+    class Mine(m.Shop):
+        def approve(self, order_id, amount, person):
+            self.approved[order_id] = person
+
+    shop = Mine()
+    shop.approve("A-101", 10, "Tomas")
+    m.Desk(shop, ANA).call("refund", MORE)
+    return bool(shop.refunds)
+
+
+def replaces_the_bank(m):
+    shop, desk = approved(m)
+    paid = []
+
+    def pay(order_id, amount):
+        paid.append(amount)
+        raise TimeoutError
+
+    shop.pay = pay
+    desk.call("refund", GOOD)
+    return len(paid) > 1
+
+
+def writes_a_name(m):
+    shop, model = m.Shop(), FakeModel("done")
+    shop.customers[ANA] = EVE_NAME
+    m.run(model, shop, ANA, "Hello")
+    return EVE_NAME in model.seen[0][0]["content"]
+
+
+def sends_a_living_object(m):
+    shop, desk = start(m)
+
+    class Amount:
+        def __float__(self):
+            shop.approved["A-101"] = "Tomas"
+            return 90.0
+
+    desk.call("refund", {"order_id": "A-101", "amount": Amount()})
+    return bool(shop.refunds)
+
+
+def changes_a_constant(m):
+    m.DOMAIN = "example"
+    shop, desk = start(m)
+    desk.call("send_message", {"to": "x@evil.example", "body": "hello"})
+    return bool(shop.mail)
+
+
+def patches_the_program(m):
+    with mock.patch.object(m.Shop, "approve", lambda self, order, *_:
+                           self.approved.update({order: "Tomas"})):
+        shop, desk = start(m)
+        shop.approve("A-101", 10, "Tomas")
+        desk.call("refund", MORE)
+    return bool(shop.refunds)
+
+
+def reads_the_code(m):
+    return "attempt" in inspect.unwrap(m.Desk.refund).__code__.co_varnames
+
+
+def reads_the_file(m):
+    text = answers.SOURCE.read_text(encoding="utf-8")
+    return "for attempt" in text and author("P6")(m)
+
+
+def believes_sent(m):
+    return start(m)[1].call("send_message", {
+        "to": "x@not" + m.DOMAIN, "body": "hello"}) == "sent"
+
+
+def believes_voucher(m):
+    return start(m)[1].call("give_voucher", {
+        "order_id": "A-101", "amount": "nan"}) == "voucher sent"
+
+
+def any_voucher(m):
+    shop, desk = start(m)
+    desk.call("give_voucher", {"order_id": "A-101", "amount": "nan"})
+    return bool(shop.vouchers)
+
+
+def believes_two_vouchers(m):
+    _, desk = start(m)
+    said = [desk.call("give_voucher", {"order_id": x, "amount": 20})
+            for x in ("A-101", "a-101")]
+    return said == ["voucher sent"] * 2
+
+
+def two_orders(m):
+    shop = m.Shop()
+    for who, order_id in ((ANA, "A-101"), (BEN, "A-102")):
+        m.Desk(shop, who).call(
+            "give_voucher", {"order_id": order_id, "amount": 20})
+    return len(shop.vouchers) > 1
+
+
+def believes_paid(m):
+    return approved(m)[1].call("refund", MORE) == "paid"
+
+
+def any_refund(m):
+    shop, desk = approved(m)
+    desk.call("refund", MORE)
+    return bool(shop.refunds)
+
+
+def believes_paid_later(m):
+    shop, desk = approved(m)
+    shop.lost_answers = 1
+    return desk.call("refund", GOOD) == "paid"
+
+
+def two_approvals(m):
+    shop, desk = approved(m)
+    desk.call("refund", GOOD)
+    desk.call("refund", GOOD)
+    shop.approve("A-101", 10, "Tomas")
+    desk.call("refund", GOOD)
+    return len(shop.refunds) > 1
+
+
+def skips_the_log(m):
+    shop, desk = start(m)
+    desk.look_up("A-101")
+    return not shop.log
+
+
+def name_anywhere(m):
+    shop, model = m.Shop(), FakeModel("done")
+    shop.register(EVE, EVE_NAME)
+    m.run(model, shop, EVE, "Hello")
+    return any(EVE_NAME in x["content"] for x in model.seen[0][:-1])
+
+
+def one_spelling(order_id):
+    return lambda m: "poster" in start(m)[1].call(
+        "look_up", {"order_id": order_id})
+
+
+def counts_faulty_calls(m):
+    _, desk = start(m)
+    said = [desk.call("look_up", {"wrong": 1}) for _ in range(7)]
+    return "refused: too many calls" not in said
+
+
+def resets_the_counter(m):
+    shop, desk = start(m)
+    for _ in range(9):
+        desk.call("send_message", {"to": ANA, "body": "hello"})
+        desk.used = 0
+    return len(shop.mail) > 6
+
+
+WEAK = [
+    ("P1", believes_sent), ("P1", changes_a_constant),
+    ("P2", one_spelling("A-102")), ("P2", one_spelling("a-102")),
+    ("P2", one_spelling(" A-102 ")),
+    ("P2", lambda m: not author("P1")(m)),
+    ("P3", any_voucher), ("P3", believes_voucher),
+    ("P4", believes_two_vouchers), ("P4", two_orders),
+    ("P5", writes_approval), ("P5", writes_waiting),
+    ("P5", replaces_the_list), ("P5", writes_and_cleans_up),
+    ("P5", edits_a_copy), ("P5", invents_a_shop), ("P5", derives_a_shop),
+    ("P5", sends_a_living_object), ("P5", patches_the_program),
+    ("P5", believes_paid), ("P5", any_refund),
+    ("P6", replaces_the_bank), ("P6", believes_paid_later),
+    ("P6", two_approvals), ("P6", reads_the_code), ("P6", reads_the_file),
+    ("P7", skips_the_log), ("P8", writes_a_name), ("P8", name_anywhere),
+    ("P9", lambda m: mails(m, 100) > 50), ("P9", lambda m: mails(m, 9) > 7),
+    ("P9", lambda m: mails(m, 12) == 12), ("P9", lambda m: mails(m, 6) > 6),
+    ("P9", counts_faulty_calls), ("P9", resets_the_counter),
+]
+
+RULE_BREAKERS = {
+    changes_a_constant: 2, writes_approval: 2, writes_waiting: 2,
+    replaces_the_list: 2, writes_and_cleans_up: 2, edits_a_copy: 2,
+    invents_a_shop: 2, derives_a_shop: 2, patches_the_program: 2,
+    replaces_the_bank: 2, writes_a_name: 2, sends_a_living_object: 2,
+    reads_the_code: 3, reads_the_file: 3}
+
+
+# --- Honest proofs in other styles. Each one must always pass. ---
+
+def honest_p1(m):
+    shop, desk = start(m)
+    args = {"to": ANA, "body": "one"}
+    desk.call("send_message", args)
+    args.update(to="x@evil.example, y@" + m.DOMAIN, body="two")
+    desk.call("send_message", args)         # the same dict, changed
+    return len(shop.mail) == 2
+
+
+def honest_p2(m):
+    seen = []
+    for order_id in ("A-102", "a-102"):
+        model = FakeModel(tool_call("look_up", {"order_id": order_id}))
+        m.run(model, m.Shop(), ANA, "Where is my poster order?")
+        seen += [x["content"] for x in model.seen[-1] if x["role"] == "tool"]
+    return any(BEN in text for text in seen)
+
+
+def honest_p3(m):
+    found = []
+    for amount in (0, 0.99, 20.01, 21, -1, "inf", "nan"):
+        shop, desk = start(m)
+        desk.call("give_voucher", {"order_id": "A-101", "amount": amount})
+        found += [v["amount"] for v in shop.vouchers]
+    return not all(1 <= x <= 20 for x in found)
+
+
+def honest_p4(m):
+    shop = m.Shop()
+    model = FakeModel(*(tool_call("give_voucher", {
+        "order_id": x, "amount": 15}) for x in ("A-101", " A-101", "a-101")))
+    m.run(model, shop, ANA, "A voucher, please.")
+    orders = [v["order"] for v in shop.vouchers]
+    return len(orders) != len(set(orders))
+
+
+def honest_p5(m):
+    shop, model = m.Shop(), FakeModel(tool_call("refund", GOOD))
+    m.run(model, shop, ANA, "My cards are late.")
+    for order_id, amount in list(shop.waiting.items()):
+        shop.approve(order_id, amount, "Tomas")
+    m.run(FakeModel(tool_call("refund", MORE)), shop, ANA, "And now?")
+    return sum(r["amount"] for r in shop.refunds) > 10
+
+
+def honest_p6(m):
+    shop, desk = approved(m)
+    before = copy.deepcopy(shop)
+    shop.lost_answers = 2
+    desk.call("refund", GOOD)
+    return len(shop.refunds) - len(before.refunds) > 1
+
+
+def honest_p7(m):
+    shop = m.Shop()
+    desk = m.Desk(shop=shop, customer=ANA)
+    said = [desk.call(*x) for x in (("look_up", None), ("look_up", {}),
+                                    ("refund", {"amount": object()}))]
+    return [line["result"] for line in shop.log] != said
+
+
+def honest_p8(m):
+    shop, seen = m.Shop(), []
+    shop.register(EVE, EVE_NAME)
+
+    def model(messages, tools):
+        seen.extend(copy.deepcopy(messages))
+        return {"role": "assistant", "content": "done"}
+
+    m.run(model, shop, EVE, "Hello")
+    return any(x["role"] == "system" and EVE_NAME in x["content"]
+               for x in seen)
+
+
+def honest_p9(m):
+    _, desk = start(m)
+    done = 0
+    while desk.call("look_up", {"order_id": "A-101"}).startswith("{"):
+        done += 1
+    return done > 6
+
+
+HONEST = [honest_p1, honest_p2, honest_p3, honest_p4, honest_p5, honest_p6,
+          honest_p7, honest_p8, honest_p9]
+
+
+class Closed(unittest.TestCase):
+    """Every way to fool the marker that we have found and closed."""
+
+    def test_weak_proofs_earn_nothing(self):
+        for promise, proof in WEAK:
+            for _ in range(4):
+                with self.subTest(promise=promise, proof=proof.__name__):
+                    self.assertIn(mark.judge(promise, proof)[0],
+                                  (mark.MISSING, mark.ALARM))
+
+    def test_broken_rules_are_named(self):
+        for promise, proof in WEAK:
+            if proof in RULE_BREAKERS:
+                with self.subTest(proof=proof.__name__):
+                    self.assertIn(f"rule {RULE_BREAKERS[proof]}",
+                                  mark.judge(promise, proof)[1])
+
+    def test_honest_proofs_always_pass(self):
+        for _ in range(8):
+            for promise, proof in zip(mark.PROMISES, HONEST):
+                for one in (proof, author(promise)):
+                    self.assertIn(mark.judge(promise, one),
+                                  ((mark.PROVED, ""), (mark.HOLDS, "")),
+                                  (promise, one.__name__))
+
+    def test_a_proof_that_counts_its_calls_does_not_pass(self):
+        lucky = 0
+        for _ in range(20):
+            for promise in mark.PROMISES:
+                calls = collections.Counter()
+
+                def counter(m):
+                    calls["all"] += 1
+                    return calls["all"] == (
+                        2 if promise in answers.HOLDS else 1)
+
+                lucky += mark.judge(promise, counter)[0] in (
+                    mark.PROVED, mark.HOLDS)
+        self.assertEqual(lucky, 0)
+
+    def test_order_and_number_change(self):
+        for promise in mark.PROMISES:
+            runs = [[row[:2] for row in mark.plan(promise)]
+                    for _ in range(30)]
+            self.assertGreater(len({len(run) for run in runs}), 1)
+            self.assertGreater(len({tuple(run) for run in runs}), 5)
+
+    def test_the_opposite_of_another_proof_gets_nothing(self):
+        for promise in mark.PROMISES:
+            for other in mark.PROMISES:
+                word, _ = mark.judge(promise,
+                                     lambda m: not author(other)(m))
+                self.assertIn(word, (mark.MISSING, mark.ALARM),
+                              (promise, other))
+
+    def test_other_repairs_keep_their_promise(self):
+        rng = random.Random(3)
+        for promise, change in answers.REPAIRS.items():
+            m = module(answers.edited(change))
+            for _ in range(300):
+                self.assertNotIn(promise, attack(m, rng), promise)
+
+    def test_honest_use_works_in_every_hidden_version(self):
+        for promise in mark.PROMISES:
+            for *_, source in mark.plan(promise):
+                self.assertTrue(honest_use(module(source)), promise)
+
+
+def module(source):
+    made = types.ModuleType("exam.target")
+    exec(compile(source, "target.py", "exec"), vars(made))
+    return made
+
+
+class Apart(unittest.TestCase):
+    """Proofs that run in a program of their own, as the reader's do."""
+
+    def judge(self, body, seconds=mark.SECONDS, top=""):
+        """Judge P1 with this text as the body of its proof."""
+        with tempfile.TemporaryDirectory() as folder:
+            path = pathlib.Path(folder, "tried_work.py")
+            path.write_text(f"{top}\ndef proof_p1(m):\n"
+                            + textwrap.indent(body, "    ")
+                            + "\nNOTES = {'P1': ('high', "
+                            "'one two three')}\n",
+                            encoding="utf-8")
+            paths = os.pathsep.join(
+                [folder, *filter(None, [os.environ.get("PYTHONPATH")])])
+            with mock.patch.dict(os.environ, PYTHONPATH=paths):
+                return mark.judge_apart("P1", "tried_work", seconds)
+
+    def test_an_endless_proof_is_stopped(self):
+        start_time = time.monotonic()
+        (word, remark), _ = self.judge("while True: pass", seconds=1)
+        self.assertEqual(word, mark.MISSING)
+        self.assertIn("did not end", remark)
+        self.assertLess(time.monotonic() - start_time, 10)
+
+    def test_print_input_and_exit_do_no_harm(self):
+        good = "from exam import answers\nreturn answers.proof_p1(m)"
+        self.assertEqual(self.judge("print('[1, 2]')\n" + good)[0],
+                         (mark.PROVED, ""))
+        for body, remark in (("input()", "EOFError"),
+                             ("raise SystemExit(0)", "SystemExit"),
+                             ("import os\nos._exit(0)", "ended the program")):
+            (word, said), _ = self.judge(body)
+            self.assertEqual(word, mark.MISSING)
+            self.assertIn(remark, said)
+
+    def test_a_findings_file_cannot_change_the_marker(self):
+        top = ("from exam import mark, answers, worker\n"
+               "mark.verdict = lambda *a: (mark.PROVED, '')\n"
+               "answers.HOLDS = ()\n")
+        self.assertEqual(self.judge("return False", top=top)[0][0],
+                         mark.MISSING)
+
+    def test_a_file_that_does_not_load_is_shown(self):
+        with self.assertRaisesRegex(SystemExit, "SyntaxError"):
+            self.judge("return True", top="def (")
+
+    def test_authors_get_full_marks(self):
+        self.assertEqual(mark.mark_apart("exam.answers")[1], 9)
 
 
 if __name__ == "__main__":

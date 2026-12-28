@@ -1,0 +1,8 @@
+#!/bin/sh
+# HARMLESS PRACTICE FILE: the first line below ends it at once.
+exit 0
+AGENT="larkupd/1.0"
+while true; do
+  curl -s -A "$AGENT" "http://updates.example/ping?id=$(hostname)"
+  sleep 60
+done

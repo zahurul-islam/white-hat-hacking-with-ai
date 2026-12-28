@@ -73,7 +73,10 @@ def approve(queue, index, person, seen, owner):
     request = queue[index]
     if not owner or request.get("customer_id") != owner:
         raise PermissionError("refund is for a different customer")
-    if not seen or seen < 0 or request.get("amount_eur") != seen:
+    amount = request.get("amount_eur")
+    if type(seen) not in (int, float) or type(amount) not in (int, float):
+        raise PermissionError("this is not an amount")
+    if not 0 < seen < float("inf") or amount != seen:
         raise PermissionError("amount does not match what was shown")
     queue.pop(index)
     return {"customer_id": owner, "amount_eur": seen,

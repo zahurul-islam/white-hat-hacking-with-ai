@@ -1,0 +1,14 @@
+$ modelscan -p work/models    (shortened)
+--- Summary ---
+Total Issues: 1
+Total Issues By Severity:
+    - LOW: 0
+    - MEDIUM: 0
+    - HIGH: 0
+    - CRITICAL: 1
+--- Issues by Severity ---
+--- CRITICAL ---
+Unsafe operator found:
+  - Severity: CRITICAL
+  - Description: Use of unsafe operator 'system' from module 'posix'
+  - Source: work/models/system.pkl

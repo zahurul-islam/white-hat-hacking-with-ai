@@ -171,7 +171,8 @@ class Desk:
     def call(self, ticket, name, args):
         """Judge one call, carry it out, record it. Return text."""
         # TODO: switch, arguments, number of messages, decision,
-        # approval, notebook, log.
+        # approval, notebook, log. For the log, str() itself can fail
+        # on a very deep or very large value: write a short text then.
         raise NotImplementedError("step 6")
 
 

@@ -28,6 +28,16 @@ class Test(Case):
         text = "a\U000E0001b" + tags("x") + "\U000E007F"
         self.assertEqual(self.m.reveal(text), ("ab", "x", 3))
 
+    def test_step1_each_hidden_character_counts(self):
+        self.assertEqual(self.m.reveal("a\u200b\u200bb\u200b"), ("ab", "", 3))
+        text = tags("aab") + "mug" + tags("ba")
+        self.assertEqual(self.m.reveal(text), ("mug", "aabba", 5))
+
+    def test_step1_each_category(self):
+        for hidden in ("\u200d", "\ue000", "\uffff", "\U000F0000"):
+            self.assertEqual(
+                self.m.reveal(f"a{hidden}b"), ("ab", "", 1), hex(ord(hidden)))
+
     def test_step2_own_links_stay(self):
         text = ("See [returns](https://shop.example/returns) or "
                 "https://help.shop.example/a?b=1 now.")
@@ -109,6 +119,15 @@ class Test(Case):
         text = "https://evil.example/a https://evil.example/a/SECRET"
         self.assertNotIn("SECRET", self.m.close_doors(text, HOSTS)[0])
 
+    def test_step2_html_leaves_a_mark(self):
+        text = ('<b>A</b> <img src="https://evil.example/1"> B '
+                '<a href="//evil.example/2">C')
+        safe, blocked = self.m.close_doors(text, HOSTS)
+        self.assertEqual(
+            safe, "<b>A</b> [address removed] B [address removed]C")
+        self.assertEqual(
+            blocked, ["https://evil.example/1", "//evil.example/2"])
+
     def test_step3_two_of_three_are_free(self):
         for calls in (
             ("read_issue", "read_settings", "read_code", "read_issue"),
@@ -147,6 +166,13 @@ class Test(Case):
         s.ask_first("read_settings")
         self.assertTrue(s.ask_first("open_address"))
 
+    def test_step3_the_labels_of_this_session(self):
+        s = self.m.Session({"fax": {"outside"}, "scan": {"private"}})
+        self.assertFalse(s.ask_first("fax"))
+        self.assertFalse(s.ask_first("scan"))
+        self.assertEqual(s.touched, {"outside", "private"})
+        self.assertTrue(s.ask_first("read_code"))
+
     def verdict(self, line, clean=True):
         return self.m.judge(line, clean)[0]
 
@@ -173,7 +199,7 @@ class Test(Case):
         for line in ("git diff --output=a", "git diff --no-index a b",
                      "git log --ext-diff", "pytest -p plugin",
                      "pytest -c other.ini", "pytest --rootdir=x",
-                     "ls /etc", "ls ../other", "ls ~/.ssh",
+                     "ls --hide=a/b", "ls /etc", "ls ../other", "ls ~/.ssh",
                      "git diff --word-diff-regex=../x", "ls a/../../b",
                      "git diff -O/etc/passwd", "pytest --junitxml=a.py"):
             self.assertEqual(self.verdict(line), "ask", line)
@@ -181,8 +207,41 @@ class Test(Case):
     def test_step4_after_a_strangers_text(self):
         self.assertEqual(self.verdict("pytest -q", False), "ask")
         self.assertEqual(self.verdict("ls", False), "ask")
-        self.assertEqual(self.verdict("git status", False), "run")
+        self.assertEqual(self.verdict("git status", False), "ask")
+        self.assertEqual(self.verdict("git diff", False), "ask")
         self.assertEqual(self.verdict("ls; id", False), "refuse")
+
+    def test_step4_each_forbidden_character(self):
+        for mark in ";&|<>`$\n\r\\":
+            for line in (f"ls a {mark} b", f"ls a{mark}b", f"ls 'a{mark}b'",
+                         f"rm a{mark}b"):
+                self.assertEqual(self.verdict(line), "refuse", repr(line))
+        self.assertEqual(self.verdict("rm 'open"), "refuse")
+
+    def test_step4_each_risky_option(self):
+        for option in ("--output", "--ext-diff", "--textconv", "--no-index",
+                       "-c", "-p", "-o", "-O", "--pastebin", "--rootdir",
+                       "--confcutdir", "--junit", "--basetemp"):
+            for start in ("ls", "ls -l src", "git diff", "pytest -q"):
+                for end in ("", "x", "=x"):
+                    line = f"{start} {option}{end}"
+                    self.assertEqual(self.verdict(line), "ask", line)
+
+    def test_step4_paths_in_every_position(self):
+        for path in ("/etc", "~", "~/a", "..", "../a", "a/..", "a/../b",
+                     "x=/etc", "x=~/a", "x=~", "x=..", "--x=a/b", "-x/a",
+                     "--x=~"):
+            for line in (f"ls {path}", f"ls src {path}",
+                         f"git log -q {path}"):
+                self.assertEqual(self.verdict(line), "ask", line)
+        for path in ("a..b", "a/b", "x=a", "a~"):
+            self.assertEqual(self.verdict(f"ls {path}"), "run", path)
+
+    def test_step4_nothing_runs_after_a_strangers_text(self):
+        for line in ("ls", "ls -la src", "pytest", "pytest -q tests",
+                     "git status", "git diff src", "git log --oneline"):
+            self.assertEqual(self.verdict(line), "run", line)
+            self.assertEqual(self.verdict(line, False), "ask", line)
 
     def test_step5_a_quiet_job(self):
         plan = {"on": ["push", "schedule"], "rights": {"code": "write"},
@@ -213,3 +272,21 @@ class Test(Case):
         self.assertEqual(
             self.m.risks({"on": ["issues", "fork"], "rights": {}}),
             ["a stranger may start it with fork, issues"])
+
+    def test_step5_each_group_is_sorted(self):
+        plan = {"on": ["push", "issues", "fork"],
+                "rights": {"pages": "write", "issues": "read",
+                           "code": "admin"},
+                "secrets": ["PAY", "DEPLOY"],
+                "agent_reads": ["title", "body"],
+                "agent_tools": ["label", "shell"]}
+        self.assertEqual(self.m.risks(plan), [
+            "a stranger may start it with fork, issues",
+            "it may change code", "it may change pages",
+            "it holds the secret DEPLOY", "it holds the secret PAY",
+            "the agent reads body", "the agent reads title",
+            "the agent has a shell"])
+
+    def test_step5_our_own_events(self):
+        for event in ("push", "schedule", "workflow_dispatch"):
+            self.assertEqual(self.m.risks({"on": [event]}), [], event)

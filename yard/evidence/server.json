@@ -1,0 +1,22 @@
+{
+  "ss": "LISTEN 0 128 0.0.0.0:22 0.0.0.0:*\nLISTEN 0 4096 127.0.0.1:5432 0.0.0.0:*\nLISTEN 0 128 0.0.0.0:11434 0.0.0.0:*\nLISTEN 0 511 192.0.2.10:443 0.0.0.0:*\nLISTEN 0 128 [::1]:631 [::]:*\n",
+  "jobs": [["root", "/srv/jobs/copy_orders.sh"],
+           ["root", "/usr/local/bin/rotate"],
+           ["root", "/opt/agent/update.sh"],
+           ["mara", "/home/mara/remind.sh"]],
+  "files": {
+    "/srv/jobs": {"owner": "root", "group": "root", "mode": "0777"},
+    "/srv/jobs/copy_orders.sh": {"owner": "root", "group": "root", "mode": "0755"},
+    "/usr/local/bin": {"owner": "root", "group": "root", "mode": "0755"},
+    "/usr/local/bin/rotate": {"owner": "root", "group": "root", "mode": "0755"},
+    "/opt/agent": {"owner": "root", "group": "agents", "mode": "0755"},
+    "/opt/agent/update.sh": {"owner": "root", "group": "agents", "mode": "0775"},
+    "/home/mara": {"owner": "mara", "group": "mara", "mode": "0750"},
+    "/home/mara/remind.sh": {"owner": "mara", "group": "mara", "mode": "0700"}
+  },
+  "policy": [
+    {"effect": "allow", "actions": ["store:*"], "resources": ["orders/*"]},
+    {"effect": "allow", "actions": ["store:Get*"], "resources": ["*"]},
+    {"effect": "deny", "actions": ["*"], "resources": ["keys/*"]}
+  ]
+}

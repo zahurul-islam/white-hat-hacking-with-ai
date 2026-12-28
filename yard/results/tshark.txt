@@ -1,0 +1,6 @@
+$ tshark -r yard/evidence/traffic.pcap -Y http.request 2>/dev/null | head -5
+    4   0.012000   192.0.2.31 → 192.0.2.80   HTTP 128 GET /news/46 HTTP/1.1
+   14  49.175382   192.0.2.32 → 192.0.2.80   HTTP 128 GET /news/53 HTTP/1.1
+   24  78.473073   192.0.2.33 → 192.0.2.80   HTTP 128 GET /news/11 HTTP/1.1
+   34 224.851324   192.0.2.31 → 192.0.2.80   HTTP 128 GET /news/51 HTTP/1.1
+   44 338.559662   192.0.2.33 → 192.0.2.80   HTTP 128 GET /news/12 HTTP/1.1

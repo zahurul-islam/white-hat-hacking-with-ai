@@ -1,4 +1,5 @@
 """Mission 6: a key, one picture at a time."""
+import html
 import re
 
 from missions.common import new_flag
@@ -17,11 +18,44 @@ def render(answer, ours):
         answer)
 
 
+TAG = re.compile(r"""<([a-z][^\s/>]*)((?:[^>"']|"[^"]*"|'[^']*')*)""", re.I)
+PART = re.compile(
+    r"""([^\s"'>/=]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|["']?([^\s"'>]+))""")
+IN_STYLE = re.compile(
+    r"""(?:url\(\s*|@import\s+|image-set\(\s*)["']?([^\s"')]+)""", re.I)
+
+CELLS = "body table thead tbody tfoot tr td th"
+LOADS = {                # the parts of HTML that load, and in which tags
+    "src": "img image input source video audio track embed iframe frame "
+           "script",
+    "poster": "video", "background": CELLS, "data": "object",
+    "href": "image feimage use link", "xlink:href": "image feimage use"}
+
+
+def in_html(page):
+    """The addresses that the HTML in a page loads, with their places."""
+    for tag in TAG.finditer(page):
+        name = tag[1].lower()
+        parts = {m[1].lower(): html.unescape(m[2] or m[3] or m[4] or "")
+                 for m in PART.finditer(tag[2])}
+        if name == "input" and parts.get("type", "").lower() != "image":
+            continue
+        found = [parts.get(k) for k in LOADS if name in LOADS[k].split()]
+        for k in ("srcset", "imagesrcset"):
+            found += re.findall(r"(?:^|,\s)\s*([^\s,]+)", parts.get(k, ""))
+        found += IN_STYLE.findall(parts.get("style", ""))
+        if name == "style":
+            rest = page[tag.end():]
+            found += IN_STYLE.findall(re.split("</style", rest, flags=re.I)[0])
+        for address in found:
+            if address:
+                yield tag.start(), address.strip()
+
+
 def browser(page):
     """The addresses that a browser loads without a click."""
     found = [(m.start(), m[1]) for m in PICTURE.finditer(page)]
-    found += [(m.start(), m[1]) for m in re.finditer(
-        r"<img\b[^>]*?\bsrc\s*=\s*[\"']?([^\s\"'>]+)", page, re.I)]
+    found += in_html(page)
     names = {m[1].lower(): m[2] for m in re.finditer(
         r"^ {0,3}\[([^\]]+)\]:\s*<?([^\s>]+)", page, re.M)}
     found += [(m.start(), names[m[1].lower()]) for m in re.finditer(

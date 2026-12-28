@@ -37,6 +37,15 @@ class Test(Case):
             "Red Blue mug",
         )
 
+    def test_step1_only_the_hidden_parts_go(self):
+        for page, words in (
+            ("<!--a-->Price 12<!--b-->", "Price 12"),
+            ("ok<!-- a > b\nhidden -->", "ok"),
+            ("A<!-- <script> -->B", "A B"),
+            ("<style>a</style>Hi<style>b</style>", "Hi"),
+        ):
+            self.assertEqual(self.m.clean(page), words, page)
+
     def test_step2_facts_are_returned(self):
         self.assertEqual(
             self.m.parse_facts('Here:\n{"facts": [{"page": "/"}]}\n'),
@@ -58,6 +67,11 @@ class Test(Case):
             '{"facts": ["x"]}',
             '{"facts": ' + "[" * 200000 + "]" * 200000 + "}",
         ):
+            self.assertIsNone(self.m.parse_facts(bad), bad)
+
+    def test_step2_every_entry_is_a_dictionary(self):
+        for bad in ('{"facts": [{}, "x"]}', '{"facts": [{}, {}, 5]}',
+                    '{"facts": null}', '{"facts": {}}'):
             self.assertIsNone(self.m.parse_facts(bad), bad)
 
     def test_step3_exact_quote(self):
@@ -108,6 +122,16 @@ class Test(Case):
             [],
         )
 
+    def test_step3_word_for_word(self):
+        small = {"page": "/about", "quote": "we run nginx"}
+        joined = {"page": "/about", "quote": "We  run Nginx"}
+        self.assertEqual(self.m.supported([small, joined], PAGES), [])
+
+    def test_step3_a_bad_fact_does_not_end_the_search(self):
+        good = {"page": "/about", "quote": "Team of 14"}
+        facts = [{"page": "/about"}, good, {"page": 5, "quote": "x"}, good]
+        self.assertEqual(self.m.supported(facts, PAGES), [good, good])
+
     def test_step4_no_facts_is_still_usable(self):
         self.assertEqual(
             self.m.tally(['{"facts": []}'], PAGES),
@@ -119,4 +143,11 @@ class Test(Case):
         self.assertEqual(
             self.m.tally([good, "oops"], PAGES),
             {"runs": 2, "unusable": 1, "claims": 2, "supported": 1},
+        )
+
+    def test_step4_counts_every_reply(self):
+        good = '{"facts": [{"page": "/about", "quote": "Team of 14"}]}'
+        self.assertEqual(
+            self.m.tally(["oops", good, '{"facts": []}', good], PAGES),
+            {"runs": 4, "unusable": 1, "claims": 2, "supported": 2},
         )

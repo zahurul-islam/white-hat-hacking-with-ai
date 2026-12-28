@@ -225,3 +225,53 @@ Code: [`challenges/ch20.py`](../challenges/ch20.py)
 The forms fit this one kind of flaw. For the folder flaw in the live program you need others, for example `..\` or a path that starts with a slash. Write the forms before you see the repair. Otherwise you will choose the ones that it already handles.
 
 Code: [`challenges/ch21.py`](../challenges/ch21.py)
+
+## Chapter 22
+
+`takeovers` looks at the file and the folder around it. But whoever may change `/srv` can move the whole folder `jobs` away and put another one there. So `weak_folders` walks up, one folder at a time, until it reaches the root of the file system.
+
+At each folder it asks the same question as before: may this user write and execute here, and does the sticky bit protect the name? The sticky bit looks at the owner of the thing inside, and on the way up this thing is the folder below. That is why the function keeps both.
+
+A folder that is missing in the list is reported. This makes the first run noisy, and it shows you which folders your list has forgotten.
+
+Code: [`challenges/ch22.py`](../challenges/ch22.py)
+
+## Chapter 23
+
+`crossed` knows one rule: everybody sees only their own things. Real companies have more. The head of the team may see the orders of the team, and the accountant sees the payments. So `broken_rules` takes a table: who, what, allowed or not.
+
+The function reports two kinds of difference. A leak is what you expect from a security test. The other kind, "locked out", is just as useful: somebody who should see a page and does not will soon ask a colleague for the password.
+
+The hard part of this challenge is not the code. It is the table. Fill it in together with the owner. In most companies you will find two or three lines about which nobody agrees, and these lines are your first finding.
+
+Code: [`challenges/ch23.py`](../challenges/ch23.py)
+
+## Chapter 24
+
+`ready` chooses the newest version that has been public for some days. The test uses the real dates of the attack on Trivy: on 19 March 2026 the false version was hours old, and a waiting time of seven days would have left you with the version before it.
+
+Two details matter. The versions are tuples of numbers, because as text "0.10" stands before "0.9". And there is a way around the waiting time, the parameter `urgent`. A repair for a flaw that is attacked today must not wait a week. Give this decision to a person, and write down the reason.
+
+Waiting helps only if somebody else looks in the meantime. If everybody waited, nobody would find the attack in the first week. So it is a help for the many and no replacement for the fingerprint.
+
+Code: [`challenges/ch24.py`](../challenges/ch24.py)
+
+## Chapter 25
+
+In the lab one infected desk caused 55 alarms. `cases` turns them into one line: when it began, when it was last seen, which rule, which machine, and how often.
+
+The parameter `quiet` decides when a new case begins. An hour is a good start for a heartbeat of a minute. If you choose it too small, one attack becomes twenty tickets. If you choose it too large, a second attack a day later hides behind the first.
+
+Keep the single alarms in the storage. The case is for the person on duty, and the details are for the investigation. And let the count be seen: 55 calls and 2 calls are different stories, although both are one case.
+
+Code: [`challenges/ch25.py`](../challenges/ch25.py)
+
+## Chapter 26
+
+`Leash` stands around `command` and adds memory. A single wish can look fine, and forty of them in a row are a problem.
+
+It does three things. A budget limits how many commands can go out. The same command is not sent twice, because a confused agent likes to repeat itself. And after a few refused wishes the agent is stopped until a person has read them.
+
+The last rule comes from our measurement: a note on a page led the agent out of the scope in 6 of 20 tries. A wish for a foreign host is rarely a plan of the agent. It is a sign that something it has read is talking to it. So the list `refused` is not rubbish. It is the cheapest alarm that you have.
+
+Code: [`challenges/ch26.py`](../challenges/ch26.py)

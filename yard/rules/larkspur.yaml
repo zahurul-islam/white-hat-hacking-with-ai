@@ -1,0 +1,26 @@
+rules:
+  - id: glued-query
+    languages: [python]
+    severity: ERROR
+    message: Text from a request reaches a database query.
+    mode: taint
+    pattern-sources:
+      - pattern: flask.request.$ANY
+    pattern-sinks:
+      - patterns:
+          - pattern: $DB.execute($QUERY, ...)
+          - focus-metavariable: $QUERY      # beside a single pattern it has no effect
+  - id: glued-query-simple
+    languages: [python]
+    severity: WARNING
+    message: A query is glued together from pieces.
+    pattern: $DB.execute("..." + $X, ...)
+  - id: shell-command
+    languages: [python]
+    severity: ERROR
+    message: Text from a request reaches a shell.
+    mode: taint
+    pattern-sources:
+      - pattern: flask.request.$ANY
+    pattern-sinks:
+      - pattern: subprocess.$CALL(..., shell=True, ...)

@@ -13,8 +13,8 @@ LEVELS = (
     ("Level 1: Apprentice", range(1, 7), (1, 2, 3, 4)),
     ("Level 2: Tester of AI systems", range(7, 11), (5, 6, 7, 8)),
     ("Level 3: Defender and builder",
-     (*range(11, 16), *range(18, 22)), (9, 10, 11)),
-    ("Level 4: Lead", (16, 17), (12,)),
+     (*range(11, 16), *range(18, 26)), (9, 10, 11)),
+    ("Level 4: Lead", (16, 17, 26), (12,)),
 )
 
 

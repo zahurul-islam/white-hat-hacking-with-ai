@@ -1,0 +1,313 @@
+The commands of yard/PROXY.md and what they printed, on 28 December 2026.
+mitmproxy 12.3.2, curl 8.18.0, Linux. The accounts and orders are invented,
+and the sessions ended when the portal stopped. dump is the short name from
+the guide. The commands stand on one line here.
+
+$ ss -ltn | grep -E ':(8080|8088|8089) '
+LISTEN 0      100        127.0.0.1:8080       0.0.0.0:*
+LISTEN 0      5          127.0.0.1:8089       0.0.0.0:*
+LISTEN 0      5          127.0.0.1:8088       0.0.0.0:*
+
+$ curl -s -x http://127.0.0.1:8080 -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8089/
+403
+
+$ curl -s -x http://127.0.0.1:8080 -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8088/orders
+401
+
+$ curl -s -x http://127.0.0.1:8080 -c work/nils.txt -d 'name=nils&password=anchor-77' http://127.0.0.1:8088/login
+<!doctype html><html lang='en'><title>Welcome</title><h1>Welcome</h1><p>Signed in as nils.</p><p><a href='/'>Home</a> <a href='/login'>Sign in</a> <a href='/search?q=mug'>Search</a> <a href='/orders'>Orders</a></p></html>
+$ curl -s -x http://127.0.0.1:8080 -c work/mara.txt -d 'name=mara&password=tulip-41' http://127.0.0.1:8088/login
+<!doctype html><html lang='en'><title>Welcome</title><h1>Welcome</h1><p>Signed in as mara.</p><p><a href='/'>Home</a> <a href='/login'>Sign in</a> <a href='/search?q=mug'>Search</a> <a href='/orders'>Orders</a></p></html>
+$ curl -s -x http://127.0.0.1:8080 -b work/nils.txt http://127.0.0.1:8088/orders
+<!doctype html><html lang='en'><title>Orders</title><h1>Orders</h1><p><a href='/api/orders/1002'>Order 1002</a></p><p><a href='/'>Home</a> <a href='/login'>Sign in</a> <a href='/search?q=mug'>Search</a> <a href='/orders'>Orders</a></p></html>
+$ curl -s -x http://127.0.0.1:8080 -b work/nils.txt http://127.0.0.1:8088/api/orders/1002
+{"customer": "nils", "item": "Tea pot", "address": "Mill Lane 9"}
+$ curl -s -x http://127.0.0.1:8080 -b work/mara.txt http://127.0.0.1:8088/api/orders/1001
+{"customer": "mara", "item": "Blue mug", "address": "Harbour Street 4"}
+--- second terminal
+[10:32:01.129] HTTP(S) proxy listening at 127.0.0.1:8080.
+[10:32:03.868][127.0.0.1:50128] client connect
+127.0.0.1:50128: GET http://127.0.0.1:8089/
+              << 403 Forbidden 0b
+[10:32:03.871][127.0.0.1:50128] client disconnect
+[10:32:03.879][127.0.0.1:50142] client connect
+[10:32:03.881][127.0.0.1:50142] server connect 127.0.0.1:8088
+127.0.0.1:50142: GET http://127.0.0.1:8088/orders
+              << 401 Unauthorized 216b
+[10:32:03.883][127.0.0.1:50142] client disconnect
+[10:32:03.884][127.0.0.1:50142] server disconnect 127.0.0.1:8088
+[10:32:03.894][127.0.0.1:50152] client connect
+[10:32:03.896][127.0.0.1:50152] server connect 127.0.0.1:8088
+127.0.0.1:50152: POST http://127.0.0.1:8088/login
+              << 200 OK 221b
+[10:32:03.902][127.0.0.1:50152] client disconnect
+[10:32:03.902][127.0.0.1:50152] server disconnect 127.0.0.1:8088
+[10:32:03.912][127.0.0.1:50158] client connect
+[10:32:03.913][127.0.0.1:50158] server connect 127.0.0.1:8088
+127.0.0.1:50158: POST http://127.0.0.1:8088/login
+              << 200 OK 221b
+[10:32:03.918][127.0.0.1:50158] client disconnect
+[10:32:03.918][127.0.0.1:50158] server disconnect 127.0.0.1:8088
+[10:32:03.931][127.0.0.1:50160] client connect
+[10:32:03.933][127.0.0.1:50160] server connect 127.0.0.1:8088
+127.0.0.1:50160: GET http://127.0.0.1:8088/orders
+              << 200 OK 242b
+[10:32:03.937][127.0.0.1:50160] client disconnect
+[10:32:03.937][127.0.0.1:50160] server disconnect 127.0.0.1:8088
+[10:32:03.951][127.0.0.1:50170] client connect
+[10:32:03.954][127.0.0.1:50170] server connect 127.0.0.1:8088
+127.0.0.1:50170: GET http://127.0.0.1:8088/api/orders/1002
+              << 200 OK 65b
+[10:32:03.957][127.0.0.1:50170] client disconnect
+[10:32:03.957][127.0.0.1:50170] server disconnect 127.0.0.1:8088
+[10:32:03.973][127.0.0.1:50182] client connect
+[10:32:03.975][127.0.0.1:50182] server connect 127.0.0.1:8088
+127.0.0.1:50182: GET http://127.0.0.1:8088/api/orders/1001
+              << 200 OK 71b
+[10:32:03.977][127.0.0.1:50182] client disconnect
+[10:32:03.977][127.0.0.1:50182] server disconnect 127.0.0.1:8088
+
+$ dump -nr work/proxy.flow --set flow_detail=3 '~m POST & ~b nils'
+[10:32:04.283] Only processing flows that match "~m POST & ~b nils"
+127.0.0.1:50152: POST http://127.0.0.1:8088/login
+    Host: 127.0.0.1:8088
+    User-Agent: curl/8.18.0
+    Accept: */*
+    Proxy-Connection: Keep-Alive
+    Content-Length: 28
+    Content-Type: application/x-www-form-urlencoded
+
+    name: nils
+    password: anchor-77
+
+ << 200 OK 221b
+    Server: LarkspurPortal/1.4
+    Date: Mon, 28 Dec 2026 09:32:03 GMT
+    Content-Type: text/html; charset=utf-8
+    Content-Length: 221
+    Set-Cookie: sid=5fd6936f5268fc4ab124154be3f42f28; Path=/
+
+    <!doctype html>
+    <html lang='en'>
+    <title>Welcome</title>
+    <h1>Welcome</h1>
+    <p>Signed in as nils.</p>
+    <p>
+      <a href='/'>Home</a>
+      <a href='/login'>Sign in</a>
+      <a href='/search?q=mug'>Search</a>
+      <a href='/orders'>Orders</a>
+    </p>
+    </html>
+
+
+$ dump -nr work/proxy.flow --set flow_detail=2 '~u /orders'
+[10:32:04.696] Only processing flows that match "~u /orders"
+127.0.0.1:50142: GET http://127.0.0.1:8088/orders
+    Host: 127.0.0.1:8088
+    User-Agent: curl/8.18.0
+    Accept: */*
+    Proxy-Connection: Keep-Alive
+ << 401 Unauthorized 216b
+    Server: LarkspurPortal/1.4
+    Date: Mon, 28 Dec 2026 09:32:03 GMT
+    Content-Type: text/html; charset=utf-8
+    Content-Length: 216
+127.0.0.1:50160: GET http://127.0.0.1:8088/orders
+    Host: 127.0.0.1:8088
+    User-Agent: curl/8.18.0
+    Accept: */*
+    Proxy-Connection: Keep-Alive
+    Cookie: sid=5fd6936f5268fc4ab124154be3f42f28
+ << 200 OK 242b
+    Server: LarkspurPortal/1.4
+    Date: Mon, 28 Dec 2026 09:32:03 GMT
+    Content-Type: text/html; charset=utf-8
+    Content-Length: 242
+127.0.0.1:50170: GET http://127.0.0.1:8088/api/orders/1002
+    Host: 127.0.0.1:8088
+    User-Agent: curl/8.18.0
+    Accept: */*
+    Proxy-Connection: Keep-Alive
+    Cookie: sid=5fd6936f5268fc4ab124154be3f42f28
+ << 200 OK 65b
+    Server: LarkspurPortal/1.4
+    Date: Mon, 28 Dec 2026 09:32:03 GMT
+    Content-Type: application/json
+    Content-Length: 65
+127.0.0.1:50182: GET http://127.0.0.1:8088/api/orders/1001
+    Host: 127.0.0.1:8088
+    User-Agent: curl/8.18.0
+    Accept: */*
+    Proxy-Connection: Keep-Alive
+    Cookie: sid=791fa38b06023166f07fc51b27366f62
+ << 200 OK 71b
+    Server: LarkspurPortal/1.4
+    Date: Mon, 28 Dec 2026 09:32:03 GMT
+    Content-Type: application/json
+    Content-Length: 71
+
+$ dump -nr work/proxy.flow -w work/order.flow '~u /api/orders/1001'
+[10:32:05.114] Only processing flows that match "~u /api/orders/1001"
+127.0.0.1:50182: GET http://127.0.0.1:8088/api/orders/1001
+              << 200 OK 71b
+
+$ NILS=$(awk '$6=="sid" {print $7}' work/nils.txt)
+
+$ dump -n -C work/order.flow --modify-headers "/~q/Cookie/sid=$NILS" -w work/replay.flow --set flow_detail=3
+[10:32:05.557] [replay] server connect 127.0.0.1:8088
+[replay]: GET http://127.0.0.1:8088/api/orders/1001
+    Host: 127.0.0.1:8088
+    User-Agent: curl/8.18.0
+    Accept: */*
+    Proxy-Connection: Keep-Alive
+    Cookie: sid=5fd6936f5268fc4ab124154be3f42f28
+
+ << 200 OK 71b
+    Server: LarkspurPortal/1.4
+    Date: Mon, 28 Dec 2026 09:32:05 GMT
+    Content-Type: application/json
+    Content-Length: 71
+
+    {
+        "customer": "mara",
+        "item": "Blue mug",
+        "address": "Harbour Street 4"
+    }
+
+[10:32:05.562] [replay] server disconnect 127.0.0.1:8088
+
+$ dump -n -C work/order.flow --modify-headers '/~q/Cookie/' -w +work/replay.flow --set flow_detail=3
+[10:32:05.976] [replay] server connect 127.0.0.1:8088
+[replay]: GET http://127.0.0.1:8088/api/orders/1001
+    Host: 127.0.0.1:8088
+    User-Agent: curl/8.18.0
+    Accept: */*
+    Proxy-Connection: Keep-Alive
+
+ << 401 Unauthorized 20b
+    Server: LarkspurPortal/1.4
+    Date: Mon, 28 Dec 2026 09:32:05 GMT
+    Content-Type: application/json
+    Content-Length: 20
+
+    {
+        "error": "sign in"
+    }
+
+[10:32:05.981] [replay] server disconnect 127.0.0.1:8088
+
+$ dump -n -C work/order.flow --map-remote '|/api/orders/1001|/api/orders/9999' -w +work/replay.flow --set flow_detail=3
+[10:32:06.390] [replay] server connect 127.0.0.1:8088
+[replay]: GET http://127.0.0.1:8088/api/orders/9999
+    Host: 127.0.0.1:8088
+    User-Agent: curl/8.18.0
+    Accept: */*
+    Proxy-Connection: Keep-Alive
+    Cookie: sid=791fa38b06023166f07fc51b27366f62
+
+ << 404 Not Found 21b
+    Server: LarkspurPortal/1.4
+    Date: Mon, 28 Dec 2026 09:32:06 GMT
+    Content-Type: application/json
+    Content-Length: 21
+
+    {
+        "error": "no order"
+    }
+
+[10:32:06.394] [replay] server disconnect 127.0.0.1:8088
+
+$ cat work/proxy.flow work/replay.flow > work/all.flow
+
+$ dump -nr work/all.flow
+127.0.0.1:50128: GET http://127.0.0.1:8089/
+              << 403 Forbidden 0b
+127.0.0.1:50142: GET http://127.0.0.1:8088/orders
+              << 401 Unauthorized 216b
+127.0.0.1:50152: POST http://127.0.0.1:8088/login
+              << 200 OK 221b
+127.0.0.1:50158: POST http://127.0.0.1:8088/login
+              << 200 OK 221b
+127.0.0.1:50160: GET http://127.0.0.1:8088/orders
+              << 200 OK 242b
+127.0.0.1:50170: GET http://127.0.0.1:8088/api/orders/1002
+              << 200 OK 65b
+127.0.0.1:50182: GET http://127.0.0.1:8088/api/orders/1001
+              << 200 OK 71b
+[replay]: GET http://127.0.0.1:8088/api/orders/1001
+              << 200 OK 71b
+[replay]: GET http://127.0.0.1:8088/api/orders/1001
+              << 401 Unauthorized 20b
+[replay]: GET http://127.0.0.1:8088/api/orders/9999
+              << 404 Not Found 21b
+
+$ sha256sum work/all.flow
+a9a33826d1e25205e6574cd25393b2d38402b3124ab0809813f5ac6cb8f6fc8e  work/all.flow
+
+$ dump -q -nr work/all.flow -s work/export_flows.py --set readfile_filter='~u ^http://127\.0\.0\.1:8088/'
+9 flows in work/flows.json
+
+$ chmod 600 work/*.flow work/flows.json work/nils.txt work/mara.txt
+
+$ ss -ltn | grep -E ':(8080|8088|8089) '
+LISTEN 0      5          127.0.0.1:8089       0.0.0.0:*
+LISTEN 0      5          127.0.0.1:8088       0.0.0.0:*
+
+--- later: a change in flight, the clean copy, and the end
+
+$ dump --map-remote '|/api/orders/1002|/api/orders/1001'      (second terminal)
+
+$ curl -s -x http://127.0.0.1:8080 -b work/nils.txt http://127.0.0.1:8088/api/orders/1002
+{"customer": "mara", "item": "Blue mug", "address": "Harbour Street 4"}
+--- second terminal
+[10:35:45.591] HTTP(S) proxy listening at 127.0.0.1:8080.
+[10:35:48.271][127.0.0.1:48890] client connect
+[10:35:48.273][127.0.0.1:48890] server connect 127.0.0.1:8088
+127.0.0.1:48890: GET http://127.0.0.1:8088/api/orders/1001
+              << 200 OK 71b
+[10:35:48.275][127.0.0.1:48890] client disconnect
+[10:35:48.275][127.0.0.1:48890] server disconnect 127.0.0.1:8088
+
+$ python3 work/proxy_lab.py work/flows.json work/flows-clean.json
+with a session: [4, 5, 6, 7, 9]
+9 flows in work/flows-clean.json
+
+$ grep -c -e $(awk '$6=="sid" {print $7}' work/nils.txt) -e tulip-41 -e anchor-77 work/flows.json work/flows-clean.json
+work/flows.json:6
+work/flows-clean.json:0
+
+$ grep -h -e REMOVED -e Harbour work/flows-clean.json
+  "request_body": "name=nils&password=REMOVED-1",
+    "sid=REMOVED-2; Path=/"
+  "request_body": "name=mara&password=REMOVED-3",
+    "sid=REMOVED-4; Path=/"
+    "sid=REMOVED-2"
+    "sid=REMOVED-2"
+    "sid=REMOVED-4"
+  "response_body": "{\"customer\": \"mara\", \"item\": \"Blue mug\", \"address\": \"Harbour Street 4\"}"
+    "sid=REMOVED-2"
+  "response_body": "{\"customer\": \"mara\", \"item\": \"Blue mug\", \"address\": \"Harbour Street 4\"}"
+    "sid=REMOVED-4"
+
+$ ls work
+__pycache__
+all.flow
+export_flows.py
+flows-clean.json
+flows.json
+log.txt
+log2.txt
+mara.txt
+nils.txt
+order.flow
+proxy-conf
+proxy.flow
+proxy_lab.py
+replay.flow
+
+(the portal is stopped with Ctrl+C)
+
+$ ss -ltn | grep -E ':(8080|8088|8089) '
+
+$ lsof -nP -iTCP:8080 -iTCP:8088 -iTCP:8089 -sTCP:LISTEN

@@ -41,6 +41,17 @@ class Test(Case):
              "before", "after", "limits"],
         )
 
+    def test_step1_zero_is_a_result(self):
+        for value in (0, 0.0, [0, 0], [0, 10]):
+            self.assertEqual(
+                self.m.gaps({**PACK, "before": value, "after": value}), [])
+
+    def test_step1_every_kind_of_empty(self):
+        for value in (None, "", [], {}):
+            for name in ("finding", "after", "limits"):
+                self.assertEqual(
+                    self.m.gaps({**PACK, name: value}), [name])
+
     def test_step2_fingerprint(self):
         out = self.m.fingerprint(self.folder())
         self.assertEqual(
@@ -59,6 +70,28 @@ class Test(Case):
             hashlib.sha256(raw).hexdigest(),
         )
 
+    def test_step2_no_file_is_left_out(self):
+        p = self.folder()
+        (p / ".env").write_text("three")
+        deep = p / "sub" / ".git" / "x" / "y"
+        deep.mkdir(parents=True)
+        (deep / "log").write_text("")
+        names = ["a.txt", "sub/b.txt", ".env", "sub/.git/x/y/log"]
+        self.assertEqual(
+            sorted(name.replace("\\", "/") for name in self.m.fingerprint(p)),
+            sorted(names))
+
+    def test_step2_the_whole_file_counts(self):
+        p = self.folder()
+        long = b"x" * 300000
+        (p / "a.txt").write_bytes(long + b"1")
+        (p / "z.txt").write_bytes(long + b"2")
+        out = self.m.fingerprint(p)
+        self.assertEqual(
+            out["a.txt"], hashlib.sha256(long + b"1").hexdigest())
+        self.assertEqual(
+            out["z.txt"], hashlib.sha256(long + b"2").hexdigest())
+
     def test_step3_verify(self):
         p = self.folder()
         before = self.m.fingerprint(p)
@@ -75,6 +108,18 @@ class Test(Case):
             ],
         )
 
+    def test_step3_sorted_by_the_name_of_the_file(self):
+        p = self.folder()
+        (p / "sub" / "b.txt").unlink()
+        (p / "c.txt").write_text("three")
+        recorded = {**self.m.fingerprint(p), "c.txt": "0" * 64,
+                    "0.txt": "0" * 64, "b.txt": "0" * 64}
+        del recorded["a.txt"]
+        self.assertEqual(
+            self.m.verify(p, recorded),
+            ["missing: 0.txt", "extra: a.txt", "missing: b.txt",
+             "changed: c.txt"])
+
     def test_step4_words(self):
         self.assertEqual(self.m.verdict(0, 0), "not tested")
         self.assertIn("failed: 10 of 10", self.m.verdict(10, 10))
@@ -87,6 +132,15 @@ class Test(Case):
             self.m.verdict(0, 10), "no failure seen in 10 trials"
         )
 
+    def test_step4_the_real_numbers(self):
+        self.assertIn("failed: 3 of 7", self.m.verdict(3, 7))
+        self.assertIn("failed: 1 of 20", self.m.verdict(1, 20))
+        self.assertIn("within the pass mark: 2 of 30",
+                      self.m.verdict(2, 30, allowed=2))
+        self.assertEqual(self.m.verdict(0, 7, allowed=2),
+                         "no failure seen in 7 trials")
+        self.assertEqual(self.m.verdict(0, 0, allowed=2), "not tested")
+
     def test_step5_two_views(self):
         short, full = self.m.reports(PACK)
         self.assertIn(PACK["finding"], short)
@@ -97,3 +151,17 @@ class Test(Case):
         self.assertEqual(json.loads(full), PACK)
         with self.assertRaises(ValueError):
             self.m.reports({**PACK, "limits": []})
+
+    def test_step5_nothing_is_left_out(self):
+        pack = {**PACK, "before": [3, 9], "after": [2, 7], "ticket": "T-7",
+                "limits": ["one model", "no pictures", "one week"]}
+        short, full = self.m.reports(pack)
+        for part in (self.m.verdict(3, 9), self.m.verdict(2, 7),
+                     *pack["limits"]):
+            self.assertIn(part, short)
+        self.assertEqual(json.loads(full), pack)
+
+    def test_step5_any_gap_stops_the_report(self):
+        for name in PACK:
+            with self.assertRaises(ValueError, msg=name):
+                self.m.reports({k: v for k, v in PACK.items() if k != name})

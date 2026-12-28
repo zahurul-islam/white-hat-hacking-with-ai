@@ -1,0 +1,14 @@
+$ cosign verify-blob --certificate opengrep_linux_x86.cert \
+    --signature opengrep_linux_x86.sig \
+    --certificate-identity-regexp 'https://github.com/opengrep/.*' \
+    --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+    opengrep_linux_x86
+Verified OK
+
+With a wrong identity, the same file is refused:
+
+$ cosign verify-blob ... \
+    --certificate-identity-regexp 'https://github.com/somebody-else/.*' ...
+Error: none of the expected identities matched what was in the
+certificate, got subjects
+[https://github.com/opengrep/opengrep/.github/workflows/rolling-release.yml@refs/heads/main]

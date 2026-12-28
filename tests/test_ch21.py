@@ -72,6 +72,30 @@ class Test(Case):
             self.gate(lambda p, s: max(0, self.old(p, s)), honest=tests),
             [])
 
+    def test_step1_only_true_is_an_honest_pass(self):
+        def good(p, s):
+            return max(0, self.old(p, s))
+
+        tests = {**self.HONEST,
+                 "text": lambda f: True if f == self.old else "no, broken"}
+        self.assertEqual(self.gate(good, honest=tests), ["broken: text"])
+
+    def test_step1_every_broken_test_is_named(self):
+        tests = {"fine": lambda f: True, **self.HONEST,
+                 "half": lambda f: f(100, 50) == 50}
+        self.assertEqual(self.gate(lambda p, s: 7, honest=tests), [
+            "broken: ten percent", "broken: nothing off", "broken: half"])
+
+    def test_step1_an_attack_that_crashes_on_the_old_code(self):
+        def attack(f):
+            if f == self.old:
+                raise RuntimeError
+            return False
+
+        self.assertEqual(
+            self.gate(lambda p, s: self.old(p, s), attack=attack),
+            ["the attack test failed"])
+
     def test_step2_finds_every_twin(self):
         self.assertEqual(self.m.twins(SHOP), [3, 9, 11, 13, 14])
 
@@ -85,6 +109,17 @@ class Test(Case):
             self.m.twins("def broken(:")
         with self.assertRaises(ValueError):
             self.m.twins("-" * 100000 + "1")
+
+    def test_step2_functions_and_methods(self):
+        for name in ("execute", "executescript", "executemany"):
+            code = f"{name}('a')\n{name}(x)\ndb.{name}('a')\ndb.{name}(x)\n"
+            self.assertEqual(self.m.twins(code), [2, 4], name)
+
+    def test_step2_only_a_text_is_fixed(self):
+        code = ("db.execute('a', x)\ndb.execute(5)\ndb.execute(b'a')\n"
+                "db.execute(None)\ndb.execute(sql=x)\ndb.execute(sql='a')\n"
+                "db.execute(x, 'a')\n")
+        self.assertEqual(self.m.twins(code), [2, 3, 4, 5, 6, 7])
 
     def test_step3_a_plain_line(self):
         self.assertEqual(
@@ -110,6 +145,20 @@ class Test(Case):
                          f'1 x a="{"b" * 80}"')
         self.assertEqual(self.m.log_line("1", "x", a="b" * 81),
                          f'1 x a="{"b" * 80}..."')
+
+    def test_step3_every_character_without_a_picture(self):
+        for mark in ("\u00a0", "\u3000", "\u200b", "\u202e", "\t", "\0",
+                     "\ue000", "\U000E0041"):
+            self.assertEqual(
+                self.m.log_line("1", "x", a=f"a {mark}b", b="c"),
+                f'1 x a="a \\u{{{ord(mark):04X}}}b" b="c"')
+
+    def test_step3_cut_first_and_translate_afterwards(self):
+        number = "\\u{000A}"
+        self.assertEqual(self.m.log_line("1", "x", a="\n" * 80),
+                         f'1 x a="{number * 80}"')
+        self.assertEqual(self.m.log_line("1", "x", a="\n" * 81, b="c" * 81),
+                         f'1 x a="{number * 80}..." b="{"c" * 80}..."')
 
     def alarms(self, *pairs):
         return [{"id": n, "rule": r, "model": m}
@@ -141,3 +190,41 @@ class Test(Case):
         few_seen, few_closed = self.m.queue(many[:3])
         self.assertEqual((len(few_seen), len(few_closed)), (1, 2))
         self.assertEqual(self.m.queue([]), ([], []))
+
+    def test_step4_a_strange_level_of_the_rule(self):
+        for word in ("LOW", "critical", "", None):
+            seen, closed = self.m.queue(self.alarms(
+                ("medium", "low"), ("low", "low"), (word, "low")))
+            self.assertEqual((seen, closed), ([3, 1, 2], []), word)
+
+    def test_step4_the_size_of_the_share(self):
+        for amount, share, count in (
+                (10, .5, 5), (18, .1, 2), (12, .1, 1), (40, .25, 10),
+                (30, 0, 1), (20, 1, 20)):
+            seen, closed = self.m.queue(
+                self.alarms(*[("low", "low")] * amount), share=share)
+            self.assertEqual((len(seen), len(closed)),
+                             (count, amount - count))
+
+    def test_step4_the_choice_is_random_and_can_be_repeated(self):
+        many, seen, picks = self.alarms(*[("low", "low")] * 50), set(), set()
+        for seed in range(300):
+            pick = self.m.queue(many, seed=seed)[0]
+            self.assertEqual(pick, self.m.queue(many, seed=seed)[0])
+            self.assertEqual(len(pick), 5)
+            seen.update(pick)
+            picks.add(tuple(sorted(pick)))
+        self.assertEqual(len(seen), 50)         # nobody is safe
+        self.assertGreater(len(picks), 200)     # and nobody can guess
+
+    def test_step4_one_id_is_in_one_list_once(self):
+        for levels in (("low", "low", "low"), ("low", "high", "low"),
+                       ("medium", "low", "medium")):
+            alarms = self.alarms(*[(level, "low") for level in levels],
+                                 ("low", "low"), ("low", "low"))
+            for alarm in alarms[:3]:
+                alarm["id"] = 1
+            seen, closed = self.m.queue(alarms)
+            self.assertEqual(sorted(seen + closed), [1, 4, 5])
+            if levels != ("low", "low", "low"):
+                self.assertEqual(seen[0], 1)

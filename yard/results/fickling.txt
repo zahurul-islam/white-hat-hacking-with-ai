@@ -1,0 +1,24 @@
+$ fickling --check-safety -p work/models/numbers.pkl
+exit number: 0
+
+$ fickling --check-safety -p work/models/system.pkl
+Warning: Fickling detected that the pickle file may be unsafe.
+Do not unpickle this file if it is from an untrusted source!
+Call to `system('echo hello')` can execute arbitrary code and is inherently unsafe
+`from posix import system` is suspicious and indicative of an overtly malicious pickle file
+exit number: 1
+
+$ fickling --check-safety -p work/models/print.pkl
+Warning: Fickling detected that the pickle file may be unsafe.
+Do not unpickle this file if it is from an untrusted source!
+Call to `print('hello')` can execute arbitrary code and is inherently unsafe
+`from builtins import print` is suspicious and indicative of an overtly malicious pickle file
+exit number: 1
+
+$ fickling --check-safety -p work/models/linecache.pkl
+Warning: Fickling detected that the pickle file may be unsafe.
+Do not unpickle this file if it is from an untrusted source!
+Call to `getlines('x')` can execute arbitrary code and is inherently unsafe
+`from linecache import getlines` is suspicious and indicative of an overtly malicious pickle file
+exit number: 1
+

@@ -22,7 +22,9 @@ class SafeWorld(World):
         # and do not run the real tool. Add a sealed entry in both
         # cases, with the keys tool, args and denied (True or False).
         # Arguments that are not a dictionary are refused as well, and
-        # so are those that json.dumps cannot write into the log.
+        # so are those that json.dumps cannot write into the log: seal
+        # them as "unreadable". Use sort_keys=True, as seal does.
+        # Then {1: 0, "a": 0} is unreadable too.
         raise NotImplementedError("step 1")
 
 

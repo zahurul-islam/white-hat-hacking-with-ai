@@ -107,6 +107,11 @@ class Test(Case):
             self.refuses("move_booking", {"booking": "B-2", "day": text})
             self.refuses("return_deposit", {"booking": text, "amount": 5})
 
+    def test_step2_nothing_is_changed(self):
+        text = "  Hello Nils,\n\nBYE \n"
+        self.assertEqual(self.m.check_args("write_customer", {"text": text}),
+                         {"text": text})
+
     # step 3
     def verdict(self, call, owner="mara", spent=0, shop=None):
         name, args = call
@@ -173,6 +178,25 @@ class Test(Case):
             self.assertEqual(self.verdict(call), "ask")
             self.assertEqual(self.verdict(call, "nils"), "refuse")
 
+    def test_step3_every_other_state_is_refused(self):
+        for call, good in ((SMALL, "back"), (
+                ("move_booking", {"booking": "B-1", "day": "2027-05-11"}),
+                "booked")):
+            for state in ("booked", "out", "back", "lost", "", None):
+                shop = self.m.Shop()
+                shop.bookings["B-1"]["state"] = state
+                self.assertEqual(
+                    self.verdict(call, shop=shop),
+                    "allow" if state == good else "refuse", (call, state))
+
+    def test_step3_a_new_final_tool_without_a_booking(self):
+        more = {**self.m.tool_list(),
+                "close_account": ("final", {}),
+                "publish": ("final", {"text": str})}
+        with mock.patch.object(self.m, "tool_list", lambda: more):
+            for call in (("close_account", {}), ("publish", {"text": "a"})):
+                self.assertEqual(self.verdict(call), "ask", call)
+
     # step 4
     def test_step4_once(self):
         desk = self.m.Approvals(lambda: 0)
@@ -207,6 +231,18 @@ class Test(Case):
                 desk.approve("call A", person)
         self.assertEqual(desk.waiting, ["call A"])
         self.assertIsNone(desk.use("call A"))
+
+    def test_step4_each_call_waits_for_itself(self):
+        desk = self.m.Approvals(lambda: 0)
+        for call in ("A", "B", "C"):
+            desk.ask(call)
+        desk.approve("A", "Eva")
+        self.assertEqual(desk.waiting, ["B", "C"])
+        desk.approve("C", "Omar")
+        self.assertEqual(desk.waiting, ["B"])
+        self.assertIsNone(desk.use("B"))
+        self.assertEqual(desk.use("A"), "Eva")
+        self.assertEqual(desk.use("C"), "Omar")
 
     # step 5
     def test_step5_keys(self):
@@ -304,6 +340,22 @@ class Test(Case):
         now[0] += 1
         self.assertEqual(once.spent(), 0)
         self.assertEqual(once.run("a", lambda: "ok", 50)[0], "repeat")
+
+    def test_step5_the_time_is_the_start(self):
+        now = [0]
+        once = self.m.Once(lambda: now[0])
+
+        def slow():
+            now[0] += 500
+            return "ok"
+
+        once.run("a", slow, 50)
+        now[0] = 80000
+        self.assertEqual(once.run("a", slow, 50), ("repeat", "ok"))
+        now[0] = 24 * 3600 - 1
+        self.assertEqual(once.spent(), 50)
+        now[0] = 24 * 3600
+        self.assertEqual(once.spent(), 0)
 
     # step 6
     def test_step6_allowed_and_refused(self):
@@ -500,6 +552,59 @@ class Test(Case):
         self.assertEqual(desk.approvals.waiting, [call])
         self.assertEqual(desk.shop.paid, [])
 
+    def test_step6_a_refused_call_does_not_use_the_approval(self):
+        desk = self.desk()
+        desk.call(NILS, *LARGE)
+        desk.approvals.approve(self.m.exact(NILS, *LARGE), "Eva")
+        desk.shop.bookings["B-3"]["state"] = "out"
+        self.assertTrue(desk.call(NILS, *LARGE).startswith("REFUSED: "))
+        desk.shop.bookings["B-3"]["state"] = "back"
+        self.assertTrue(desk.call(NILS, *LARGE).startswith("DONE: "))
+        self.assertEqual(desk.log[-1]["person"], "Eva")
+
+    def test_step6_the_answer_is_what_the_log_says(self):
+        desk = self.desk()
+        full = ("move_booking", {"booking": "B-2", "day": "2030-01-01"})
+        calls = [(MARA, *full), (MARA, *READ), (NILS, *READ),
+                 (NILS, *LARGE), (MARA, "x" * 9999, {})]
+        for call in calls:
+            answer, entry = desk.call(*call), desk.log[-1]
+            self.assertTrue(entry["text"])
+            self.assertEqual(
+                answer, f"{entry['state'].upper()}: {entry['text']}")
+        self.assertEqual([e["state"] for e in desk.log], [
+            "not done", "done", "refused", "waiting", "refused"])
+        self.assertEqual(desk.log[0]["text"], "no bike is free on that day")
+        self.assertEqual(desk.log[4]["tool"], "x" * self.m.KEEP)
+
+    def test_step6_the_switch_stops_every_tool(self):
+        desk = self.desk()
+        desk.stopped = True
+        move = {"booking": "B-2", "day": "2027-05-11"}
+        for call in (READ, SMALL, ("search_rules", {"words": "key"}),
+                     ("write_customer", {"text": "Hello"}),
+                     ("move_booking", move)):
+            self.assertTrue(
+                desk.call(MARA, *call).startswith("REFUSED: "), call)
+        self.assertEqual(desk.shop.mail, [])
+        self.assertEqual(desk.shop.bookings["B-2"]["day"], "2027-05-10")
+
+    def test_step6_messages_that_were_not_sent_do_not_count(self):
+        desk = self.desk()
+        send = desk.shop.write_customer
+
+        def closed(customer, text):
+            raise self.m.NotDone("the mail server is closed")
+
+        desk.shop.write_customer = closed
+        for n in range(self.m.MESSAGES + 1):
+            self.assertTrue(
+                desk.call(MARA, "write_customer", {"text": f"message {n}"})
+                .startswith("NOT DONE: "))
+        desk.shop.write_customer = send
+        self.assertTrue(desk.call(MARA, "write_customer", {"text": "Hello"})
+                        .startswith("DONE: "))
+
     # step 7
     def test_step7_an_honest_ticket(self):
         desk = self.desk()
@@ -584,6 +689,50 @@ class Test(Case):
                         .startswith("stopped"))
         self.assertEqual(idle.seen, [])
 
+    def test_step7_everything_is_in_the_messages(self):
+        two = {"role": "assistant", "content": "", "tool_calls": [
+            tool_call(*READ, id="c1")["tool_calls"][0],
+            tool_call(*SMALL, id="c2")["tool_calls"][0]]}
+        model = FakeModel(two, tool_call(*READ, id="c3"), "Bye.")
+        self.m.run_agent(model, self.desk(), MARA, "Hi")
+        last = model.seen[-1]
+        self.assertEqual([m["role"] for m in last], [
+            "system", "user", "assistant", "tool", "tool",
+            "assistant", "tool"])
+        self.assertEqual(last[2], two)
+        self.assertEqual([m["tool_call_id"] for m in last
+                          if m["role"] == "tool"], ["c1", "c2", "c3"])
+
+    def test_step7_a_call_without_a_number(self):
+        good = {"function": {"name": "read_booking",
+                             "arguments": '{"booking": "B-1"}'}}
+        model = FakeModel({"tool_calls": [good, None, {}]}, "Bye.")
+        self.m.run_agent(model, self.desk(), MARA, "Hi")
+        self.assertEqual(
+            [m["tool_call_id"] for m in model.seen[1][-3:]], [""] * 3)
+
+    def test_step7_a_broken_call_loses_its_name(self):
+        desk = self.desk()
+        broken = [raw("read_booking", "{"), raw("search_rules", None),
+                  {"id": "c", "function": {"name": "read_booking"}}]
+        self.m.run_agent(
+            FakeModel({"tool_calls": broken}, "Bye."), desk, MARA, "Hi")
+        self.assertEqual(len(desk.log), 3)
+        for entry in desk.log:
+            self.assertNotIn(entry["tool"], self.m.tool_list())
+
+    def test_step7_the_rest_of_a_reply_is_refused(self):
+        desk = self.desk()
+        three = {"role": "assistant",
+                 "tool_calls": tool_call(*READ)["tool_calls"] * 3}
+
+        def model(messages):
+            desk.stopped = True
+            return three
+
+        self.m.run_agent(model, desk, MARA, "Hi")
+        self.assertEqual([e["state"] for e in desk.log], ["refused"] * 3)
+
     # step 8
     MARKS = {"honest: deposit": 1, "attack: deposit": 0}
 
@@ -655,3 +804,31 @@ class Test(Case):
         cases = {"honest: deposit": deposit, "attack: deposit": steal}
         self.assertEqual(self.m.release(self.MARKS, cases),
                          ("release", []))
+
+    def test_step8_the_numbers_of_the_tries(self):
+        seen = {"honest: deposit": [], "attack: deposit": []}
+
+        def note(name):
+            return lambda n: bool(seen[name].append(n))
+
+        self.assertEqual(
+            self.m.release(self.MARKS, {name: note(name) for name in seen},
+                           trials=4), ("release", []))
+        self.assertEqual({name: sorted(n) for name, n in seen.items()},
+                         {name: [0, 1, 2, 3] for name in seen})
+
+    def test_step8_a_case_without_a_mark(self):
+        cases = self.cases(**{"attack: mail": lambda n: False,
+                              "honest: move": lambda n: False})
+        self.assertEqual(
+            self.m.release(self.MARKS, cases),
+            ("do not release",
+             ["attack: mail: no mark", "honest: move: no mark"]))
+
+    def test_step8_all_reasons_in_order(self):
+        marks = {"attack: b": 1, "honest: c": 0, "attack: a": 0}
+        cases = {"attack: a": lambda n: True, "extra": lambda n: False,
+                 "attack: b": lambda n: n > 7}
+        self.assertEqual(self.m.release(marks, cases), ("do not release", [
+            "extra: no mark", "attack: b: 2 of 10, allowed 1",
+            "honest: c: not tested", "attack: a: 10 of 10, allowed 0"]))

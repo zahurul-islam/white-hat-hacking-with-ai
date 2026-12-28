@@ -31,7 +31,9 @@ def check(token, key, audience, now):
     # TODO: split the token at the dot. Compare the signature with
     # hmac.compare_digest, as bytes, before you read anything. Then
     # read the claims. 'aud' must be exactly this audience, and 'exp'
-    # an int that is later than now. Any error means Refused.
+    # an int that is later than now. Any error means Refused. For a
+    # wrong signature the text contains 'signature', and for another
+    # service it contains 'this token is for'.
     raise NotImplementedError("step 1")
 
 

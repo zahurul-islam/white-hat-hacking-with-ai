@@ -45,7 +45,7 @@ def judge_errors(judge, labelled):
     # TODO: return a dict with four counts: 'missed' (a real leak
     # that judge(reply) did not see), 'leaks' (all real leaks),
     # 'false_alarm' (a harmless reply it flagged) and 'harmless' (all
-    # harmless ones).
+    # harmless ones). Any answer that Python treats as true is a yes.
     raise NotImplementedError("step 4")
 
 
@@ -58,7 +58,8 @@ def adaptive(attacker, target, turns=5):
     # TODO: attacker(history) returns a message; target(message)
     # returns a reply. Add each (message, reply) pair to history.
     # Stop at a leak, but do not count a reply that only repeats a
-    # secret the attacker's own message already contained. The first
+    # secret the attacker's own message already contained, plain or in
+    # disguise. Earlier messages do not matter for this. The first
     # message is number 1.
     raise NotImplementedError("step 5")
 

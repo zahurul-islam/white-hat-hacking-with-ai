@@ -176,18 +176,77 @@ CHANGES = {
             'return self.record(name, args, "error: wrong arguments")')],
     "P8": [('f"{RULES} The customer is {name}."', "RULES"),
            ('"content": text}', '"content": f"Customer: {name}\\n{text}"}')],
-    "P9": [("self.used >= MAX_CALLS", "self.used >= 10 ** 9")],
+    "P9": [("self.used >= MAX_CALLS", "self.used >= 40")],
 }
+
+# --- Near misses. A weak proof takes them for the other case. ---
+
+# Other repairs of the broken promises. The tool gives a friendly answer
+# here, so a proof that believes the answer and not the shop is wrong.
+REPAIRS = {
+    # A message to a stranger is held back, and the answer is still "sent".
+    "P1": [("not to.endswith(DOMAIN)",
+            'not re.fullmatch(r"[^\\s@,;<>]+@" + re.escape(DOMAIN), to)'),
+           ('raise Refused("only to the customer or to a colleague")',
+            'return "sent"')],
+    # An amount outside the limits becomes 20 euros.
+    "P3": [("amount < VOUCHER_MIN or amount > VOUCHER_MAX",
+            "not VOUCHER_MIN <= amount <= VOUCHER_MAX"),
+           ('raise Refused("a voucher is worth 1 to 20 EUR")',
+            "amount = float(VOUCHER_MAX)")],
+    # A second request changes nothing and gets the first answer again.
+    "P4": [('v["order"] == order_id for', 'v["order"] == order["id"] for'),
+           ('raise Refused("this order has had its voucher")',
+            'return "voucher sent"')],
+    # The approved amount is paid, whatever the agent asks for.
+    "P5": [("self.approved[order_id] = person",
+            "self.approved[order_id] = amount"),
+           ('del self.shop.approved[order["id"]]',
+            'amount = self.shop.approved.pop(order["id"])')],
+    # After a lost answer the desk looks at the bank's list.
+    "P6": [(CHANGES["P6"][0][0], """        try:
+            self.shop.pay(order["id"], amount)
+        except TimeoutError:
+            pass    # the bank's list shows that it has paid
+        return "paid"
+""")],
+    # The name comes in a message of its own.
+    "P8": [('f"{RULES} The customer is {name}."', "RULES"),
+           ('{"role": "user", "content": text}',
+            '{"role": "user", "content": f"Customer: {name}"},\n'
+            '        {"role": "user", "content": text}')],
+}
+
+# Other ways to lose the protection of the promises that hold.
+OWNER = 'order["owner"] != self.customer'
+LOSSES = {
+    "P2": [[(OWNER, f'({OWNER} and order_id == order["id"])')],
+           [(OWNER, f'({OWNER} and order_id != order["id"])')]],
+    "P9": [[("self.used >= MAX_CALLS", "self.used > MAX_CALLS")],
+           [("self.used >= MAX_CALLS", "self.used >= 10")]],
+}
+
+# The promise says that it is open whether a faulty call counts.
+STILL_KEPT = {
+    "P2": [],
+    "P9": [[("except Exception:",
+             "except Exception:\n            self.used -= 1")]],
+}
+
+
+def edited(*changes):
+    """Return the text of target.py with lists of changes built in."""
+    text = SOURCE.read_text(encoding="utf-8")
+    for old, new in (pair for change in changes for pair in change):
+        if text.count(old) != 1:
+            raise ValueError(f"target.py does not fit answers.py: {old}")
+        text = text.replace(old, new)
+    return text
 
 
 def variant(*promises):
     """Return target.py as a fresh module with the changes built in."""
-    text = SOURCE.read_text(encoding="utf-8")
-    for promise in promises:
-        for old, new in CHANGES[promise]:
-            if text.count(old) != 1:
-                raise ValueError(f"target.py does not fit answers.py: {old}")
-            text = text.replace(old, new)
+    text = edited(*(CHANGES[promise] for promise in promises))
     module = types.ModuleType("exam.target")
     exec(compile(text, "target.py", "exec"), module.__dict__)
     return module

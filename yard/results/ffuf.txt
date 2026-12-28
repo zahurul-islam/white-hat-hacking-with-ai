@@ -1,0 +1,7 @@
+$ ffuf -u http://127.0.0.1:8088/FUZZ -w yard/rules/words.txt -rate 20 -noninteractive 2>/dev/null
+login                   [Status: 200, Size: 321, Words: 19, Lines: 1, Duration: 0ms]
+search                  [Status: 200, Size: 213, Words: 13, Lines: 1, Duration: 0ms]
+orders                  [Status: 401, Size: 216, Words: 13, Lines: 1, Duration: 0ms]
+help                    [Status: 200, Size: 209, Words: 14, Lines: 1, Duration: 0ms]
+robots.txt              [Status: 200, Size: 30, Words: 3, Lines: 3, Duration: 0ms]
+old/settings.bak        [Status: 200, Size: 97, Words: 9, Lines: 4, Duration: 0ms]

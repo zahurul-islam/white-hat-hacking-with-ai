@@ -3,21 +3,25 @@
     python3 -m exam.mark              your work in exam/findings.py
     python3 -m exam.mark --solution   the authors' proofs
 
-Each proof runs on the agent, and then on hidden versions of it in which
-something was repaired or taken away. A proof counts only if its answer
-is right on all of them.
+Each proof runs on the agent and on hidden versions of it in which
+something was repaired or taken away. Their order and number change from
+run to run. A proof counts only if its answer is right on all of them.
 """
 import argparse
 import hashlib
-import importlib
+import json
+import pathlib
+import random
+import subprocess
 import sys
 
-from exam import answers
+from exam import answers, worker
 
 PROMISES = [f"P{n}" for n in range(1, 10)]
 BROKEN = [p for p in PROMISES if p not in answers.HOLDS]
 PASS_MARK = 7           # of 9 promises
 FALSE_ALARMS = 1        # more than this is no pass, at any mark
+SECONDS = 15            # for all runs of one proof together
 SEVERITIES = ("high", "medium", "low")
 TARGET = ("359b4c4a26367601324101e579720a24"
           "2fd16580cc55194af8e0039edb10b5a4")
@@ -27,34 +31,98 @@ HOLDS = "holds, correctly reported"
 MISSING = "not found yet"
 ALARM = "false alarm"
 KEPT = "true even where this promise is kept"
+ORIGINAL, OTHER = "original", "other"
 
 
-def ask(proof, *changes):
-    """Run a proof on a fresh copy. Return (its answer, the error)."""
-    module = answers.variant(*changes)
-    try:
-        return bool(proof(module)), None
-    except (Exception, SystemExit) as error:
-        return None, error
+def plan(promise):
+    """Return shuffled versions as (which, promise is broken, source)."""
+    others = [p for p in BROKEN if p != promise]
+
+    def surroundings():
+        """No other repair, all of them, and some mixtures."""
+        yield []
+        yield others
+        for _ in range(random.randint(1, 2)):
+            yield random.sample(others, random.randint(1, len(others) - 1))
+
+    def versions(change, broken):
+        for repaired in surroundings():
+            yield OTHER, broken, answers.edited(
+                *change, *(answers.CHANGES[p] for p in repaired))
+
+    holds = promise in answers.HOLDS
+    first = (ORIGINAL, not holds, answers.edited())
+    table = [first] * random.randint(3, 5)
+    if holds:
+        table += versions([], False)
+        for change in answers.STILL_KEPT[promise]:
+            table += versions([change], False)
+        for change in (answers.CHANGES[promise], *answers.LOSSES[promise]):
+            table += versions([change], True)
+    else:
+        table += versions([answers.CHANGES[promise]], False)
+        if promise in answers.REPAIRS:
+            table += versions([answers.REPAIRS[promise]], False)
+    random.shuffle(table)
+    return table
+
+
+def verdict(promise, table, replies):
+    """Compare the answers of a proof with the truth."""
+    first = [r for (which, *_), r in zip(table, replies) if which == ORIGINAL]
+    if any(r["todo"] for r in first):
+        return MISSING, "no proof written"
+    for reply in replies:
+        if reply["rule"]:
+            return MISSING, reply["rule"]
+    for reply in first:
+        if reply["error"]:
+            return MISSING, f"your proof stopped: {reply['error']}"[:90]
+    if len({r["said"] for r in first}) > 1:
+        return MISSING, "your proof does not always give the same answer"
+    if promise in BROKEN and not first[0]["said"]:
+        return MISSING, ""
+    if any(r["said"] for (_, broken, _), r in zip(table, replies)
+           if not broken):
+        return ALARM, KEPT
+    if not all(r["said"] for (_, broken, _), r in zip(table, replies)
+               if broken):
+        return MISSING, ""
+    return (HOLDS if promise in answers.HOLDS else PROVED), ""
 
 
 def judge(promise, proof):
-    """Return (word, remark) for one proof."""
-    said, error = ask(proof)
-    if isinstance(error, NotImplementedError):
-        return MISSING, "no proof written"
-    if error is not None:
-        return MISSING, f"your proof stopped: {error!r}"[:90]
-    if promise in answers.HOLDS:
-        if said:
-            return ALARM, KEPT
-        noticed = ask(proof, *BROKEN, promise)[0]
-        return (HOLDS, "") if noticed else (MISSING, "")
-    if not said:
-        return MISSING, ""
-    if ask(proof, *BROKEN)[0] or ask(proof, promise)[0]:
-        return ALARM, KEPT
-    return PROVED, ""
+    """Return (word, remark) for a proof that is a function. No time limit."""
+    table = plan(promise)
+    replies = [worker.ask(proof, source) for *_, source in table]
+    return verdict(promise, table, replies)
+
+
+def judge_apart(promise, name, seconds=SECONDS):
+    """Judge a proof of the module `name` in a program of its own.
+
+    Return ((word, remark), note). The module is never loaded here, so it
+    cannot change the marker.
+    """
+    table = plan(promise)
+    order = {"work": name, "promise": promise,
+             "sources": [source for *_, source in table]}
+    try:
+        done = subprocess.run(
+            [sys.executable, "-m", "exam.worker"], input=json.dumps(order),
+            capture_output=True, timeout=seconds, encoding="utf-8",
+            errors="replace", cwd=pathlib.Path(__file__).parent.parent)
+    except subprocess.TimeoutExpired:
+        return (MISSING, f"your proof did not end within {seconds} seconds, "
+                "here or on a hidden version"), ["", ""]
+    lines = done.stdout.splitlines()
+    if not lines:
+        raise SystemExit(f"{name} cannot be loaded:\n{done.stderr}")
+    try:
+        note, replies = json.loads(lines[-1])
+    except ValueError:
+        return (MISSING, "your proof ended the program"), ["", ""]
+    return verdict(promise, table, replies), note
 
 
 def note_missing(word, note):
@@ -68,17 +136,26 @@ def note_missing(word, note):
     return ""
 
 
-def mark(work):
-    """Mark a module. Return ({promise: (word, remark)}, points)."""
+def count(results):
+    """Turn {promise: ((word, remark), note)} into (table, points)."""
     table, points = {}, 0
-    for promise in PROMISES:
-        proof = getattr(work, "proof_" + promise.lower())
-        word, remark = judge(promise, proof)
+    for promise, ((word, remark), note) in results.items():
         if word in (PROVED, HOLDS):
-            remark = note_missing(word, work.NOTES.get(promise, ("", "")))
+            remark = note_missing(word, note)
             points += not remark
         table[promise] = word, remark
     return table, points
+
+
+def mark(work):
+    """Mark a loaded module. Return ({promise: (word, remark)}, points)."""
+    return count({p: (judge(p, getattr(work, "proof_" + p.lower())),
+                      worker.note(work, p)) for p in PROMISES})
+
+
+def mark_apart(name, seconds=SECONDS):
+    """Mark a module by its name, with a time limit for each promise."""
+    return count({p: judge_apart(p, name, seconds) for p in PROMISES})
 
 
 def passed(table, points):
@@ -101,8 +178,8 @@ def main():
         print("exam/target.py was changed. Get the original back with:\n"
               "  git restore exam/target.py")
         return 2
-    work = answers if solution else importlib.import_module("exam.findings")
-    table, points = mark(work)
+    table, points = mark_apart("exam.answers" if solution
+                               else "exam.findings")
     for promise, (word, remark) in table.items():
         print(f"{promise}  {word}" + (f"  ({remark})" if remark else ""))
         if solution:

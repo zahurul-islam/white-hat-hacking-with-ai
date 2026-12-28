@@ -1,0 +1,56 @@
+$ osv-scanner scan source -r yard/project
+Scanning dir yard/project
+Starting filesystem walk for root: /
+Scanned yard/project/requirements.txt file and found 5 packages
+End status: 3 dirs visited, 8 inodes visited, 1 Extract calls, 110.476µs elapsed, 110.505µs wall time
+
+Total 5 packages affected by 22 known vulnerabilities (1 Critical, 7 High, 12 Medium, 1 Low, 1 Unknown) from 1 ecosystem.
+22 vulnerabilities can be fixed.
+
++-------------------------------------+------+-----------+----------+---------+---------------+-------------------------------+
+| OSV URL                             | CVSS | ECOSYSTEM | PACKAGE  | VERSION | FIXED VERSION | SOURCE                        |
++-------------------------------------+------+-----------+----------+---------+---------------+-------------------------------+
+| https://osv.dev/PYSEC-2023-62       | 8.7  | PyPI      | flask    | 2.0.1   | 2.2.5         | yard/project/requirements.txt |
+| https://osv.dev/GHSA-m2qf-hxjv-5gpq |      |           |          |         |               |                               |
+| https://osv.dev/PYSEC-2026-2151     | 4.3  | PyPI      | flask    | 2.0.1   | 3.1.3         | yard/project/requirements.txt |
+| https://osv.dev/GHSA-68rp-wp8r-4726 |      |           |          |         |               |                               |
+| https://osv.dev/PYSEC-2026-1471     | 5.4  | PyPI      | jinja2   | 3.0.1   | 3.1.6         | yard/project/requirements.txt |
+| https://osv.dev/GHSA-cpwx-vrp4-4pq7 |      |           |          |         |               |                               |
+| https://osv.dev/PYSEC-2026-1472     | 8.8  | PyPI      | jinja2   | 3.0.1   | 3.1.5         | yard/project/requirements.txt |
+| https://osv.dev/GHSA-gmj6-6f8f-6699 |      |           |          |         |               |                               |
+| https://osv.dev/PYSEC-2026-1473     | 5.4  | PyPI      | jinja2   | 3.0.1   | 3.1.3         | yard/project/requirements.txt |
+| https://osv.dev/GHSA-h5c8-rqwp-cp95 |      |           |          |         |               |                               |
+| https://osv.dev/PYSEC-2026-1474     | 5.4  | PyPI      | jinja2   | 3.0.1   | 3.1.4         | yard/project/requirements.txt |
+| https://osv.dev/GHSA-h75v-3vvj-5mfj |      |           |          |         |               |                               |
+| https://osv.dev/PYSEC-2026-1475     | 7.8  | PyPI      | jinja2   | 3.0.1   | 3.1.5         | yard/project/requirements.txt |
+| https://osv.dev/GHSA-q2x7-8rv6-6q7h |      |           |          |         |               |                               |
+| https://osv.dev/PYSEC-2021-142      | 9.8  | PyPI      | pyyaml   | 5.3.1   | 5.4           | yard/project/requirements.txt |
+| https://osv.dev/GHSA-8q59-q68h-6hv4 |      |           |          |         |               |                               |
+| https://osv.dev/PYSEC-2026-1872     | 5.3  | PyPI      | requests | 2.31.0  | 2.32.4        | yard/project/requirements.txt |
+| https://osv.dev/GHSA-9hjg-9r4m-mvj7 |      |           |          |         |               |                               |
+| https://osv.dev/PYSEC-2026-1873     | 5.6  | PyPI      | requests | 2.31.0  | 2.32.0        | yard/project/requirements.txt |
+| https://osv.dev/GHSA-9wx4-h78v-vm56 |      |           |          |         |               |                               |
+| https://osv.dev/PYSEC-2026-2275     | 5.5  | PyPI      | requests | 2.31.0  | 2.33.0        | yard/project/requirements.txt |
+| https://osv.dev/GHSA-gc5v-m9x4-r6x2 |      |           |          |         |               |                               |
+| https://osv.dev/PYSEC-2022-203      |      | PyPI      | werkzeug | 2.0.1   | 2.1.1         | yard/project/requirements.txt |
+| https://osv.dev/PYSEC-2023-221      | 7.5  | PyPI      | werkzeug | 2.0.1   | 2.3.8         | yard/project/requirements.txt |
+| https://osv.dev/GHSA-hrfv-mqp8-q5rw |      |           |          |         |               |                               |
+| https://osv.dev/PYSEC-2023-57       | 2.6  | PyPI      | werkzeug | 2.0.1   | 2.2.3         | yard/project/requirements.txt |
+| https://osv.dev/GHSA-px8h-6qxv-m22q |      |           |          |         |               |                               |
+| https://osv.dev/PYSEC-2023-58       | 7.5  | PyPI      | werkzeug | 2.0.1   | 2.2.3         | yard/project/requirements.txt |
+| https://osv.dev/GHSA-xg9f-g7g7-2323 |      |           |          |         |               |                               |
+| https://osv.dev/PYSEC-2026-2043     | 7.5  | PyPI      | werkzeug | 2.0.1   | 3.0.3         | yard/project/requirements.txt |
+| https://osv.dev/GHSA-2g68-c3qc-8985 |      |           |          |         |               |                               |
+| https://osv.dev/PYSEC-2026-2044     | 6.3  | PyPI      | werkzeug | 2.0.1   | 3.1.5         | yard/project/requirements.txt |
+| https://osv.dev/GHSA-87hc-h4r5-73f7 |      |           |          |         |               |                               |
+| https://osv.dev/PYSEC-2026-2045     | 6.3  | PyPI      | werkzeug | 2.0.1   | 3.0.6         | yard/project/requirements.txt |
+| https://osv.dev/GHSA-f9vj-2wh5-fj8j |      |           |          |         |               |                               |
+| https://osv.dev/PYSEC-2026-2046     | 6.3  | PyPI      | werkzeug | 2.0.1   | 3.1.4         | yard/project/requirements.txt |
+| https://osv.dev/GHSA-hgf8-39gv-g3f2 |      |           |          |         |               |                               |
+| https://osv.dev/PYSEC-2026-2320     | 6.3  | PyPI      | werkzeug | 2.0.1   | 3.1.6         | yard/project/requirements.txt |
+| https://osv.dev/GHSA-29vq-49wr-vm6x |      |           |          |         |               |                               |
+| https://osv.dev/PYSEC-2026-3417     | 7.5  | PyPI      | werkzeug | 2.0.1   | 3.0.6         | yard/project/requirements.txt |
+| https://osv.dev/GHSA-q34m-jh98-gwm2 |      |           |          |         |               |                               |
+| https://osv.dev/PYSEC-2026-4312     | 6.3  | PyPI      | werkzeug | 2.0.1   | 3.1.9         | yard/project/requirements.txt |
+| https://osv.dev/GHSA-g6x2-hccm-hh4m |      |           |          |         |               |                               |
++-------------------------------------+------+-----------+----------+---------+---------------+-------------------------------+

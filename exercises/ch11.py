@@ -52,7 +52,8 @@ def run_alone(code, name, args, seconds=2):
     # code, name, args and mark, a new random word. The answer is the
     # last line that begins with the mark. Return ('ok', value),
     # ('error', last line of stderr) or ('timeout', None). Without an
-    # answer, return ('error', 'no answer').
+    # answer and without a text in stderr, return ('error', 'no
+    # answer').
     raise NotImplementedError("step 3")
 
 

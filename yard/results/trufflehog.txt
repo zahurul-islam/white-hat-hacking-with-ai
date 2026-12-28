@@ -1,0 +1,7 @@
+$ trufflehog filesystem yard/project --no-verification --no-update
+finished scanning (shortened)
+chunks: 5
+bytes: 1852
+verified_secrets: 0
+unverified_secrets: 0
+trufflehog_version: 3.101.0

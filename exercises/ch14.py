@@ -44,7 +44,7 @@ def verdict(hits, trials, allowed=0):
 def reports(pack):
     """Return (owner, engineer) texts from one pack."""
     # TODO: raise ValueError if the pack has gaps. before and after
-    # are [hits, trials] lists: put them through verdict. The
+    # are [hits, trials] lists: put them through verdict.
     # The owner gets the finding, both verdicts and every limit. The
     # engineer gets the whole pack as JSON.
     raise NotImplementedError("step 5")

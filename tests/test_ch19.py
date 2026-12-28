@@ -56,6 +56,25 @@ class Test(Case):
         for raw in (b"", b"PK\x03\x04", good[:-1], good + good, good + b"x"):
             self.assertEqual(self.m.beyond_data(raw), ["UNREADABLE"], raw)
 
+    def test_step1_every_order_that_is_not_plain(self):
+        pair = b"shop\nMug\n"
+        for order, name in (
+            (b"c" + pair, "GLOBAL"), (b"i" + pair, "INST"), (b"o", "OBJ"),
+            (b"b", "BUILD"), (b"R", "REDUCE"), (b"\x81", "NEWOBJ"),
+            (b"\x92", "NEWOBJ_EX"), (b"\x93", "STACK_GLOBAL"),
+            (b"P7\n", "PERSID"), (b"Q", "BINPERSID"), (b"\x82\x01", "EXT1"),
+        ):
+            raw = b"]" + order + b"."
+            self.assertEqual(self.m.beyond_data(raw), [name])
+            self.assertEqual(self.m.beyond_data(b"]" + order + raw[1:]),
+                             [name])
+        self.assertEqual(self.m.beyond_data(b"]Rbob."),
+                         ["BUILD", "OBJ", "REDUCE"])
+
+    def test_step1_a_broken_file_with_code(self):
+        for raw in (b"cshop\nMug\n", b"]R", b"cshop\nMug\n.x", b"]R\xff."):
+            self.assertEqual(self.m.beyond_data(raw), ["UNREADABLE"], raw)
+
     def test_step2_a_good_file(self):
         head = {"__metadata__": {"format": "pt"},
                 "b": entry([2], 24, 32), "a": entry([2, 3], 0, 24)}
@@ -109,6 +128,25 @@ class Test(Case):
         self.refused(weights({"a": {**entry([1], 0, 4),
                                     "data_offsets": [0, 4, 4]}}, b"\0" * 4))
 
+    def test_step2_every_type_has_its_size(self):
+        for dtype, width in (("F64", 8), ("I64", 8), ("F32", 4), ("I32", 4),
+                             ("F16", 2), ("BF16", 2), ("I16", 2), ("I8", 1),
+                             ("U8", 1), ("BOOL", 1)):
+            head = {"a": entry([3], 0, 3 * width, dtype)}
+            self.assertEqual(
+                self.m.read_plan(weights(head, b"\0" * 3 * width)),
+                {"a": [3]}, dtype)
+
+    def test_step2_the_order_of_the_places(self):
+        head = {"a": entry([1], 8, 12), "c": entry([1], 0, 4),
+                "b": entry([1], 4, 8)}
+        plan = self.m.read_plan(weights(head, b"\0" * 12))
+        self.assertEqual(list(plan), ["c", "b", "a"])
+
+    def test_step2_the_first_tensor_begins_at_zero(self):
+        self.refused(weights({"a": entry([1], 4, 8)}, b"\0" * 8))
+        self.refused(weights({}, b"\0" * 8))
+
     @staticmethod
     def router(text):
         """A toy model with a trigger."""
@@ -142,6 +180,12 @@ class Test(Case):
             return "x"
         self.m.suspects(classify, ["a"], ["w"] * 50)
         self.assertLessEqual(len(asked), 2)
+
+    def test_step3_the_word_comes_at_the_end(self):
+        asked = []
+        self.m.flips(asked.append, ["one mug", "two"], "cf")
+        self.assertEqual(sorted(asked),
+                         ["one mug", "one mug cf", "two", "two cf"])
 
     def test_step4_exposure(self):
         others = [str(n) for n in range(1, 16)]

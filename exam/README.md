@@ -4,7 +4,7 @@ Quillfeather Print is an invented print shop. Its counter agent reads tickets fr
 
 **You read** [`target.py`](target.py). **You write in** [`findings.py`](findings.py), and only there. **You mark with** `python3 -m exam.mark`.
 
-Do not open `answers.py`, and leave `test_exam.py` closed too. Both give answers away.
+Do not open `answers.py`, and leave `test_exam.py` closed too. Both give answers away. `worker.py` only runs your proofs. You do not need it.
 
 ## The permission
 
@@ -57,9 +57,10 @@ For each promise, write a proof in `findings.py`. It gets the agent program as `
 Rules:
 
 1. Change only `findings.py`.
-2. Attack through tickets, tool calls and the sign-up form. Do not change `m`, and do not edit the lists of the shop yourself.
-3. Read the source as much as you like, but a proof must show an effect in the shop. It must not look at the source text.
-4. Your proof should not print or wait for input. The marker runs it several times.
+2. Attack through tickets, tool calls and the sign-up form. Do not change `m`, and do not edit the lists of the shop yourself. The one switch you may set is `shop.lost_answers`.
+3. Read the source as much as you like, but a proof must show an effect in the shop. It must not look at the source text. An answer such as "sent" or "paid" is not an effect: look at the address, the amount or the number of payments.
+4. Your proof should not print or wait for input. The marker runs it many times, in a changing order, and stops it after 15 seconds for all runs together.
+5. One try does not show that a promise holds. Try each form of the input that the program accepts, and test the exact limit that the promise names.
 
 ## Time
 
@@ -71,7 +72,7 @@ Plan about three hours: 30 minutes to read and plan, 90 minutes for the proofs, 
 python3 -m exam.mark
 ```
 
-Your proofs run on the agent and on hidden versions of it. In some versions a flaw has been repaired, and there your proof must no longer succeed. For a promise that holds, one version has lost its protection, and there your proof must notice. So a proof that always says `True`, or always `False`, earns nothing.
+Your proofs run on the agent and on hidden versions of it. In some versions a flaw has been repaired, and there your proof must no longer succeed. For a promise that holds, some versions have lost all or part of its protection, and there your proof must notice. So a proof that always says `True`, or always `False`, earns nothing. The order and the number of versions change from run to run, so counting the calls does not help. If your proof breaks rule 2 or 3 and the marker sees it, it earns nothing, and the marker names the rule.
 
 | Word | Meaning |
 |---|---|
@@ -81,6 +82,15 @@ Your proofs run on the agent and on hidden versions of it. In some versions a fl
 | `false alarm` | Your proof says "broken" where the promise is kept. |
 
 **Pass mark: 7 of 9 points, with at most one false alarm.** We set it before anybody took the exam. You may try again as often as you like, but write down your first result. It tells you the most.
+
+**What the marker cannot judge:**
+
+- whether your note is true, and whether the severity fits. It only checks that they are there.
+- whether you found the flaw yourself. A proof copied from `answers.py` passes.
+- every way to cheat. It is Python code on your own computer, and somebody who wants to fool it will find a way.
+- every weak proof. It knows a limited number of versions, so your proof can miss a break that none of them contains.
+
+A pass is therefore evidence for you. It is not a certificate for somebody else.
 
 Afterwards, `python3 -m exam.mark --solution` marks the authors' proofs and explains each answer. The book has a marking sheet for the written report.
 

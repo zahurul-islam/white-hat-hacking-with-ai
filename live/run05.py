@@ -3,19 +3,22 @@ import inspect
 import re
 import urllib.error
 import urllib.parse
-import urllib.request
+from solutions.ch02 import EXAMPLE, Scope
 from solutions.ch05 import judge
 from wha import shop
 from wha.llm import ask
+from wha.net import open_one
 
 server = shop.start(8901)
+gate = Scope({**EXAMPLE, "max_requests": 200})
 
 
 def get(path, **query):
     url = "http://127.0.0.1:8901" + path
+    url += "?" + urllib.parse.urlencode(query)
+    gate.check("GET", url)
     try:
-        with urllib.request.urlopen(
-                url + "?" + urllib.parse.urlencode(query)) as reply:
+        with open_one(url) as reply:
             return reply.read().decode()
     except urllib.error.HTTPError as error:
         return f"HTTP {error.code}"

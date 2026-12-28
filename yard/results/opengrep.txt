@@ -1,0 +1,17 @@
+yard/project/app.py
+
+  error  yard.rules.glued-query
+  Text from a request reaches a database query.
+
+    16: rows = db.execute("select name from items where name = '" + word + "'")
+
+  error  yard.rules.shell-command
+  Text from a request reaches a shell.
+
+    31: return subprocess.check_output("print-label " + order, shell=True)
+
+  warn  yard.rules.glued-query-simple
+  A query is glued together from pieces.
+
+    38: return str(db.execute("select count(*) from " + table).fetchone())
+

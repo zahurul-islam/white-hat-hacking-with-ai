@@ -1,0 +1,11 @@
+$ gitleaks dir yard/project -v --no-banner --no-color
+Finding:     MAIL_API_KEY = "q7Zp2xVb9LmT4sKd8RwY1nHc6JfG3uEa"
+Secret:      q7Zp2xVb9LmT4sKd8RwY1nHc6JfG3uEa
+RuleID:      generic-api-key
+Entropy:     5.000000
+File:        yard/project/app.py
+Line:        9
+Fingerprint: yard/project/app.py:generic-api-key:9
+
+8:56PM INF scanned ~1852 bytes (1.85 KB) in 5.51ms
+8:56PM WRN leaks found: 1

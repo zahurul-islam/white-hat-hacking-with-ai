@@ -61,9 +61,10 @@ def fuzz(parse, example, seed=0, limit=20000):
     """Change bytes until parse crashes. Return the bad input."""
     # TODO: up to limit times: copy the example, make one to three
     # small edits (change, delete or insert a byte), and call parse
-    # with bytes. ValueError is a polite refusal. Any other exception
-    # is a crash. The same seed must give the same result. No crash:
-    # return None.
+    # with bytes. Choose the number and the kind of the edits at
+    # random. ValueError is a polite refusal. Any other exception is
+    # a crash. The same seed must give the same tries, and another
+    # seed other tries. No crash: return None.
     raise NotImplementedError("step 5")
 
 

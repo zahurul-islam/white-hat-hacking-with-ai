@@ -20,8 +20,26 @@ class Test(Case):
         self.assertLessEqual(self.m.backlog(40, f, 20)[-1], 10)
         self.assertGreater(self.m.backlog(40, f + 1, 20)[-1], 10)
 
+    def test_step2_the_largest_pace_for_many_teams(self):
+        for start in (0, 7, 40):
+            for fixed in (0, 3, 20):
+                for months in (1, 5, 12):
+                    for target in (0, 9, 60):
+                        f = self.m.finding_limit(start, fixed, months, target)
+                        case = start, fixed, months, target
+                        more = self.m.backlog(start, f + 1, fixed, months)
+                        self.assertGreater(more[-1], target, case)
+                        if f:
+                            end = self.m.backlog(start, f, fixed, months)
+                            self.assertLessEqual(end[-1], target, case)
+
     def test_step3_load(self):
         self.assertAlmostEqual(self.m.approval_load(50, 90), 1.25)
+
+    def test_step3_nothing_is_rounded(self):
+        self.assertAlmostEqual(self.m.approval_load(1, 1), 1 / 3600, 9)
+        self.assertAlmostEqual(self.m.approval_load(10, 1), 1 / 360, 9)
+        self.assertAlmostEqual(self.m.approval_load(700, 61), 11.861111, 5)
 
     def test_step4_rank(self):
         s = [
@@ -40,3 +58,12 @@ class Test(Case):
             dict(name="c", harm=5, reach=1, tested=False),
         ]
         self.assertEqual(self.m.rank(s), ["a", "b", "c"])
+
+    def test_step4_a_product_and_not_a_sum(self):
+        s = [
+            dict(name="a", harm=1, reach=5, tested=False),
+            dict(name="b", harm=3, reach=3, tested=True),
+            dict(name="c", harm=5, reach=1, tested=False),
+            dict(name="d", harm=2, reach=4, tested=False),
+        ]
+        self.assertEqual(self.m.rank(s), ["b", "d", "a", "c"])

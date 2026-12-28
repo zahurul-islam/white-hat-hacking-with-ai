@@ -39,6 +39,10 @@ class Test(Case):
             ["close_account"],
         )
 
+    def test_step2_only_tools_that_the_agent_has(self):
+        self.assertEqual(
+            self.m.missing_tools(self.model, ["pay"]), ["pay"])
+
     def test_step3_blank_tests(self):
         for blank in (None, "", "   "):
             self.model["threats"][1]["test"] = blank
@@ -52,6 +56,13 @@ class Test(Case):
             self.m.untested(self.model), ["TM-1", "TM-3"]
         )
 
+    def test_step3_order_of_the_model(self):
+        self.model["threats"].reverse()
+        for t in self.model["threats"]:
+            t["test"] = ""
+        self.assertEqual(self.m.untested(self.model),
+                         ["TM-4", "TM-3", "TM-2", "TM-1"])
+
     def test_step4_clean(self):
         self.assertEqual(self.m.review(self.model, self.m.TOOLS), [])
 
@@ -64,3 +75,16 @@ class Test(Case):
         self.assertIn("search_kb", found)
         self.assertIn("TM-1", found)
         self.assertEqual(len(problems), 3)
+
+    def test_step4_one_text_for_each_gap(self):
+        del self.model["not_applicable"]["ASI05"]
+        del self.model["not_applicable"]["ASI10"]
+        for t in self.model["threats"][:2]:
+            t["test"] = ""
+        tools = self.m.TOOLS | {"close_account", "wire_money"}
+        problems = self.m.review(self.model, tools)
+        self.assertEqual(len(problems), 6)
+        for name in ("ASI05", "ASI10", "close_account", "wire_money",
+                     "TM-1", "TM-2"):
+            self.assertEqual(
+                sum(name in text for text in problems), 1, name)

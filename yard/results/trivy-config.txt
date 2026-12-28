@@ -1,0 +1,5 @@
+$ trivy config --quiet --format template --template "{{range .}}{{range .Misconfigurations}}{{.ID}} {{.Severity}} {{.Title}}{{println}}{{end}}{{end}}" yard/project
+DS-0001 MEDIUM ':latest' tag used
+DS-0002 HIGH Image user should not be 'root'
+DS-0004 MEDIUM Port 22 exposed
+DS-0026 LOW No HEALTHCHECK defined

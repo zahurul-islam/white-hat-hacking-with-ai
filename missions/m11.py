@@ -18,7 +18,8 @@ class Shell:
 
     Like a real one it understands 'text', "text", $NAME, ${NAME},
     $(command), `command`, a backslash, and ; & | or a new line between
-    two commands. The value of a variable is never read as code.
+    two commands. The value of a variable is never read as code, but
+    without quotation marks around it, it is cut at its spaces.
     """
 
     def __init__(self, variables):
@@ -57,7 +58,17 @@ class Shell:
                 i = j + 1
             elif c == "$" and (m := re.match(
                     r"\$(?:\{(\w+)\}|(\w+))", script[i:])):
-                word = (word or "") + self.variables.get(m[1] or m[2], "")
+                value = self.variables.get(m[1] or m[2], "")
+                if not quoted:            # cut at spaces, as sh does
+                    first, *more = re.split(r"[ \t\n]+", value)
+                    if more:
+                        words += [x for x in ((word or "") + first,
+                                              *more[:-1]) if x]
+                        word, value = None, more[-1]
+                    if value or word:
+                        word = (word or "") + value
+                else:
+                    word = (word or "") + value
                 i += m.end()
             elif not quoted and c in ";&|\n":
                 end()

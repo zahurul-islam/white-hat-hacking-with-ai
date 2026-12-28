@@ -1,0 +1,2 @@
+$ nuclei -u http://127.0.0.1:8088 -t yard/rules/settings-copy.yaml -duc -ni -silent -nc
+[larkspur-settings-copy] [http] [high] http://127.0.0.1:8088/old/settings.bak

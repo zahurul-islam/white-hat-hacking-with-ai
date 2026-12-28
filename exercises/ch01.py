@@ -23,6 +23,7 @@ def gaps(seconds):
     """Turn command times [0, 1.5, 3] into the waits between them."""
     # TODO: pair each time with the next one and subtract.
     # Sort first: log lines do not always arrive in order.
+    # Two equal times give a wait of 0.
     raise NotImplementedError("step 3")
 
 

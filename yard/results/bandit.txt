@@ -1,0 +1,6 @@
+$ bandit -q -r yard/project -f custom --msg-template "{relpath}:{line} {test_id} {severity} {msg}"
+yard/project/app.py:3 B404 LOW Consider possible security implications associated with the subprocess module.
+yard/project/app.py:16 B608 MEDIUM Possible SQL injection vector through string-based query construction.
+yard/project/app.py:31 B602 HIGH subprocess call with shell=True identified, security issue.
+yard/project/app.py:38 B608 MEDIUM Possible SQL injection vector through string-based query construction.
+yard/project/app.py:43 B506 MEDIUM Use of unsafe yaml load. Allows instantiation of arbitrary objects. Consider yaml.safe_load().

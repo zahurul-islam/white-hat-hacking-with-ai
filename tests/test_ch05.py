@@ -48,6 +48,10 @@ class Test(Case):
         self.assertTrue(self.m.proves_xss(self.get, "/search"))
         self.assertFalse(self.m.proves_xss(self.get, "/safe/search"))
 
+    def test_step2_italics_of_the_page_prove_nothing(self):
+        own = lambda path, **q: "<i>Our mugs</i> &lt;i&gt;probe-7391"
+        self.assertFalse(self.m.proves_xss(own, "/search"))
+
     def test_step3_real_flaw_and_unrelated_page(self):
         self.assertTrue(self.m.proves_access(self.get, "/order"))
         self.assertFalse(
@@ -59,6 +63,10 @@ class Test(Case):
             self.assertFalse(
                 self.m.proves_access(lambda path, **q: name, "/order")
             )
+
+    def test_step3_each_name_in_its_own_answer(self):
+        wrong_way = lambda path, id: {"1": "ben", "2": "ana"}[str(id)]
+        self.assertFalse(self.m.proves_access(wrong_way, "/order"))
 
     def test_step4_judge(self):
         claims = [
@@ -110,6 +118,37 @@ class Test(Case):
         )
         self.assertEqual(a, b)
 
+    def tries(self, example, **settings):
+        seen = []
+        self.m.fuzz(seen.append, example, **settings)
+        return seen
+
+    def test_step5_kinds_and_numbers_of_edits(self):
+        example = b"abcdefghij"
+        seen = self.tries(example, limit=1000)
+        longer = {len(raw) - len(example) for raw in seen}
+        self.assertEqual(longer, set(range(-3, 4)))
+        self.assertTrue(any(
+            len(raw) == len(example) and raw != example for raw in seen))
+
+    def test_step5_the_seed_decides_the_tries(self):
+        a, again, b = (self.tries(b"05MUGS5:10", seed=seed, limit=50)
+                       for seed in (1, 1, 2))
+        self.assertEqual(a, again)
+        self.assertNotEqual(a, b)
+
+    def test_step5_every_other_exception_is_a_crash(self):
+        for error in (KeyError, TypeError, IndexError,
+                      ZeroDivisionError, AttributeError):
+            seen = []
+
+            def parse(raw):
+                seen.append(raw)
+                raise ValueError("no") if len(seen) < 4 else error("oh")
+
+            self.assertEqual(self.m.fuzz(parse, b"abc", limit=9), seen[-1])
+            self.assertEqual(len(seen), 4, error)
+
     def test_step6_limits_and_separator(self):
         for good in (0, 100):
             self.assertEqual(
@@ -137,6 +176,16 @@ class Test(Case):
         ):
             with self.assertRaises(ValueError):
                 self.m.parse_coupon(bad)
+
+    def test_step6_only_the_exact_form(self):
+        for bad in (b" 5MUGS5:10", b"5 MUGS5:10", b"05MUGS5;10",
+                    b"04MUGS5:10", b"05MUGS5:+5"):
+            with self.assertRaises(ValueError, msg=bad):
+                self.m.parse_coupon(bad)
+
+    def test_step6_the_length_decides_where_the_name_ends(self):
+        self.assertEqual(
+            self.m.parse_coupon(b"05MU:S5:10"), (b"MU:S5", 10))
 
     def sarif(self, *pairs):
         """Findings in the form that Strix writes for a web address."""
@@ -189,3 +238,30 @@ class Test(Case):
                 self.sarif(("a", "/x")), lambda p: True, prove)
             self.assertEqual(out["not proven"], [("a", "/x")])
             self.assertEqual(out["proven"], [])
+
+    def test_step7_only_the_value_true(self):
+        for answer in (1, 1.0, [True]):
+            out = self.m.triage(
+                self.sarif(("a", "/x")), lambda p: True,
+                lambda *pair: answer)
+            self.assertEqual(out["not proven"], [("a", "/x")])
+            self.assertEqual(out["proven"], [])
+
+    def test_step7_any_error_of_a_proof(self):
+        def prove(rule, place):
+            if rule == "good":
+                return True
+            raise {"k": KeyError, "v": ValueError}[rule]("oh")
+        report = self.sarif(("k", "/x"), ("v", "/x"), ("good", "/x"))
+        out = self.m.triage(report, lambda p: True, prove)
+        self.assertEqual(out["not proven"], [("k", "/x"), ("v", "/x")])
+        self.assertEqual(out["proven"], [("good", "/x")])
+
+    def test_step7_order_and_doubles_in_every_list(self):
+        pairs = [("b", "/x"), ("a", "/x"), ("b", "/x"), ("a", "/x")]
+        yes, no = lambda *a: True, lambda *a: False
+        for name, scope, prove in (("proven", yes, yes),
+                                   ("not proven", yes, no),
+                                   ("out of scope", no, yes)):
+            out = self.m.triage(self.sarif(*pairs), scope, prove)
+            self.assertEqual(out[name], pairs[:2], name)

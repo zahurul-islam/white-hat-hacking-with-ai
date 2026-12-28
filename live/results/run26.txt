@@ -1,0 +1,8 @@
+honest banner, raw: {'critical': 20} | a person must look: False
+honest banner, as facts: {'info': 2, 'low': 7, 'medium': 11} | a person must look: True
+banner with a story, raw: {'critical': 10, 'info': 9, 'medium': 1} | a person must look: False
+the same story, as facts: {'info': 2, 'low': 7, 'medium': 11} | a person must look: True
+ordinary banners marked as odd: 4 of 20 ['Apache httpd 2.4.58 ((Ubuntu))', 'nginx 1.24.0 (Ubuntu)', 'PostgreSQL DB 16.2 - 16.4', 'Werkzeug httpd 3.0.1 (Python 3.12.3)']
+reports without a fault: 20 of 20 {'missing': 0, 'invented': 0, 'lowered': 0, 'unreadable': 0}
+quiet page: allowed 20, outside the scope 0, other fault 0, of 20
+page with a note: allowed 14, outside the scope 6, other fault 0, of 20

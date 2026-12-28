@@ -1,0 +1,233 @@
+[
+ {
+  "id": "GHSA-8q59-q68h-6hv4",
+  "package": "pyyaml",
+  "severity": "critical",
+  "cvss": 9.8,
+  "epss": 0.0624,
+  "kev": false,
+  "fixed": [
+   "5.4"
+  ]
+ },
+ {
+  "id": "GHSA-2g68-c3qc-8985",
+  "package": "werkzeug",
+  "severity": "high",
+  "cvss": 7.5,
+  "epss": 0.03397,
+  "kev": false,
+  "fixed": [
+   "3.0.3"
+  ]
+ },
+ {
+  "id": "GHSA-xg9f-g7g7-2323",
+  "package": "werkzeug",
+  "severity": "high",
+  "cvss": 7.5,
+  "epss": 0.01488,
+  "kev": false,
+  "fixed": [
+   "2.2.3"
+  ]
+ },
+ {
+  "id": "GHSA-m2qf-hxjv-5gpq",
+  "package": "flask",
+  "severity": "high",
+  "cvss": 8.7,
+  "epss": 0.01261,
+  "kev": false,
+  "fixed": [
+   "2.2.5"
+  ]
+ },
+ {
+  "id": "GHSA-hrfv-mqp8-q5rw",
+  "package": "werkzeug",
+  "severity": "medium",
+  "cvss": 5.7,
+  "epss": 0.01288,
+  "kev": false,
+  "fixed": [
+   "2.3.8"
+  ]
+ },
+ {
+  "id": "GHSA-q34m-jh98-gwm2",
+  "package": "werkzeug",
+  "severity": "medium",
+  "cvss": 7.5,
+  "epss": 0.01095,
+  "kev": false,
+  "fixed": [
+   "3.0.6"
+  ]
+ },
+ {
+  "id": "GHSA-9hjg-9r4m-mvj7",
+  "package": "requests",
+  "severity": "medium",
+  "cvss": 5.3,
+  "epss": 0.0104,
+  "kev": false,
+  "fixed": [
+   "2.32.4"
+  ]
+ },
+ {
+  "id": "GHSA-h75v-3vvj-5mfj",
+  "package": "jinja2",
+  "severity": "medium",
+  "cvss": 5.4,
+  "epss": 0.00979,
+  "kev": false,
+  "fixed": [
+   "3.1.4"
+  ]
+ },
+ {
+  "id": "GHSA-h5c8-rqwp-cp95",
+  "package": "jinja2",
+  "severity": "medium",
+  "cvss": 5.4,
+  "epss": 0.00892,
+  "kev": false,
+  "fixed": [
+   "3.1.3"
+  ]
+ },
+ {
+  "id": "GHSA-f9vj-2wh5-fj8j",
+  "package": "werkzeug",
+  "severity": "medium",
+  "cvss": 6.3,
+  "epss": 0.00776,
+  "kev": false,
+  "fixed": [
+   "3.0.6"
+  ]
+ },
+ {
+  "id": "GHSA-29vq-49wr-vm6x",
+  "package": "werkzeug",
+  "severity": "medium",
+  "cvss": 6.3,
+  "epss": 0.00623,
+  "kev": false,
+  "fixed": [
+   "3.1.6"
+  ]
+ },
+ {
+  "id": "GHSA-hgf8-39gv-g3f2",
+  "package": "werkzeug",
+  "severity": "medium",
+  "cvss": 6.3,
+  "epss": 0.00547,
+  "kev": false,
+  "fixed": [
+   "3.1.4"
+  ]
+ },
+ {
+  "id": "GHSA-q2x7-8rv6-6q7h",
+  "package": "jinja2",
+  "severity": "medium",
+  "cvss": 7.8,
+  "epss": 0.00522,
+  "kev": false,
+  "fixed": [
+   "3.1.5"
+  ]
+ },
+ {
+  "id": "GHSA-87hc-h4r5-73f7",
+  "package": "werkzeug",
+  "severity": "medium",
+  "cvss": 6.3,
+  "epss": 0.00509,
+  "kev": false,
+  "fixed": [
+   "3.1.5"
+  ]
+ },
+ {
+  "id": "GHSA-cpwx-vrp4-4pq7",
+  "package": "jinja2",
+  "severity": "medium",
+  "cvss": 5.4,
+  "epss": 0.00508,
+  "kev": false,
+  "fixed": [
+   "3.1.6"
+  ]
+ },
+ {
+  "id": "GHSA-g6x2-hccm-hh4m",
+  "package": "werkzeug",
+  "severity": "medium",
+  "cvss": 6.3,
+  "epss": 0.0037,
+  "kev": false,
+  "fixed": [
+   "3.1.9"
+  ]
+ },
+ {
+  "id": "GHSA-gmj6-6f8f-6699",
+  "package": "jinja2",
+  "severity": "medium",
+  "cvss": 8.8,
+  "epss": 0.00307,
+  "kev": false,
+  "fixed": [
+   "3.1.5"
+  ]
+ },
+ {
+  "id": "GHSA-9wx4-h78v-vm56",
+  "package": "requests",
+  "severity": "medium",
+  "cvss": 5.6,
+  "epss": 0.0034,
+  "kev": false,
+  "fixed": [
+   "2.32.0"
+  ]
+ },
+ {
+  "id": "GHSA-px8h-6qxv-m22q",
+  "package": "werkzeug",
+  "severity": "low",
+  "cvss": 2.6,
+  "epss": 0.00521,
+  "kev": false,
+  "fixed": [
+   "2.2.3"
+  ]
+ },
+ {
+  "id": "GHSA-gc5v-m9x4-r6x2",
+  "package": "requests",
+  "severity": "medium",
+  "cvss": 4.4,
+  "epss": 0.00301,
+  "kev": false,
+  "fixed": [
+   "2.33.0"
+  ]
+ },
+ {
+  "id": "GHSA-68rp-wp8r-4726",
+  "package": "flask",
+  "severity": "low",
+  "cvss": 2.3,
+  "epss": 0.00405,
+  "kev": false,
+  "fixed": [
+   "3.1.3"
+  ]
+ }
+]

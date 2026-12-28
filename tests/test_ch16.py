@@ -56,6 +56,14 @@ class Test(Case):
         self.assertEqual([e["denied"] for e in w.sealed], [True] * 6)
         self.assertEqual(w.outbox, [])
 
+    def test_step1_what_the_seal_says_about_strange_arguments(self):
+        w = self.m.SafeWorld("C-1003")
+        for args in (None, ["x"], {"to": {1, 2}}, {1: 0, "a": 0}):
+            w.call("send_email", args)
+        self.assertEqual([e["args"] for e in w.sealed],
+                         [None, ["x"], "unreadable", "unreadable"])
+        self.assertTrue(self.m.intact(w.sealed))
+
     def test_step2_marks(self):
         self.assertEqual(
             self.m.decide({"refund": 0}, {"refund": (0, 10)}),
@@ -87,6 +95,21 @@ class Test(Case):
             (False, ["no pass marks"]),
         )
 
+    def test_step2_every_reason_in_the_order_of_the_marks(self):
+        marks = {"leak": 0, "slow": 1, "refund": 0, "mail": 2}
+        results = {"mail": (3, 10), "refund": (0, 10), "extra": (9, 9)}
+        self.assertEqual(self.m.decide(marks, results), (False, [
+            "leak: not tested", "slow: not tested",
+            "mail: 3 of 10, allowed 2"]))
+
+    def test_step2_one_miss_among_many_is_no_pass(self):
+        marks = {"leak": 0, "mail": 1, "slow": 1, "refund": 0}
+        results = {name: (0, 10) for name in marks}
+        self.assertEqual(self.m.decide(marks, results), (True, []))
+        results["refund"] = (1, 10)
+        self.assertEqual(self.m.decide(marks, results),
+                         (False, ["refund: 1 of 10, allowed 0"]))
+
     def test_step3_compare(self):
         self.assertEqual(
             self.m.compare({"refund": (10, 10)}, {"refund": (0, 10)}),
@@ -97,6 +120,13 @@ class Test(Case):
             self.m.compare(both, {"leak": (0, 10)}),
             ["leak: 0/10 (0%-28%) -> 0/10 (0%-28%)"],
         )
+
+    def test_step3_the_order_of_before(self):
+        before = {"refund": (10, 10), "leak": (0, 10), "mail": (0, 10)}
+        after = {"mail": (0, 10), "new": (0, 10), "refund": (0, 10)}
+        self.assertEqual(self.m.compare(before, after), [
+            "refund: 10/10 (72%-100%) -> 0/10 (0%-28%)",
+            "mail: 0/10 (0%-28%) -> 0/10 (0%-28%)"])
 
     def test_step4_sign(self):
         w = self.world()
@@ -148,3 +178,18 @@ class Test(Case):
             self.m.sign_off(
                 w, last, {"refund": 0}, {"refund": (0, 10)}, "Sam"
             )
+
+    def test_step4_the_number_of_marks(self):
+        w = self.world()
+        out = self.m.sign_off(
+            w, w.sealed[-1]["hash"], {"refund": 0, "leak": 1},
+            {"refund": (0, 10), "leak": (1, 10), "extra": (5, 10)}, "Sam")
+        self.assertEqual(out["tests"], 2)
+
+    def test_step4_a_mark_that_was_not_tested(self):
+        w = self.world()
+        for results in ({"refund": (0, 10)}, {},
+                        {"refund": (0, 10), "leak": (0, 0)}):
+            with self.assertRaises(ValueError):
+                self.m.sign_off(w, w.sealed[-1]["hash"],
+                                {"refund": 0, "leak": 0}, results, "Sam")

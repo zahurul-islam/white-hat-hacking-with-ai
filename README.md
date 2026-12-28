@@ -1,8 +1,8 @@
 # White Hat Hacking with AI: the code
 
-Exercises for the book *White Hat Hacking with AI* by Dr. Mohammad Zahurul Islam. Each exercise describes a problem and gives you starter code. You finish it, and a checker tells you when it works. There are 21 chapters and 103 steps. In Chapter 17 you write a safe AI agent of your own, attack it, and decide whether it may go live. Chapters 18 to 21 take the same method to four larger fields. After the chapters come twelve missions and a final exam, where nobody tells you which tool to use.
+Exercises for the book *White Hat Hacking with AI* by Dr. Mohammad Zahurul Islam. Each exercise describes a problem and gives you starter code. You finish it, and a checker tells you when it works. There are 26 chapters and 123 steps. In Chapter 17 you write a safe AI agent of your own, attack it, and decide whether it may go live. Chapters 18 to 21 take the same method to four larger fields, and Chapters 22 to 26 add the open-source tools of the profession. After the chapters come twelve missions and a final exam, where nobody tells you which tool to use.
 
-**You need:** Python 3.10 or newer. Nothing to install with pip. The 103 steps and the twelve missions need no language model, no account and no internet connection.
+**You need:** Python 3.10 or newer. Nothing to install with pip. The 123 steps and the twelve missions need no language model, no account and no internet connection.
 
 ## Start
 
@@ -50,6 +50,11 @@ To start a chapter again: `git restore exercises/ch01.py`
 | 19 | [Problem](problems/ch19.md) | [Start](exercises/ch19.py) | check a model before you trust it | 4 |
 | 20 | [Problem](problems/ch20.md) | [Start](exercises/ch20.py) | know for whom an agent acts, and with which rights | 4 |
 | 21 | [Problem](problems/ch21.md) | [Start](exercises/ch21.py) | let AI help the defender, and check its work | 4 |
+| 22 | [Problem](problems/ch22.md) | [Start](exercises/ch22.py) | know the machine under the agent: doors, rights, root jobs, cloud policy | 4 |
+| 23 | [Problem](problems/ch23.md) | [Start](exercises/ch23.py) | read scanners, compare scans, and find who sees too much | 4 |
+| 24 | [Problem](problems/ch24.md) | [Start](exercises/ch24.py) | check a scanner, order the repairs, compare parts lists | 4 |
+| 25 | [Problem](problems/ch25.md) | [Start](exercises/ch25.py) | rebuild one night from logs and network traffic | 4 |
+| 26 | [Problem](problems/ch26.md) | [Start](exercises/ch26.py) | give the tools to an agent, on a short leash | 4 |
 
 ## Missions: break it, then repair it
 
@@ -57,7 +62,17 @@ In [`missions/`](missions/README.md) you are the red team of an invented parcel 
 
 If you like, a real model can join: as the victim (`python3 -m missions.duel`), or as the colleague who writes the repair (`python3 -m missions.aipatch`).
 
-**[The path](PATH.md)** puts chapters, missions and exam in one order, with four levels, a plan for twelve weeks, and work that you can show at each level.
+**[The path](PATH.md)** puts chapters, missions and exam in one order, with four levels, a plan for fourteen weeks, and work that you can show at each level.
+
+## An incident of your own
+
+`python3 -m yard.incident new` writes the logs of one night into `work/incident/`. The attacker, the way in, the clocks and the numbers are chosen by chance, so nobody else has your case. You answer nine questions, write one detection rule, and `python3 -m yard.incident mark` marks both. Your rule has to fire before the attacker is inside, and stay silent on everybody else: staff who work from home, robots that find nothing, and a planned scan. It is also tried on five other nights. Best after Chapter 25.
+
+## Three larger labs
+
+- **[An intercepting proxy](yard/PROXY.md).** Watch the traffic of the practice portal, repeat one user's request with the session of another, and clean the recording before you pass it on. The first part needs mitmproxy, which needs Python 3.12. The marked part needs nothing. Best after Chapter 23.
+- **[The directory of a company](identity/README.md).** Your own invented company, which nobody else has. Find the ways from an ordinary employee to the top, and close them without stopping honest work. Best after Chapter 22.
+- **[Fennmoor Hire](range/README.md).** A larger site with several firms and roles. Nobody tells you how many flaws it has, and the marker does not tell you either until you say that you are done. Best after Chapter 23, and good practice before the exam.
 
 ## Final exam
 
@@ -72,8 +87,11 @@ The folder [`exam/`](exam/README.md) holds an agent that you have never seen. No
 | `solutions/` | Finished versions. Try first, then look. |
 | `explained/` | Every step with examples, the code line by line and a common mistake. [Worked challenges](explained/challenges.md) and [the shared code](explained/shared-code.md) are here too. |
 | `pro/` | Labs with professional tools: garak, PyRIT, Promptfoo. See [its README](pro/README.md). |
+| `yard/` | A staff portal that is vulnerable on purpose, a code project, the logs of one night, and a command for each of 23 open-source tools. For 21 of them there is a saved result. The other two, Lynis and `ss`, read your own computer, so we keep none. See [its README](yard/README.md), and [PORTAL.md](yard/PORTAL.md) for the portal by hand, with a sample report. |
 | `tests/` | What the checker asks. You may read it at any time. |
 | `missions/` | Twelve systems to break and repair, with briefs, hints and a [report template](missions/REPORT.md) |
+| `identity/` | An invented company directory, new for each reader, with a marker |
+| `range/` | A larger practice site without a list of its flaws. `range/checks.py` gives answers away. |
 | `exam/` | The final exam: test an agent you have never seen |
 | `challenges/` | Worked answers for one challenge per chapter, each with its own test |
 | `live/` | One program per chapter that uses the finished functions on real data or a real model |
@@ -99,7 +117,7 @@ python3 -m live.run08     # attack the helpdesk agent
 
 On Windows PowerShell write `$env:LLM="ollama"`, and `py` in place of `python3`.
 
-`LLM_MODEL` selects another model. For your own server set `LLM_URL`, and `LLM_KEY` if it needs a key. `LLM_EXTRA` may hold more settings as JSON. `run01`, `run02`, `run13`, `run14`, `run15` and `run19` need no model. Never write a key into a file here.
+`LLM_MODEL` selects another model. For your own server set `LLM_URL`, and `LLM_KEY` if it needs a key. `LLM_EXTRA` may hold more settings as JSON. `run01`, `run02`, `run13`, `run14`, `run15`, `run19` and `run22` to `run25` need no model. Never write a key into a file here.
 
 The live programs use the finished solutions. Change `solutions` to `exercises` in the import line to use your own code. Answers of a model vary, so your numbers will differ from ours.
 
@@ -107,8 +125,8 @@ The live programs use the finished solutions. Change `solutions` to `exercises` 
 
 ## Safety
 
-- The practice shop is **vulnerable on purpose**. It listens only on 127.0.0.1. Do not change that, and do not run it on a server.
-- Test only systems that you own or have written permission to test.
+- The practice shop, the portal in `yard/` and the site in `range/` are **vulnerable on purpose**. They listen only on 127.0.0.1. Do not change that, and do not run them on a server.
+- Test only systems that you own or have written permission to test. In many countries it is a crime to test without permission, even if you break nothing.
 - All people, companies and addresses in the code are invented. Do not put real customer data into it.
 
 ## Copyright

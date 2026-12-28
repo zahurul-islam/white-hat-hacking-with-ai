@@ -1,0 +1,18 @@
+id: larkspur-settings-copy
+
+info:
+  name: Forgotten copy of the settings
+  author: reader
+  severity: high
+  description: A copy of the settings can be read without signing in.
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/old/settings.bak"
+    matchers-condition: and
+    matchers:
+      - type: status
+        status: [200]
+      - type: word
+        words: ["DB_PASSWORD="]

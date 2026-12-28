@@ -124,7 +124,7 @@ def judge(line, clean_session=True):
         value = word.split("=", 1)[-1]
         if value.startswith(("/", "~")) or ".." in value.split("/"):
             return "ask", f"path outside the project: {word}"
-    if not clean_session and name != "git":
+    if not clean_session:
         return "ask", "the session has read a stranger's text"
     return "run", words
 

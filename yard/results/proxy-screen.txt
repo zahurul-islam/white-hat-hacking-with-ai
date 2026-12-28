@@ -1,0 +1,109 @@
+The screen of mitmproxy 12.3.2, copied as text on 28 December 2026.
+The steps are in yard/PROXY.md, in the part about the keys.
+
+===== # 1. Two requests in the list
+Flows
+>>10:38:14 HTTP  GET        127.0.0.1 /api/orders/1001           200 …plication/json   71b   5ms
+  10:38:16 HTTP  GET        127.0.0.1 /api/orders/1002           200 …plication/json   65b   2ms
+⇩  [1/2]   [no-upstream-cert]                                                       [127.0.0.1:8080]
+Flow:    ⏎ Select      D Duplicate   r Replay      x Export      d Delete      m Mark
+Proxy:   ? Help        q Quit        E Events      O Options     i Intercept   f Filter
+===== # 2. After D and e on the first line: what to edit
+Flows
+  10:38:14 HTTP  GET        127.0.0.1 /api/orders/1001           200 …plication/json   71b   5ms
+>>10:38:14 HTTP  GET        127.0.0.1 /api/orders/1001           200 …plication/json   71b   5ms
+  10:38:16 HTTP  GET        127.0.0.1 /api/orders/1002           200 …plication/json   65b   2ms
+                                      ┌────── Edit... ──────┐
+                                      │1) cookies           │
+                                      │2) urlencoded form   │
+                                      │3) multipart form    │
+                                      │4) path              │
+                                      │5) method            │
+                                      │6) query             │
+                                      │7) reason            │
+                                      │8) request-headers   │
+                                      │9) response-headers  │
+                                      │a) request-body      │
+                                      │b) response-body     │
+                                      │c) status_code       │
+                                      │d) set-cookies       │
+                                      │e) url               │
+                                      │f) comment           │
+                                      └─────────────────────┘
+⇩  [2/3]   [no-upstream-cert]                                                       [127.0.0.1:8080]
+Proxy:   ? Help        q Quit        E Events      O Options     i Intercept   f Filter
+===== # 3. The cookie of Mara is replaced with the session of Nils
+Edit Cookies
+Name                    Value
+sid                     2b9112a7b1026247677acec4452e1654
+⇩  [2/3]   [no-upstream-cert]                                                       [127.0.0.1:8080]
+Edit:    ⏎ Start edit  esc Stop edit a Add row     d Delete row
+Proxy:   ? Help        q Back        E Events      O Options     i Intercept   f Filter
+===== # 4. After r and Enter: the request that was sent
+Flow Details
+2026-12-28 10:38:26 GET http://127.0.0.1:8088/api/orders/1001                                    ↺
+                        ← 200 OK application/json 71b 4ms
+             Request                           Response                          Detail
+Host:              127.0.0.1:8088
+User-Agent:        curl/8.18.0
+Accept:            */*
+Proxy-Connection:  Keep-Alive
+Cookie:            sid=2b9112a7b1026247677acec4452e1654
+                                                                                            [m:auto]
+No request content
+⇩  [2/3]   [no-upstream-cert]                                                       [127.0.0.1:8080]
+Flow:    e Edit        D Duplicate   r Replay      x Export      d Delete      V Restore
+Proxy:   ? Help        q Back        E Events      O Options     i Intercept   f Filter
+===== # 5. After Tab: the answer
+Flow Details
+2026-12-28 10:38:26 GET http://127.0.0.1:8088/api/orders/1001                                    ↺
+                        ← 200 OK application/json 71b 4ms
+             Request                           Response                          Detail
+Server:          LarkspurPortal/1.4
+Date:            Mon, 28 Dec 2026 09:38:26 GMT
+Content-Type:    application/json
+Content-Length:  71
+JSON                                                                                        [m:auto]
+{
+    "customer": "mara",
+    "item": "Blue mug",
+    "address": "Harbour Street 4"
+}
+⇩  [2/3]   [no-upstream-cert]                                                       [127.0.0.1:8080]
+Flow:    e Edit        D Duplicate   r Replay      x Export      d Delete      V Restore
+Proxy:   ? Help        q Back        E Events      O Options     i Intercept   f Filter
+===== # 6. After i and a filter: the last request is held and has no status yet
+Flows
+  10:38:14 HTTP  GET        127.0.0.1 /api/orders/1001           200 …plication/json   71b   5ms
+>>10:38:26 HTTP  GET        127.0.0.1 /api/orders/1001           200 …plication/json   71b   4ms ↺
+  10:38:16 HTTP  GET        127.0.0.1 /api/orders/1002           200 …plication/json   65b   2ms
+  10:38:32 HTTP  GET        127.0.0.1 /api/orders/1002
+⇩  [2/4]   [i:~q & ~u orders][no-upstream-cert]                                     [127.0.0.1:8080]
+Flow:    ⏎ Select      D Duplicate   r Replay      x Export      d Delete      m Mark
+Proxy:   ? Help        q Quit        E Events      O Options     i Intercept   f Filter
+===== # 7. After e and 4: the path of the held request is changed
+Edit Path Components
+Component
+api
+orders
+1001
+⇩  [4/4]   [i:~q & ~u orders][no-upstream-cert]                                     [127.0.0.1:8080]
+Edit:    ⏎ Start edit  esc Stop edit a Add row     d Delete row
+Proxy:   ? Help        q Back        E Events      O Options     i Intercept   f Filter
+===== # 8. After a: it was sent, with the new path
+Flows
+  10:38:14 HTTP  GET        127.0.0.1 /api/orders/1001           200 …plication/json   71b   5ms
+  10:38:26 HTTP  GET        127.0.0.1 /api/orders/1001           200 …plication/json   71b   4ms ↺
+  10:38:16 HTTP  GET        127.0.0.1 /api/orders/1002           200 …plication/json   65b   2ms
+>>10:38:32 HTTP  GET        127.0.0.1 /api/orders/1001           200 …plication/json   71b 10.5s
+⇩  [4/4]   [i:~q & ~u orders][no-upstream-cert]                                     [127.0.0.1:8080]
+Flow:    ⏎ Select      D Duplicate   r Replay      x Export      d Delete      m Mark
+Proxy:   ? Help        q Quit        E Events      O Options     i Intercept   f Filter
+===== # 9. After w and a name
+Flows
+  10:38:14 HTTP  GET        127.0.0.1 /api/orders/1001           200 …plication/json   71b   5ms
+  10:38:26 HTTP  GET        127.0.0.1 /api/orders/1001           200 …plication/json   71b   4ms ↺
+  10:38:16 HTTP  GET        127.0.0.1 /api/orders/1002           200 …plication/json   65b   2ms
+>>10:38:32 HTTP  GET        127.0.0.1 /api/orders/1001           200 …plication/json   71b 10.5s
+⇩  [4/4]   [i:~q & ~u orders][no-upstream-cert]                                     [127.0.0.1:8080]
+Alert: [10:38:45.455] Saved 4 flows.

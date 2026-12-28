@@ -70,7 +70,7 @@ def run_alone(code, name, args, seconds=2):
         except subprocess.TimeoutExpired:
             return "timeout", None
     if done.returncode:
-        lines = done.stderr.strip().splitlines() or ["no message"]
+        lines = done.stderr.strip().splitlines() or ["no answer"]
         return "error", lines[-1]
     answers = [line for line in done.stdout.splitlines()
                if line.startswith(mark)]

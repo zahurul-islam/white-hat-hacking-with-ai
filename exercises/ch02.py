@@ -1,6 +1,7 @@
 """Chapter 2: a scope file that code can enforce."""
 import datetime
 import posixpath
+import time
 from urllib.parse import unquote, urlsplit
 
 
@@ -34,9 +35,10 @@ def normalise(path):
 # === STEP 2: Check the address ===
 def check_address(scope, url):
     """Raise OutOfScope unless scheme, host and port are fine."""
-    # TODO: split the URL. Refuse anything but http, any user name or
-    # password, and any host or port that is not on the list.
-    # A URL without a port means port 80.
+    # TODO: split the URL. Refuse a scheme that is not in
+    # allowed_schemes, any user name or password, and any host or port
+    # that is not on its list. A URL without a port means port 80, or
+    # 443 for https.
     raise NotImplementedError("step 2")
 
 
@@ -63,11 +65,16 @@ class Scope:
         self.scope = scope
         self.used = 0
         self.stopped = False
+        self.recent = []
 
-    def check(self, method, url, approved=False):
+    def check(self, method, url, approved=False, now=None):
         """Allow the request and count it, or raise OutOfScope."""
         # TODO: refuse if stopped or expired; the day in valid_until
         # still counts. Then call the two checks above. Refuse if
-        # max_requests have been used. Count only when all have
-        # passed.
+        # max_requests have been used. If the scope sets per_second,
+        # also refuse when more than that many requests were allowed
+        # in the last second. The caller may pass the time in seconds
+        # as now; if it is None, ask time.monotonic(). Keep the times
+        # of the allowed requests in self.recent, and only of those.
+        # Count only when all have passed.
         raise NotImplementedError("step 4")

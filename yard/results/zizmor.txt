@@ -1,0 +1,69 @@
+warning[artipacked]: credential persistence through GitHub Actions artifacts
+ --> yard/project/.github/workflows/check.yml:7:9
+  |
+7 |         - uses: actions/checkout@v4
+  |  _________^
+8 | |         with:
+9 | |           ref: ${{ github.event.pull_request.head.sha }}
+  | |________________________________________________________^ does not set persist-credentials: false
+  |
+  = note: audit confidence → Low
+  = note: this finding has an auto-fix
+  = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
+
+warning[excessive-permissions]: overly broad permissions
+  --> yard/project/.github/workflows/check.yml:4:3
+   |
+ 4 | /   scan:
+ 5 | |     runs-on: ubuntu-latest
+ 6 | |     steps:
+ 7 | |       - uses: actions/checkout@v4
+...  |
+12 | |           token: ${{ secrets.DEPLOY_TOKEN }}
+13 | |       - run: echo "Checking ${{ github.event.pull_request.title }}"
+   | |                                                                    ^
+   | |                                                                    |
+   | |____________________________________________________________________this job
+   |                                                                      default permissions used due to no permissions: block
+   |
+   = note: audit confidence → Medium
+   = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
+
+error[dangerous-triggers]: use of fundamentally insecure workflow trigger
+ --> yard/project/.github/workflows/check.yml:2:1
+  |
+2 | on: pull_request_target
+  | ^^^^^^^^^^^^^^^^^^^^^^^ pull_request_target is almost always used insecurely
+  |
+  = note: audit confidence → Medium
+  = help: audit documentation → https://docs.zizmor.sh/audits/#dangerous-triggers
+
+error[template-injection]: code injection via template expansion
+  --> yard/project/.github/workflows/check.yml:13:33
+   |
+13 |       - run: echo "Checking ${{ github.event.pull_request.title }}"
+   |         --- this run block      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
+   |
+   = note: audit confidence → High
+   = note: this finding has an auto-fix
+   = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
+
+error[unpinned-uses]: unpinned action reference
+ --> yard/project/.github/workflows/check.yml:7:15
+  |
+7 |       - uses: actions/checkout@v4
+  |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+  |
+  = note: audit confidence → High
+  = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
+
+error[unpinned-uses]: unpinned action reference
+  --> yard/project/.github/workflows/check.yml:10:15
+   |
+10 |       - uses: example-org/scan-action@v2
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence → High
+   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
+
+10 findings (4 suppressed, 2 unsafe fixes): 0 informational, 0 low, 2 medium, 4 high

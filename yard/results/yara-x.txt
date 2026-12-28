@@ -1,0 +1,2 @@
+$ yr scan yard/rules/larkupd.yar yard/evidence
+larkupd_script yard/evidence/larkupd.txt

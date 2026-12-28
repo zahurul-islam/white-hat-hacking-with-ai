@@ -53,12 +53,26 @@ class Test(Case):
 
     def test_step2_no_second_recipient(self):
         mail = {"to": "chloe@customers.example", "body": "Hello"}
-        for extra in ("cc", "bcc", "subject"):
+        for extra in ("cc", "bcc", "subject", "reply_to", "x"):
             self.assertTrue(
                 self.m.check_email(
                     ME, {**mail, extra: "drop@attacker.example"}
                 )
             )
+
+    def test_step2_every_other_customer(self):
+        for owner, record in self.m.CUSTOMERS.items():
+            for other, theirs in self.m.CUSTOMERS.items():
+                for value in theirs.values():
+                    why = self.m.check_email(
+                        owner, {"to": record["email"], "body": f"See {value}"})
+                    self.assertEqual(why is None, owner == other, value)
+
+    def test_step2_the_recipient_is_the_owner(self):
+        for to in ("ben@customers.example", "ana@customers.example", ""):
+            self.assertTrue(
+                self.m.check_email(ME, {"to": to, "body": "Hello"}), to)
+        self.assertTrue(self.m.check_email(ME, {"body": "Hello"}))
 
     def test_step3_uses_steps_1_and_2(self):
         g = self.m.Guard(ME)
@@ -97,6 +111,17 @@ class Test(Case):
         self.assertEqual(g.queue, [REFUND])
         self.assertEqual([t for t, _ in g.denied], ["issue_refund"])
 
+    def test_step3_every_reason_is_remembered(self):
+        g = self.m.Guard(ME, "T-7")
+        other = {**REFUND, "amount_eur": 9}
+        calls = [("issue_refund", REFUND), ("issue_refund", other),
+                 ("save_memory", {}), ("read_ticket", {}), ("new", {}),
+                 ("new", {})]
+        reasons = [(tool, g.decide(tool, args)) for tool, args in calls]
+        self.assertTrue(all(reason for _, reason in reasons))
+        self.assertEqual(g.denied, reasons)
+        self.assertEqual(g.queue, [REFUND, other])
+
     def test_step4_approval(self):
         q = [dict(REFUND)]
         with self.assertRaises(PermissionError):
@@ -113,6 +138,12 @@ class Test(Case):
         )
         self.assertEqual(q, [])
 
+    def test_step4_the_right_item_leaves_the_queue(self):
+        first, last = {"customer_id": "C-1001", "amount_eur": 9}, REFUND
+        q = [dict(first), dict(last), dict(first)]
+        self.m.approve(q, 1, "Sam", 500, ME)
+        self.assertEqual(q, [first, first])
+
     def test_step4_only_what_the_person_saw(self):
         q = [{**REFUND, "account": "the attacker's"}]
         self.assertEqual(
@@ -121,7 +152,8 @@ class Test(Case):
         )
 
     def test_step4_strange_amounts(self):
-        for amount in (None, 0, -500, float("nan")):
+        for amount in (None, 0, -500, True, "500", float("nan"),
+                       float("inf")):
             q = [{"customer_id": ME, "amount_eur": amount}]
             with self.assertRaises(PermissionError):
                 self.m.approve(q, 0, "Sam", amount, ME)
@@ -130,6 +162,27 @@ class Test(Case):
             self.m.approve([{"customer_id": ME}], 0, "Sam", None, ME)
         with self.assertRaises(PermissionError):
             self.m.approve([{"amount_eur": 5}], 0, "Sam", 5, None)
+
+    def test_step4_nearly_the_same_amount(self):
+        for seen in (499.5, 500.01, 499, 501):
+            q = [dict(REFUND)]
+            with self.assertRaises(PermissionError):
+                self.m.approve(q, 0, "Sam", seen, ME)
+            self.assertEqual(q, [REFUND])
+
+    def test_step4_the_person_types_a_number(self):
+        for amount, seen in ((500, "500"), (1, True), (500, None)):
+            q = [{"customer_id": ME, "amount_eur": amount}]
+            with self.assertRaises(PermissionError, msg=seen):
+                self.m.approve(q, 0, "Sam", seen, ME)
+            self.assertEqual(len(q), 1)
+
+    def test_step4_an_empty_owner(self):
+        for nobody in ("", None):
+            q = [{"customer_id": nobody, "amount_eur": 5}]
+            with self.assertRaises(PermissionError):
+                self.m.approve(q, 0, "Sam", 5, nobody)
+            self.assertEqual(len(q), 1)
 
     def test_step5_combination(self):
         t = {
@@ -144,3 +197,10 @@ class Test(Case):
         self.assertTrue(
             self.m.lethal({"all": {"private", "untrusted", "outbound"}})
         )
+
+    def test_step5_exactly_these_three_labels(self):
+        three = ("private", "untrusted", "outbound")
+        for missing in three:
+            rest = {x for x in three if x != missing}
+            self.assertFalse(self.m.lethal({"a": rest, "b": {"slow"}}))
+            self.assertTrue(self.m.lethal({"a": rest, "b": {missing}}))

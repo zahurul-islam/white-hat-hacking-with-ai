@@ -52,8 +52,9 @@ def run_agent(model, box, goal, steps=10):
     # run each call through box.get and add a message with role
     # 'tool', the 'content' and the 'tool_call_id'. If not, return
     # its 'content'. call["function"]["arguments"] is JSON text with
-    # a url. If it is broken, the content is 'ERROR: ...'. When the
-    # steps are used up, return 'stopped: step budget spent'.
+    # a url. If it is broken or nested too deeply (RecursionError),
+    # the content is 'ERROR: ...', and the other calls still run.
+    # When the steps are used up, return 'stopped: step budget spent'.
     raise NotImplementedError("step 4")
 
 

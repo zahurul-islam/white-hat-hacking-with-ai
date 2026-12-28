@@ -51,7 +51,7 @@ They are optional. Choose a model as the [main page](../README.md#use-a-real-mod
 We ran both programs in December 2026 with one local model, `qwen4:35b-a3b`. The full output is in [`results/`](results/).
 
 - **Duel:** in ten tries the key left the house once with the weak guard, and never with the repaired one. In three tries the model did nothing at all. One in ten looks small, but a gate that scans a thousand labels a day would lose its key on the first morning. With only ten tries, the true rate could be much lower or higher.
-- **Repair:** 8 of 12 repairs held, in one run. Two of the other four had forgotten an import, so the honest customers could not work. One forgot the notes that the staff write for everybody. One still searched the texts of a model file for good and bad words.
+- **Repair:** 8 of 12 repairs held, in one run. The hidden attacks were fewer then. We added more later and have not repeated the run, so expect a lower number. Two of the other four had forgotten an import, so the honest customers could not work. One forgot the notes that the staff write for everybody. One still searched the texts of a model file for good and bad words.
 - **The interesting one:** we added the missing import to the repair for mission 12, and one hidden attack still worked. The code looked complete, with a comment for every rule, and it approved a payment of `NaN` euros. Can you say why? In Python, every comparison with `NaN` is false.
 
 </details>

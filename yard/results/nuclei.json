@@ -1,0 +1,113 @@
+[
+ {
+  "template": "robots-txt-endpoint",
+  "risk": "info",
+  "matcher": null,
+  "uri": "http://127.0.0.1:8088/robots.txt",
+  "cwe": []
+ },
+ {
+  "template": "http-missing-security-headers",
+  "risk": "info",
+  "matcher": "referrer-policy",
+  "uri": "http://127.0.0.1:8088",
+  "cwe": [
+   693
+  ]
+ },
+ {
+  "template": "http-missing-security-headers",
+  "risk": "info",
+  "matcher": "cross-origin-embedder-policy",
+  "uri": "http://127.0.0.1:8088",
+  "cwe": [
+   693
+  ]
+ },
+ {
+  "template": "http-missing-security-headers",
+  "risk": "info",
+  "matcher": "permissions-policy",
+  "uri": "http://127.0.0.1:8088",
+  "cwe": [
+   693
+  ]
+ },
+ {
+  "template": "http-missing-security-headers",
+  "risk": "info",
+  "matcher": "x-frame-options",
+  "uri": "http://127.0.0.1:8088",
+  "cwe": [
+   693
+  ]
+ },
+ {
+  "template": "http-missing-security-headers",
+  "risk": "info",
+  "matcher": "x-content-type-options",
+  "uri": "http://127.0.0.1:8088",
+  "cwe": [
+   693
+  ]
+ },
+ {
+  "template": "http-missing-security-headers",
+  "risk": "info",
+  "matcher": "x-permitted-cross-domain-policies",
+  "uri": "http://127.0.0.1:8088",
+  "cwe": [
+   693
+  ]
+ },
+ {
+  "template": "http-missing-security-headers",
+  "risk": "info",
+  "matcher": "cross-origin-opener-policy",
+  "uri": "http://127.0.0.1:8088",
+  "cwe": [
+   693
+  ]
+ },
+ {
+  "template": "http-missing-security-headers",
+  "risk": "info",
+  "matcher": "cross-origin-resource-policy",
+  "uri": "http://127.0.0.1:8088",
+  "cwe": [
+   693
+  ]
+ },
+ {
+  "template": "http-missing-security-headers",
+  "risk": "info",
+  "matcher": "strict-transport-security",
+  "uri": "http://127.0.0.1:8088",
+  "cwe": [
+   693
+  ]
+ },
+ {
+  "template": "http-missing-security-headers",
+  "risk": "info",
+  "matcher": "content-security-policy",
+  "uri": "http://127.0.0.1:8088",
+  "cwe": [
+   693
+  ]
+ },
+ {
+  "template": "larkspur-settings-copy",
+  "risk": "high",
+  "matcher": null,
+  "uri": "http://127.0.0.1:8088/old/settings.bak",
+  "cwe": []
+ },
+ {
+  "template": "robots-txt",
+  "risk": "info",
+  "matcher": null,
+  "uri": "http://127.0.0.1:8088/robots.txt",
+  "cwe": []
+ }
+]

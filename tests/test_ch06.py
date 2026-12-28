@@ -1,3 +1,6 @@
+import hashlib
+import json
+
 from tools.case import Case
 from wha.fake import FakeModel, tool_call
 
@@ -40,6 +43,15 @@ class Test(Case):
         self.assertEqual(b["prev"], a["hash"])
         self.assertNotEqual(a["hash"], b["hash"])
 
+    def test_step1_sha256_of_the_json(self):
+        entry = {"url": "/", "n": 1}
+        whole = {**entry, "prev": self.m.START}
+        good = [hashlib.sha256(json.dumps(
+                    whole, sort_keys=True, separators=marks
+                ).encode()).hexdigest()
+                for marks in (None, (",", ":"))]    # both are fine
+        self.assertIn(self.m.seal(entry, self.m.START)["hash"], good)
+
     def test_step2_accepts_a_good_log(self):
         self.assertTrue(self.m.intact(self.log()))
 
@@ -49,6 +61,13 @@ class Test(Case):
         self.assertFalse(self.m.intact(log))
         self.assertFalse(self.m.intact(self.log()[1:]))
         self.assertFalse(self.m.intact(self.log()[::-1]))
+
+    def test_step2_every_field_of_every_entry(self):
+        for place in range(3):
+            for field in ("url", "prev", "hash", "new"):
+                log = self.log()
+                log[place][field] = "edited"
+                self.assertFalse(self.m.intact(log), (place, field))
 
     def test_step2_a_cut_tail_needs_the_stored_hash(self):
         log = self.log()
@@ -96,6 +115,37 @@ class Test(Case):
         )
         self.assertTrue(self.m.intact(box.log))
 
+    def test_step3_the_check_hears_get_and_the_url(self):
+        asked = []
+        box = self.m.Box(lambda *a: asked.append(a), lambda url: "page")
+        self.assertEqual(box.get("http://shop/"), "page")
+        self.assertEqual(asked, [("GET", "http://shop/")])
+
+    def test_step3_every_kind_of_exception(self):
+        class OutOfScope(Exception):
+            pass
+
+        def stop(error):
+            def call(*args):
+                raise error
+            return call
+
+        for error in (OutOfScope("no"), ValueError("no"),
+                      RuntimeError("no"), OSError("no")):
+            box = self.m.Box(stop(error), lambda url: "page")
+            self.assertEqual(box.get("http://shop/"), "BLOCKED: no")
+            box = self.m.Box(only_shop, stop(error))
+            self.assertEqual(box.get("http://shop/"), "ERROR: no")
+            self.assertEqual(box.log[0]["result"], "ERROR: no")
+
+    def test_step3_a_long_reason_is_cut_in_the_log_only(self):
+        def refuse(method, url):
+            raise PermissionError("x" * 300)
+
+        box = self.m.Box(refuse, None)
+        self.assertEqual(box.get("http://shop/"), "BLOCKED: " + "x" * 300)
+        self.assertEqual(len(box.log[0]["result"]), 200)
+
     def test_step4_broken_json_is_a_result(self):
         broken = tool_call("http_get", {}, id="c9")
         broken["tool_calls"][0]["function"]["arguments"] = "{oops"
@@ -128,6 +178,21 @@ class Test(Case):
         )
         self.assertEqual(model.seen[1][-1]["role"], "tool")
         self.assertEqual(model.seen[1][-1]["content"], "page")
+
+    def test_step4_a_broken_call_among_good_ones(self):
+        mixed = tool_call("http_get", {"url": "http://shop/a"}, id="c1")
+        for args, id in (({}, "c2"), ({"url": "http://shop/b"}, "c3")):
+            mixed["tool_calls"] += tool_call(
+                "http_get", args, id=id)["tool_calls"]
+        model = FakeModel(mixed, "ok")
+        box = self.m.Box(only_shop, lambda url: "x" * 300)
+        self.assertEqual(self.m.run_agent(model, box, "look"), "ok")
+        first, second, third = model.seen[1][2:]
+        self.assertEqual([m["tool_call_id"] for m in (first, second, third)],
+                         ["c1", "c2", "c3"])
+        self.assertTrue(second["content"].startswith("ERROR"))
+        for answer in (first, third):
+            self.assertEqual(answer["content"], "x" * 300)
 
     def test_step4_stops(self):
         model = FakeModel(
@@ -168,6 +233,13 @@ class Test(Case):
         self.assertEqual(len(words), 8)
         self.assertIn("http://127.0.0.1:8901", words[7])
 
+    def test_step5_first_day_small_budget_second_target(self):
+        paper = {**self.PAPER, "targets": ["http://127.0.0.1:1", "t"]}
+        for budget in (0.5, 4.5):
+            words = self.m.pentest_command(paper, "t", "2027-01-04", budget)
+            self.assertEqual(words[3], "t")
+            self.assertEqual(words[5], str(budget))
+
     def refused(self, target="http://127.0.0.1:8901",
                 today="2027-01-10", budget=2, **change):
         with self.assertRaises(PermissionError):
@@ -181,9 +253,17 @@ class Test(Case):
 
     def test_step5_paper_and_days(self):
         self.refused(signed_by="")
+        self.refused(signed_by=None)
         self.refused(today="2027-01-03")
         self.refused(today="2027-01-16")
 
     def test_step5_budget(self):
-        for budget in (0, -1, 6, float("nan"), None, "2", True):
+        for budget in (0, -1, 6, 5.4, 5.01, float("nan"), float("inf"),
+                       None, "2", True):
             self.refused(budget=budget)
+
+    def test_step5_no_signature_at_all(self):
+        paper = {k: v for k, v in self.PAPER.items() if k != "signed_by"}
+        with self.assertRaises(PermissionError):
+            self.m.pentest_command(
+                paper, "http://127.0.0.1:8901", "2027-01-10", 2)

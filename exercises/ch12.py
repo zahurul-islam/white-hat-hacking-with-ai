@@ -69,7 +69,8 @@ class Budget:
         """Count the amounts, or raise and count nothing."""
         # TODO: check all amounts first. Raise PermissionError for an
         # unknown name or a sum over the limit, and ValueError for a
-        # negative amount or nan. Only then add them up.
+        # negative amount or nan. An amount of 0 is allowed. Only then
+        # add them up.
         raise NotImplementedError("step 4")
 
 

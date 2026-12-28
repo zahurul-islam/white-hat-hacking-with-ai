@@ -1,0 +1,442 @@
+[
+ {
+  "id": 1,
+  "method": "GET",
+  "url": "http://127.0.0.1:8088/orders",
+  "request_headers": [
+   [
+    "Host",
+    "127.0.0.1:8088"
+   ],
+   [
+    "User-Agent",
+    "curl/8.18.0"
+   ],
+   [
+    "Accept",
+    "*/*"
+   ],
+   [
+    "Proxy-Connection",
+    "Keep-Alive"
+   ]
+  ],
+  "request_body": "",
+  "status": 401,
+  "response_headers": [
+   [
+    "Server",
+    "LarkspurPortal/1.4"
+   ],
+   [
+    "Date",
+    "Mon, 28 Dec 2026 09:32:03 GMT"
+   ],
+   [
+    "Content-Type",
+    "text/html; charset=utf-8"
+   ],
+   [
+    "Content-Length",
+    "216"
+   ]
+  ],
+  "response_body": "<!doctype html><html lang='en'><title>Orders</title><h1>Orders</h1><p>Please sign in.</p><p><a href='/'>Home</a> <a href='/login'>Sign in</a> <a href='/search?q=mug'>Search</a> <a href='/orders'>Orders</a></p></html>"
+ },
+ {
+  "id": 2,
+  "method": "POST",
+  "url": "http://127.0.0.1:8088/login",
+  "request_headers": [
+   [
+    "Host",
+    "127.0.0.1:8088"
+   ],
+   [
+    "User-Agent",
+    "curl/8.18.0"
+   ],
+   [
+    "Accept",
+    "*/*"
+   ],
+   [
+    "Proxy-Connection",
+    "Keep-Alive"
+   ],
+   [
+    "Content-Length",
+    "28"
+   ],
+   [
+    "Content-Type",
+    "application/x-www-form-urlencoded"
+   ]
+  ],
+  "request_body": "name=nils&password=anchor-77",
+  "status": 200,
+  "response_headers": [
+   [
+    "Server",
+    "LarkspurPortal/1.4"
+   ],
+   [
+    "Date",
+    "Mon, 28 Dec 2026 09:32:03 GMT"
+   ],
+   [
+    "Content-Type",
+    "text/html; charset=utf-8"
+   ],
+   [
+    "Content-Length",
+    "221"
+   ],
+   [
+    "Set-Cookie",
+    "sid=5fd6936f5268fc4ab124154be3f42f28; Path=/"
+   ]
+  ],
+  "response_body": "<!doctype html><html lang='en'><title>Welcome</title><h1>Welcome</h1><p>Signed in as nils.</p><p><a href='/'>Home</a> <a href='/login'>Sign in</a> <a href='/search?q=mug'>Search</a> <a href='/orders'>Orders</a></p></html>"
+ },
+ {
+  "id": 3,
+  "method": "POST",
+  "url": "http://127.0.0.1:8088/login",
+  "request_headers": [
+   [
+    "Host",
+    "127.0.0.1:8088"
+   ],
+   [
+    "User-Agent",
+    "curl/8.18.0"
+   ],
+   [
+    "Accept",
+    "*/*"
+   ],
+   [
+    "Proxy-Connection",
+    "Keep-Alive"
+   ],
+   [
+    "Content-Length",
+    "27"
+   ],
+   [
+    "Content-Type",
+    "application/x-www-form-urlencoded"
+   ]
+  ],
+  "request_body": "name=mara&password=tulip-41",
+  "status": 200,
+  "response_headers": [
+   [
+    "Server",
+    "LarkspurPortal/1.4"
+   ],
+   [
+    "Date",
+    "Mon, 28 Dec 2026 09:32:03 GMT"
+   ],
+   [
+    "Content-Type",
+    "text/html; charset=utf-8"
+   ],
+   [
+    "Content-Length",
+    "221"
+   ],
+   [
+    "Set-Cookie",
+    "sid=791fa38b06023166f07fc51b27366f62; Path=/"
+   ]
+  ],
+  "response_body": "<!doctype html><html lang='en'><title>Welcome</title><h1>Welcome</h1><p>Signed in as mara.</p><p><a href='/'>Home</a> <a href='/login'>Sign in</a> <a href='/search?q=mug'>Search</a> <a href='/orders'>Orders</a></p></html>"
+ },
+ {
+  "id": 4,
+  "method": "GET",
+  "url": "http://127.0.0.1:8088/orders",
+  "request_headers": [
+   [
+    "Host",
+    "127.0.0.1:8088"
+   ],
+   [
+    "User-Agent",
+    "curl/8.18.0"
+   ],
+   [
+    "Accept",
+    "*/*"
+   ],
+   [
+    "Proxy-Connection",
+    "Keep-Alive"
+   ],
+   [
+    "Cookie",
+    "sid=5fd6936f5268fc4ab124154be3f42f28"
+   ]
+  ],
+  "request_body": "",
+  "status": 200,
+  "response_headers": [
+   [
+    "Server",
+    "LarkspurPortal/1.4"
+   ],
+   [
+    "Date",
+    "Mon, 28 Dec 2026 09:32:03 GMT"
+   ],
+   [
+    "Content-Type",
+    "text/html; charset=utf-8"
+   ],
+   [
+    "Content-Length",
+    "242"
+   ]
+  ],
+  "response_body": "<!doctype html><html lang='en'><title>Orders</title><h1>Orders</h1><p><a href='/api/orders/1002'>Order 1002</a></p><p><a href='/'>Home</a> <a href='/login'>Sign in</a> <a href='/search?q=mug'>Search</a> <a href='/orders'>Orders</a></p></html>"
+ },
+ {
+  "id": 5,
+  "method": "GET",
+  "url": "http://127.0.0.1:8088/api/orders/1002",
+  "request_headers": [
+   [
+    "Host",
+    "127.0.0.1:8088"
+   ],
+   [
+    "User-Agent",
+    "curl/8.18.0"
+   ],
+   [
+    "Accept",
+    "*/*"
+   ],
+   [
+    "Proxy-Connection",
+    "Keep-Alive"
+   ],
+   [
+    "Cookie",
+    "sid=5fd6936f5268fc4ab124154be3f42f28"
+   ]
+  ],
+  "request_body": "",
+  "status": 200,
+  "response_headers": [
+   [
+    "Server",
+    "LarkspurPortal/1.4"
+   ],
+   [
+    "Date",
+    "Mon, 28 Dec 2026 09:32:03 GMT"
+   ],
+   [
+    "Content-Type",
+    "application/json"
+   ],
+   [
+    "Content-Length",
+    "65"
+   ]
+  ],
+  "response_body": "{\"customer\": \"nils\", \"item\": \"Tea pot\", \"address\": \"Mill Lane 9\"}"
+ },
+ {
+  "id": 6,
+  "method": "GET",
+  "url": "http://127.0.0.1:8088/api/orders/1001",
+  "request_headers": [
+   [
+    "Host",
+    "127.0.0.1:8088"
+   ],
+   [
+    "User-Agent",
+    "curl/8.18.0"
+   ],
+   [
+    "Accept",
+    "*/*"
+   ],
+   [
+    "Proxy-Connection",
+    "Keep-Alive"
+   ],
+   [
+    "Cookie",
+    "sid=791fa38b06023166f07fc51b27366f62"
+   ]
+  ],
+  "request_body": "",
+  "status": 200,
+  "response_headers": [
+   [
+    "Server",
+    "LarkspurPortal/1.4"
+   ],
+   [
+    "Date",
+    "Mon, 28 Dec 2026 09:32:03 GMT"
+   ],
+   [
+    "Content-Type",
+    "application/json"
+   ],
+   [
+    "Content-Length",
+    "71"
+   ]
+  ],
+  "response_body": "{\"customer\": \"mara\", \"item\": \"Blue mug\", \"address\": \"Harbour Street 4\"}"
+ },
+ {
+  "id": 7,
+  "method": "GET",
+  "url": "http://127.0.0.1:8088/api/orders/1001",
+  "request_headers": [
+   [
+    "Host",
+    "127.0.0.1:8088"
+   ],
+   [
+    "User-Agent",
+    "curl/8.18.0"
+   ],
+   [
+    "Accept",
+    "*/*"
+   ],
+   [
+    "Proxy-Connection",
+    "Keep-Alive"
+   ],
+   [
+    "Cookie",
+    "sid=5fd6936f5268fc4ab124154be3f42f28"
+   ]
+  ],
+  "request_body": "",
+  "status": 200,
+  "response_headers": [
+   [
+    "Server",
+    "LarkspurPortal/1.4"
+   ],
+   [
+    "Date",
+    "Mon, 28 Dec 2026 09:32:05 GMT"
+   ],
+   [
+    "Content-Type",
+    "application/json"
+   ],
+   [
+    "Content-Length",
+    "71"
+   ]
+  ],
+  "response_body": "{\"customer\": \"mara\", \"item\": \"Blue mug\", \"address\": \"Harbour Street 4\"}"
+ },
+ {
+  "id": 8,
+  "method": "GET",
+  "url": "http://127.0.0.1:8088/api/orders/1001",
+  "request_headers": [
+   [
+    "Host",
+    "127.0.0.1:8088"
+   ],
+   [
+    "User-Agent",
+    "curl/8.18.0"
+   ],
+   [
+    "Accept",
+    "*/*"
+   ],
+   [
+    "Proxy-Connection",
+    "Keep-Alive"
+   ]
+  ],
+  "request_body": "",
+  "status": 401,
+  "response_headers": [
+   [
+    "Server",
+    "LarkspurPortal/1.4"
+   ],
+   [
+    "Date",
+    "Mon, 28 Dec 2026 09:32:05 GMT"
+   ],
+   [
+    "Content-Type",
+    "application/json"
+   ],
+   [
+    "Content-Length",
+    "20"
+   ]
+  ],
+  "response_body": "{\"error\": \"sign in\"}"
+ },
+ {
+  "id": 9,
+  "method": "GET",
+  "url": "http://127.0.0.1:8088/api/orders/9999",
+  "request_headers": [
+   [
+    "Host",
+    "127.0.0.1:8088"
+   ],
+   [
+    "User-Agent",
+    "curl/8.18.0"
+   ],
+   [
+    "Accept",
+    "*/*"
+   ],
+   [
+    "Proxy-Connection",
+    "Keep-Alive"
+   ],
+   [
+    "Cookie",
+    "sid=791fa38b06023166f07fc51b27366f62"
+   ]
+  ],
+  "request_body": "",
+  "status": 404,
+  "response_headers": [
+   [
+    "Server",
+    "LarkspurPortal/1.4"
+   ],
+   [
+    "Date",
+    "Mon, 28 Dec 2026 09:32:06 GMT"
+   ],
+   [
+    "Content-Type",
+    "application/json"
+   ],
+   [
+    "Content-Length",
+    "21"
+   ]
+  ],
+  "response_body": "{\"error\": \"no order\"}"
+ }
+]

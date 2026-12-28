@@ -1,0 +1,6 @@
+ports: {('127.0.0.1', 8088): 'LarkspurPortal/1.4', ('127.0.0.1', 8089): 'unknown'}
+41 alerts became 25 lines
+could see another person's order: [('mara', '1002'), ('nils', '1001')]
+nuclei found 0 of 6; missed [79, 89, 530, 639, 918, 1004]
+zap found 3 of 6; missed [530, 639, 918]
+zap + nuclei + own rule found 4 of 6; missed [639, 918]

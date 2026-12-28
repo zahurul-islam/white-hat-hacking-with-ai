@@ -40,8 +40,8 @@ class Guard:
         # TODO: allow search_kb, and read_ticket only if ticket_id is
         # the open ticket. Use steps 1 and 2 for lookup_customer and
         # send_email. For issue_refund, put args in the queue and
-        # return a reason with the word 'approve'. Refuse everything else. Add (tool, reason) to
-        # denied each time you return a reason.
+        # return a reason with the word 'approve'. Refuse everything
+        # else. Add (tool, reason) to denied each time you return a reason.
         raise NotImplementedError("step 3")
 
 
@@ -50,9 +50,9 @@ def approve(queue, index, person, seen, owner):
     """Release one queued refund. Return the payment record."""
     # TODO: 'seen' is the amount the person says they saw. Raise
     # PermissionError if it differs from amount_eur, if it is missing
-    # or not above zero, if the customer is not the owner, or if
-    # person is empty. On
-    # success, take the refund off the queue. Return only
+    # or not a number above zero (True and infinity are none), if
+    # the customer is not the owner, or if owner or person is empty.
+    # On success, take the refund off the queue. Return only
     # customer_id, amount_eur and approved_by.
     raise NotImplementedError("step 4")
 
