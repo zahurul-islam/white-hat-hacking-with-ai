@@ -40,8 +40,9 @@ def once(pairs):
 def read_plan(raw):
     """Return {tensor name: shape}, or raise ValueError."""
     # TODO: the first 8 bytes give the length of the header as a
-    # little-endian number. Then comes the header, a JSON object, and
-    # then the numbers. Each entry, except '__metadata__', has
+    # little-endian number. Then comes the header, a JSON object in
+    # UTF-8 that starts with '{', and then the numbers.
+    # '__metadata__' may hold texts only. Each other entry has
     # 'dtype', 'shape' and 'data_offsets' [begin, end], counted from
     # the end of the header. Check the length before you use it.
     # json.loads accepts once as object_pairs_hook. The

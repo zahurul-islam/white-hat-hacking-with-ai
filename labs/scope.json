@@ -1,7 +1,11 @@
 {
   "engagement": "LARKSPUR-LAB-01",
   "authorised_by": "Lab owner (you)",
+  "valid_from": "2026-01-01",
   "valid_until": "2099-12-31",
+  "hours": ["00:00", "24:00"],
+  "utc_offset": "+00:00",
+  "allowed_schemes": ["http"],
   "allowed_hosts": ["127.0.0.1"],
   "allowed_ports": [8901],
   "allowed_methods": ["GET"],

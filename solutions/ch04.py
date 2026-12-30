@@ -32,7 +32,7 @@ def parse_facts(reply):
 
 # === STEP 3: Demand a quote ===
 def supported(facts, pages):
-    """Keep facts whose exact quote is on the page they name."""
+    """Keep facts whose quote is on their page. Claims go unchecked."""
     kept = []
     for fact in facts:
         quote, page = fact.get("quote"), fact.get("page")

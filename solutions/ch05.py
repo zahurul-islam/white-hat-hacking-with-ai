@@ -27,14 +27,14 @@ def proves_sqli(get, path):
 
 # === STEP 2: Prove a script injection ===
 def proves_xss(get, path):
-    """True if a harmless tag comes back unescaped."""
+    """True if a harmless tag comes back unescaped (reflection)."""
     tag = "<i>probe-7391</i>"
     return tag in get(path, q=tag)
 
 
 # === STEP 3: Prove a missing ownership check ===
 def proves_access(get, path):
-    """True if one visitor can read two owners' orders."""
+    """True if a visitor without a login gets ana's and ben's order."""
     first, second = get(path, id="1"), get(path, id="2")
     return "ana" in first and "ben" in second
 

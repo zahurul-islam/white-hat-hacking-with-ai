@@ -117,35 +117,44 @@ class Test(Case):
                               p("two", "1"), p("fresh", "0.1"),
                               dict(name="/requirements.txt")]}
         self.assertEqual(self.m.news(old, new),
-                         ["+ fresh 0.1", "~ two 1 -> 1,2"])
+                         ["+ pypi/fresh 0.1", "~ pypi/two 1 -> 1,2"])
         self.assertEqual(self.m.news(new, new), [])
 
     def test_step3_version_replaced(self):
         old = {"components": [self.part("pkg", "1")]}
         new = {"components": [self.part("pkg", "2")]}
-        self.assertEqual(self.m.news(old, new), ["~ pkg 1 -> 2"])
+        self.assertEqual(self.m.news(old, new), ["~ pypi/pkg 1 -> 2"])
 
     def test_step3_same_name_other_world(self):
         old = {"components": [self.part("colors", "1", "npm")]}
         new = {"components": [self.part("colors", "1", "pypi"),
                               dict(name="hand", version="2")]}
         self.assertEqual(self.m.news(old, new),
-                         ["+ colors 1", "+ hand 2"])
+                         ["+ hand 2", "+ pypi/colors 1"])
         self.assertEqual(self.m.parts(new), {("pypi", "colors"): {"1"},
                                              ("", "hand"): {"2"}})
         self.assertEqual(self.m.parts({}), {})
+
+    def test_step3_two_worlds_give_two_lines(self):
+        p = self.part
+        new = {"components": [p("colors", "1", "npm"), p("colors", "1")]}
+        self.assertEqual(self.m.news({}, new),
+                         ["+ npm/colors 1", "+ pypi/colors 1"])
+        old = {"components": [p("colors", "0", "npm"), p("colors", "0")]}
+        self.assertEqual(self.m.news(old, new),
+                         ["~ npm/colors 0 -> 1", "~ pypi/colors 0 -> 1"])
 
     def test_step3_a_version_went_away(self):
         p = self.part
         two = {"components": [p("a", "1"), p("a", "2")]}
         self.assertEqual(self.m.news(two, {"components": [p("a", "1")]}),
-                         ["~ a 1,2 -> 1"])
+                         ["~ pypi/a 1,2 -> 1"])
 
     def test_step3_versions_sorted_as_text(self):
         p = self.part
         many = [p("a", str(n)) for n in (9, 3, 10, 7, 1, 8, 5, 2, 6, 4)]
         self.assertEqual(self.m.news({}, {"components": many}),
-                         ["+ a 1,10,2,3,4,5,6,7,8,9"])
+                         ["+ pypi/a 1,10,2,3,4,5,6,7,8,9"])
 
     def test_step3_the_first_slash_ends_the_type(self):
         part = dict(name="@Shop/mug", version="1",

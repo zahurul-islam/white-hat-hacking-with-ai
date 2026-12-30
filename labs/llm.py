@@ -3,6 +3,7 @@ import concurrent.futures as cf, json, math, os, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 from wha import llm
 MODEL = llm.settings()[1]
+ModelError, BadReply = llm.ModelError, llm.BadReply
 WORKERS = int(os.environ.get("LLM_WORKERS", "4"))
 RESULTS = pathlib.Path(__file__).parent / "results"
 

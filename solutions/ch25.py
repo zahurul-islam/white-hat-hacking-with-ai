@@ -22,15 +22,16 @@ def timeline(web, auth):
         rows.append((when, "web", " ".join(m.group(1, 3, 4))))
     for line in filter(str.strip, auth.splitlines()):
         stamp, _, rest = line.partition(" ")
+        host, _, text = rest.partition(" ")
         try:
             when = datetime.fromisoformat(stamp)
-            if when.tzinfo is None:
-                raise ValueError("no time zone")
+            if when.tzinfo is None or not host or not text.strip():
+                raise ValueError("no time zone, no host or no text")
             when = when.astimezone(timezone.utc)
         except (ValueError, OverflowError):
             unread.append((None, "auth", line))
             continue
-        rows.append((when, "auth", rest.partition(" ")[2]))
+        rows.append((when, "auth", text))
     return sorted(rows, key=lambda r: r[0]) + unread
 
 

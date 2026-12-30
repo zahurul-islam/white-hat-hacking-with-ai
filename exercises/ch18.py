@@ -41,7 +41,10 @@ def is_ours(address, hosts):
 
 
 def strange(text, hosts):
-    """The addresses that are not ours, read as a browser would."""
+    """What looks like an address and is not ours.
+
+    These are patterns and no browser: evil.example/x is not found.
+    """
     flat = re.sub(r"[\t\r\n]", "", html.unescape(text))
     return ([a for a in ADDRESS.findall(flat) if not is_ours(a, hosts)]
             or USER.findall(flat))

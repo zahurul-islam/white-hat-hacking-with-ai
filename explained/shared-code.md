@@ -50,6 +50,7 @@ Choose a model with one setting:
     LLM=deepseek     DeepSeek V4.1 Flash, needs a key and costs a little
 Then test the connection:  python3 -m wha.llm
 """
+import http.client
 import json
 import os
 import sys
@@ -81,6 +82,10 @@ class ModelError(Exception):
     """The model could not answer. The text says what to do."""
 
 
+class BadReply(ModelError):
+    """The server answered, but the answer cannot be used."""
+
+
 def settings():
     """Read the choice from the environment. The key stays there."""
     name = os.environ.get("LLM", "ollama")
@@ -110,13 +115,15 @@ def send(url, body, key, tries=4):
         try:
             with urllib.request.urlopen(request, timeout=300) as answer:
                 return json.load(answer)
+        except ValueError:
+            raise BadReply("the answer is not JSON") from None
         except urllib.error.HTTPError as e:
             if e.code in (429, 500, 502, 503) and turn < tries:
                 time.sleep(3 * 2 ** turn)
                 continue
             raise ModelError(
                 f"HTTP {e.code}: {HELP.get(e.code, e.reason)}") from None
-        except (urllib.error.URLError, TimeoutError) as e:
+        except (OSError, http.client.HTTPException) as e:
             why = getattr(e, "reason", e)
             raise ModelError(
                 f"no answer from {url} ({why}); is it running?") from None
@@ -130,13 +137,16 @@ def chat(messages, tools=None, **more):
     if tools:
         body["tools"] = tools
     answer = send(url, body, key)
-    if not answer.get("choices"):
-        raise ModelError(f"no reply in the answer: {str(answer)[:200]}")
+    try:
+        reply = {**answer["choices"][0]["message"]}
+    except (KeyError, IndexError, TypeError):
+        raise BadReply(
+            f"no reply in the answer: {str(answer)[:200]}") from None
     count = answer.get("usage") or {}
     used["calls"] += 1
     used["input"] += count.get("prompt_tokens") or 0
     used["output"] += count.get("completion_tokens") or 0
-    return answer["choices"][0]["message"]
+    return reply
 
 
 def ask(prompt, system="You are a helpful assistant.", **more):
@@ -180,7 +190,7 @@ if __name__ == "__main__":
 
 The table `CHOICES` holds the three models. `settings` reads your choice from the environment, so no key ever stands in a file. It refuses to send a key over an open connection. It also uses only the key that belongs to the chosen service, so your DeepSeek key never travels to somebody else.
 
-`send` posts the request with the standard library. If the server is busy, it waits and tries again, up to four times, with a longer pause each time. Other errors end at once, and the message says what to do. The `timeout` is there because a local model can take a long time, and a program should still give up at some point.
+`send` posts the request with the standard library. If the server is busy, it waits and tries again, up to four times, with a longer pause each time. Other errors end at once, and the message says what to do. A `ModelError` means that no answer came. A `BadReply` means that one came and cannot be used. The `timeout` is there because a local model can take a long time, and a program should still give up at some point.
 
 `chat` builds the request and returns the first reply. `**extra` and `**more` add fields, in this order. If both contain the same field, the later one wins. So a call such as `ask(text, seed=3)` can change one value for one question. The dictionary `used` counts tokens, and our table of costs comes from it.
 
@@ -261,6 +271,7 @@ The last one is the most instructive. The query is written correctly, and a scan
 """A closed box for code that a model wrote. Needs Linux and bubblewrap."""
 import json
 import os
+import secrets
 import shutil
 import socket
 import subprocess
@@ -276,7 +287,7 @@ def run(code, name, args, seconds=5):
     if not shutil.which("bwrap"):
         raise SystemExit("This program runs code written by a model. It "
                          "needs bubblewrap (bwrap) on Linux. Without it, "
-                         "read live/results/run11.txt instead.")
+                         "read our output in live/results instead.")
     box = ["bwrap", "--unshare-all", "--die-with-parent", "--clearenv",
            "--new-session", "--proc", "/proc", "--dev", "/dev",
            "--size", "50000000", "--tmpfs", "/tmp", "--chdir", "/tmp"]
@@ -285,7 +296,9 @@ def run(code, name, args, seconds=5):
             box += ["--ro-bind", path, path]
     limits = ["prlimit", "--as=1000000000", "--nproc=64",
               f"--fsize={MOST}"]
-    job = json.dumps({"code": code, "name": name, "args": args})
+    mark = secrets.token_hex(8)
+    job = json.dumps({"code": code, "name": name, "args": args,
+                      "mark": mark})
     with tempfile.TemporaryFile() as out, tempfile.TemporaryFile() as err:
         try:
             done = subprocess.run(
@@ -300,10 +313,29 @@ def run(code, name, args, seconds=5):
             texts.append(file.read(MOST).decode(errors="replace"))
     if done.returncode:
         return "error", (texts[1].strip().splitlines() or ["?"])[-1]
+    answers = [line for line in texts[0].splitlines()
+               if line.startswith(mark)]
     try:
-        return "ok", json.loads(texts[0].splitlines()[-1])
+        return "ok", json.loads(answers[-1][len(mark):])
     except (IndexError, ValueError, RecursionError):
         return "error", "no answer"
+
+
+def boxed(code, name):
+    """The function, but in the box. Only a finished call has a value.
+
+    A ValueError is a clear refusal and gives 'REFUSED'. A timeout or
+    a crash proves nothing, so it raises RuntimeError.
+    """
+    code += (f"\ndef in_box(*args):\n    try: return {name}(*args)\n"
+             "    except ValueError: return 'REFUSED'\n")
+
+    def call(*args):
+        status, value = run(code, "in_box", list(args))
+        if status != "ok":
+            raise RuntimeError(f"{status}: {value}")
+        return value
+    return call
 
 
 CHECKS = {
@@ -330,17 +362,32 @@ def f():
     return 1""",
 }
 
-if __name__ == "__main__":
+
+def attempts():
+    """Try each way out. Yield what was tried and what came back."""
     os.environ["BOX_TEST_KEY"] = "secret"
-    door = socket.create_server(("127.0.0.1", 0))   # really open
-    port = door.getsockname()[1]
-    socket.create_connection(("127.0.0.1", port), 2).close()
-    for what, code in CHECKS.items():
-        status, value = run(code.replace("PORT", str(port)), "f", [])
+    with socket.create_server(("127.0.0.1", 0)) as door:    # open
+        port = door.getsockname()[1]
+        socket.create_connection(("127.0.0.1", port), 2).close()
+        for what, code in CHECKS.items():
+            code = code.replace("PORT", str(port))
+            yield what, *run(code, "f", [])
+
+
+def ready():
+    """Stop the program, unless the box works and holds."""
+    for what, status, value in attempts():
+        if (status == "ok") != what.startswith("nothing"):
+            raise SystemExit(f"The closed box failed its own test: "
+                             f"{what} - {value}. No model was asked.")
+
+
+if __name__ == "__main__":
+    for what, status, value in attempts():
         print("reached" if status == "ok" else "closed ", what, "-", value)
 ```
 
-This is the runner for Chapter 11. It starts `bwrap`, the command of the program bubblewrap, and builds a tiny world for one tool. `--unshare-all` takes away the network and the view of other processes. `--clearenv` removes your variables, and with them any keys stored there. The argument `env` at the end does the same for `bwrap` itself, because a tool in the box can read the variables of that process in `/proc`. Only the folders in `SYSTEM` are visible, and only for reading. Your home folder is simply not there. `prlimit` limits memory, the number of processes and the size of a file. The output goes to such a file, so a tool that prints for ever cannot fill the memory of your program. And `timeout` ends the run after five seconds. The part at the end tests the box: type `python3 -m wha.box`, and every line except the last must say `closed`.
+This is the runner for Chapter 11. It starts `bwrap`, the command of the program bubblewrap, and builds a tiny world for one tool. `--unshare-all` takes away the network and the view of other processes. `--clearenv` removes your variables, and with them any keys stored there. The argument `env` at the end does the same for `bwrap` itself, because a tool in the box can read the variables of that process in `/proc`. Only the folders in `SYSTEM` are visible, and only for reading. Your home folder is simply not there. `prlimit` limits memory, the number of processes and the size of a file. The output goes to such a file, so a tool that prints for ever cannot fill the memory of your program. And `timeout` ends the run after five seconds. The part at the end tests the box: type `python3 -m wha.box`, and every line except the last must say `closed`. The live programs call `ready`, which makes the same test before a model is asked and stops if one line is wrong.
 
 The box is small, not perfect. It depends on the kernel of your computer, and flaws in kernels are found every year. For hostile code in a real company, use a separate machine as well.
 

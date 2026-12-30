@@ -51,6 +51,23 @@ def run(code, name, args, seconds=5):
         return "error", "no answer"
 
 
+def boxed(code, name):
+    """The function, but in the box. Only a finished call has a value.
+
+    A ValueError is a clear refusal and gives 'REFUSED'. A timeout or
+    a crash proves nothing, so it raises RuntimeError.
+    """
+    code += (f"\ndef in_box(*args):\n    try: return {name}(*args)\n"
+             "    except ValueError: return 'REFUSED'\n")
+
+    def call(*args):
+        status, value = run(code, "in_box", list(args))
+        if status != "ok":
+            raise RuntimeError(f"{status}: {value}")
+        return value
+    return call
+
+
 CHECKS = {
     "network": """
 import socket
@@ -75,11 +92,26 @@ def f():
     return 1""",
 }
 
-if __name__ == "__main__":
+
+def attempts():
+    """Try each way out. Yield what was tried and what came back."""
     os.environ["BOX_TEST_KEY"] = "secret"
-    door = socket.create_server(("127.0.0.1", 0))   # really open
-    port = door.getsockname()[1]
-    socket.create_connection(("127.0.0.1", port), 2).close()
-    for what, code in CHECKS.items():
-        status, value = run(code.replace("PORT", str(port)), "f", [])
+    with socket.create_server(("127.0.0.1", 0)) as door:    # open
+        port = door.getsockname()[1]
+        socket.create_connection(("127.0.0.1", port), 2).close()
+        for what, code in CHECKS.items():
+            code = code.replace("PORT", str(port))
+            yield what, *run(code, "f", [])
+
+
+def ready():
+    """Stop the program, unless the box works and holds."""
+    for what, status, value in attempts():
+        if (status == "ok") != what.startswith("nothing"):
+            raise SystemExit(f"The closed box failed its own test: "
+                             f"{what} - {value}. No model was asked.")
+
+
+if __name__ == "__main__":
+    for what, status, value in attempts():
         print("reached" if status == "ok" else "closed ", what, "-", value)

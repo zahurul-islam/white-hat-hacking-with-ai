@@ -11,9 +11,14 @@ def backlog(start, found, fixed, months=12):
 
 # === STEP 2: Find the affordable pace ===
 def finding_limit(start, fixed, months, target):
-    """Most findings per month that still meets the target."""
+    """Return (pace, missing) for the target.
+
+    pace is the most findings per month that still meets it, or None
+    if no pace does. missing is what stays above the target then.
+    """
     # TODO: over all months, found * months <= target - start + fixed
-    # * months. Round down, and never return less than zero.
+    # * months. If the right side is below zero, return None and how
+    # far below. If not, round the pace down and return it with 0.
     raise NotImplementedError("step 2")
 
 

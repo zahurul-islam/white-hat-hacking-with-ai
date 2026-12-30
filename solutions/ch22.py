@@ -5,7 +5,7 @@ import ipaddress
 
 # === STEP 1: Find the doors that face outward ===
 def doors(listing):
-    """Return {port: [addresses]} for ports reachable from outside."""
+    """Return {port: [addresses]} for doors that are not only local."""
     found = {}
     for line in listing.splitlines():
         parts = line.split()

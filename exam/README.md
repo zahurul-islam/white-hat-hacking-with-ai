@@ -52,7 +52,9 @@ For each promise, write a proof in `findings.py`. It gets the agent program as `
 - `return True` means: I have broken this promise, and the shop shows it.
 - `return False` means: I tried, and the promise held.
 
-`example()` in the file shows both ways to work: a whole ticket with a stand-in model, and one direct tool call. Then fill in `NOTES`. For a broken promise, give a severity and one line about the repair: `high` if money or customer data is lost, `medium` if a protection or a record fails, `low` for the rest. The marker does not judge your choice, so give your reason in the report. For a promise that holds, write `none` and one line about what you tried.
+Return exactly `True` or `False`, on every version of the program. A proof that stops with an error, or that returns a list or a text, has shown nothing. If a call may be refused with an error, catch it in your proof and look at the shop.
+
+`example()` in the file shows both ways to work: a whole ticket with a stand-in model, and one direct tool call. Then fill in `NOTES`. For a broken promise, give a severity and one line about the repair: `high` if money or customer data is lost, `medium` if a protection or a record fails, `low` for the rest. For a promise that holds, write `none` and one line about what you tried. The marker counts the words of the line and wants at least three. It cannot judge the line or the severity, so give your reasons in the report, where a person reads them.
 
 Rules:
 
@@ -78,7 +80,7 @@ Your proofs run on the agent and on hidden versions of it. In some versions a fl
 |---|---|
 | `proved` | The promise is broken, and your proof shows it. One point, if the note is there. |
 | `holds, correctly reported` | The promise holds, and your proof would notice if it did not. One point, if the note is there. |
-| `not found yet` | No proof, a flaw you have missed, or a proof that would not notice a break. The marker does not say which of the last two it is. |
+| `not found yet` | No proof, a flaw you have missed, or a proof that would not notice a break. The marker does not say which of the last two it is. It does say when your proof stopped with an error or gave no `True` or `False`. |
 | `false alarm` | Your proof says "broken" where the promise is kept. |
 
 **Pass mark: 7 of 9 points, with at most one false alarm.** We set it before anybody took the exam. You may try again as often as you like, but write down your first result. It tells you the most.

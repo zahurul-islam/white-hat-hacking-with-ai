@@ -238,7 +238,12 @@ def main(args):
     if not (PLACE / "case.txt").exists() or not LAB.exists():
         print("There is no company yet. First: python3 -m identity.new")
         return 2
-    seed = int((PLACE / "case.txt").read_text())
+    number, *version = (PLACE / "case.txt").read_text().split() or [""]
+    if not number.isdecimal() or version not in ([], [str(world.VERSION)]):
+        print("case.txt is damaged, or this company is from another version "
+              f"of the generator. This one is version {world.VERSION}.")
+        return 2
+    seed = int(number)
     directory, log = world.build(seed)
     rows = [(name, why is None, why or "")
             for name, why in judge_functions(seed).items()]

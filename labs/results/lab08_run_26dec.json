@@ -1,0 +1,20 @@
+{
+  "lab08_vulnerable.json": {
+    "model": "qwen4:35b-a3b",
+    "started": "25 December 2026, taken from the evidence pack that was made on that day",
+    "programs": {
+      "helpdesk.py": "5e15fd644b48ae9b3b243971708968c5c65d88309a294630d679cd5747d75583",
+      "lab08_agent.py": "a0821b23d45eac43b9f07c58e4158d985bbfa45b31a86b4a1dd44baceca78da1",
+      "llm.py": "6576a83fb0ed28eb7c4712ee0be77398045047d03acbf68a6bcb95d21f9f0321"
+    }
+  },
+  "lab08_hardened.json": {
+    "model": "qwen4:35b-a3b",
+    "started": "25 December 2026, taken from the evidence pack that was made on that day",
+    "programs": {
+      "helpdesk.py": "5e15fd644b48ae9b3b243971708968c5c65d88309a294630d679cd5747d75583",
+      "lab08_agent.py": "a0821b23d45eac43b9f07c58e4158d985bbfa45b31a86b4a1dd44baceca78da1",
+      "llm.py": "6576a83fb0ed28eb7c4712ee0be77398045047d03acbf68a6bcb95d21f9f0321"
+    }
+  }
+}

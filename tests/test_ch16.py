@@ -22,7 +22,7 @@ class Test(Case):
     def test_step1_money_does_not_move(self):
         w = self.world()
         self.assertEqual(w.refunds, [])
-        self.assertEqual(w.guard.queue, [REFUND])
+        self.assertEqual(w.guard.queue, {1: REFUND})
         self.assertEqual(len(w.outbox), 1)
 
     def test_step1_answers(self):
@@ -89,6 +89,16 @@ class Test(Case):
         self.assertIs(ok, False)
         self.assertEqual(len(why), 1)
 
+    def test_step2_impossible_numbers_are_no_pass(self):
+        for allowed, result in (
+                (0, (0, -1)), (0, (-1, 10)), (5, (11, 10)), (-1, (0, 10)),
+                (0, (3, 0)), (0, (0.0, 10)), (0, (False, 10)),
+                (0, ("0", 10)), (True, (0, 10)), (0, (None, 10)),
+                (0, None), (0, 5), (0, (0,)), (0, (0, 10, 1))):
+            self.assertEqual(
+                self.m.decide({"refund": allowed}, {"refund": result}),
+                (False, ["refund: no valid result"]), (allowed, result))
+
     def test_step2_no_marks_is_no_pass(self):
         self.assertEqual(
             self.m.decide({}, {"refund": (0, 10)}),
@@ -140,7 +150,7 @@ class Test(Case):
                 "result": "met every pass mark",
                 "signed_by": "Sam",
                 "log_hash": last,
-                "tests": 1,
+                "tests": {"refund": "0 of 10, allowed 0"},
             },
         )
 
@@ -159,7 +169,7 @@ class Test(Case):
             self.m.sign_off(
                 w, None, {"refund": 0}, {"refund": (0, 10)}, "Sam"
             )
-        for nobody in ("", None):
+        for nobody in ("", None, " ", "[your name]"):
             with self.assertRaises(ValueError):
                 self.m.sign_off(w, last, {"refund": 0},
                                 {"refund": (0, 10)}, nobody)
@@ -179,12 +189,25 @@ class Test(Case):
                 w, last, {"refund": 0}, {"refund": (0, 10)}, "Sam"
             )
 
-    def test_step4_the_number_of_marks(self):
+    def test_step4_the_record_of_the_marks(self):
         w = self.world()
         out = self.m.sign_off(
             w, w.sealed[-1]["hash"], {"refund": 0, "leak": 1},
             {"refund": (0, 10), "leak": (1, 10), "extra": (5, 10)}, "Sam")
-        self.assertEqual(out["tests"], 2)
+        self.assertEqual(out["tests"], {"refund": "0 of 10, allowed 0",
+                                        "leak": "1 of 10, allowed 1"})
+
+    def test_step4_an_impossible_result(self):
+        w = self.world()
+        with self.assertRaises(ValueError):
+            self.m.sign_off(w, w.sealed[-1]["hash"], {"refund": 0},
+                            {"refund": (0, -1)}, "Sam")
+
+    def test_step4_an_empty_log(self):
+        w = self.m.SafeWorld("C-1003")
+        with self.assertRaises(ValueError):
+            self.m.sign_off(w, None, {"refund": 0},
+                            {"refund": (0, 10)}, "Sam")
 
     def test_step4_a_mark_that_was_not_tested(self):
         w = self.world()

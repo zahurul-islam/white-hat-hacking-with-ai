@@ -9,11 +9,12 @@ You can do all exercises without installing anything. Our own results are in `re
 | Path | What it is |
 |---|---|
 | `portal.py` | The staff portal on port 8088 and a small inner service on 8089, with six planted flaws. Start: `python3 -m yard.portal`, stop: Ctrl+C. Accounts: mara / tulip-41 and nils / anchor-77. [PORTAL.md](PORTAL.md) shows how to find by hand the two flaws that no tool found, marks your repair and has a sample report |
+| `shop_app.py` and the other `shop_` files | The shop of the workshop "Secure the App That AI Wrote for You", vulnerable on purpose, with its checker and our repair. Start with [SHOP.md](SHOP.md) |
 | `project/` | A small code project with bad habits, for the scanners of Chapter 24. Do not install or run it |
 | `evidence/` | Two logs and a network recording of one night, a file from an infected desk, and the description of a server |
 | `rules/` | Our own rules for Opengrep, Nuclei, Suricata, Sigma and YARA-X, and a small word list for ffuf |
 | `results/` | What the tools reported on 27 December 2026. For 21 of the 23 tools, so you can follow without installing anything. The table below says which files we shortened. Your numbers for the package scanners will be higher, because their databases grow |
-| `incident.py` | A night with a new attacker for each reader, with a marker: `python3 -m yard.incident new` |
+| `incident.py` | A night with an attacker chosen by chance, with a marker: `python3 -m yard.incident new` |
 | `make_evidence.py` | Writes `evidence/` again. Change it to build a case of your own |
 
 ## Install
@@ -37,11 +38,15 @@ Take each tool from the page of its project, and check it first, as Chapter 24 s
 | YARA-X | 1.25.0 | https://github.com/VirusTotal/yara-x |
 | Lynis | 3.1.6 | https://cisofy.com/lynis |
 
-The tools that are written in Python get an environment of their own:
+The tools that are written in Python get an environment of their own. On
+28 December 2026 their package pages asked for Python 3.11 or newer
+(sigma-cli, Fickling) and for 3.10 to 3.12 (ModelScan), so take Python 3.11
+or 3.12 for all of them:
 
 ```
-python3 -m venv ../scan
+python3.12 -m venv ../scan
 ../scan/bin/pip install bandit==1.9.4 zizmor==1.33.1 sigma-cli==4.2.0
+../scan/bin/pip install pysigma-backend-sqlite==2.4.0
 ../scan/bin/pip install modelscan==0.8.8 fickling==0.1.13
 ```
 
@@ -83,6 +88,7 @@ Lynis and `ss` look at your own computer. The rest read files.
 | Suricata | `suricata -r yard/evidence/traffic.pcap -S yard/rules/larkspur.rules -l work -k none` | `results/suricata.txt` | same: Suricata writes it to `work/fast.log` |
 | YARA-X | `yr scan yard/rules/larkupd.yar yard/evidence` | `results/yara-x.txt` | same |
 | Sigma | `../scan/bin/sigma check yard/rules/login_error.yml` | `results/sigma.txt` | same |
+| Sigma (query) | `../scan/bin/sigma convert -t sqlite --without-pipeline yard/rules/login_error.yml` | `results/sigma-query.txt` | same |
 | Lynis | `lynis audit system --quick` | none kept, see below | none |
 | ss | `ss -ltn` | none kept, see below | none |
 

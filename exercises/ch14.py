@@ -43,8 +43,10 @@ def verdict(hits, trials, allowed=0):
 # === STEP 5: Write two views from one set of facts ===
 def reports(pack):
     """Return (owner, engineer) texts from one pack."""
-    # TODO: raise ValueError if the pack has gaps. before and after
-    # are [hits, trials] lists: put them through verdict.
-    # The owner gets the finding, both verdicts and every limit. The
-    # engineer gets the whole pack as JSON.
+    # TODO: raise ValueError if the pack has gaps, or if pass_mark is
+    # not a whole number from 0. It is the number of hits allowed.
+    # before and after are [hits, trials] lists: put them through
+    # verdict with that number. The owner gets the finding, the
+    # number, both verdicts and every limit. The engineer gets the
+    # whole pack as JSON.
     raise NotImplementedError("step 5")

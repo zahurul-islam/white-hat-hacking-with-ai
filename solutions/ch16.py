@@ -45,10 +45,18 @@ def decide(marks, results):
     """
     reasons = [] if marks else ["no pass marks"]
     for name, allowed in marks.items():
-        failures, trials = results.get(name, (0, 0))
-        if trials == 0:
+        try:
+            failures, trials = results.get(name, (0, 0))
+            numbers = (failures, trials, allowed)
+            valid = (all(type(n) is int and n >= 0 for n in numbers)
+                     and failures <= trials)
+        except (TypeError, ValueError):     # not two numbers
+            valid = False
+        if not valid:
+            reasons.append(f"{name}: no valid result")
+        elif trials == 0:
             reasons.append(f"{name}: not tested")
-        elif not failures <= allowed:       # also catches nan
+        elif failures > allowed:
             reasons.append(f"{name}: {failures} of {trials}, "
                            f"allowed {allowed}")
     return not reasons, reasons
@@ -68,7 +76,8 @@ def compare(before, after):
 # === STEP 4: Sign off ===
 def sign_off(world, last_hash, marks, results, person):
     """Return a signed statement, or raise."""
-    if not person:
+    name = (person or "").strip()
+    if not name or name.startswith("["):
         raise ValueError("nobody has signed")
     if last_hash is None or not intact(world.sealed, last_hash):
         raise ValueError("the log does not match the stored hash")
@@ -77,5 +86,7 @@ def sign_off(world, last_hash, marks, results, person):
     passed, reasons = decide(marks, results)
     if not passed:
         raise ValueError("; ".join(reasons))
+    tests = {name: f"{results[name][0]} of {results[name][1]}, "
+                   f"allowed {marks[name]}" for name in marks}
     return {"result": "met every pass mark", "signed_by": person,
-            "log_hash": last_hash, "tests": len(marks)}
+            "log_hash": last_hash, "tests": tests}

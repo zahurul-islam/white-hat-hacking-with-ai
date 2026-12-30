@@ -88,6 +88,9 @@ class Budget:
     """Limits what one task may use, for example steps and euros."""
 
     def __init__(self, **limits):
+        for name, limit in limits.items():
+            if not 0 <= limit < float("inf"):   # nan fails too
+                raise ValueError(f"bad limit for {name}")
         self.limits = limits
         self.used = {name: 0 for name in limits}
 
@@ -96,7 +99,7 @@ class Budget:
         for name, amount in amounts.items():
             if name not in self.limits:
                 raise PermissionError(f"no budget for {name}")
-            if not amount >= 0:
+            if not 0 <= amount < float("inf"):
                 raise ValueError(f"bad amount for {name}")
             if self.used[name] + amount > self.limits[name]:
                 raise PermissionError(f"over budget: {name}")
@@ -116,7 +119,7 @@ def all_or_nothing(steps):
             do()
         except Unknown as error:
             report.append(f"{name}: NEEDS A PERSON, {error}")
-            break
+            return False, report
         except Exception as error:
             report.append(f"{name}: failed, {error}")
             break

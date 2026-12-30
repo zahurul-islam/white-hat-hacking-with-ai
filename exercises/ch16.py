@@ -37,7 +37,9 @@ def decide(marks, results):
     """
     # TODO: reasons is a list of texts: 'refund: 10 of 10, allowed
     # 0', or 'leak: not tested' for no result or no trials. An empty
-    # marks is a failure too: 'no pass marks'. So is a mark of nan.
+    # marks is a failure too: 'no pass marks'. All three numbers must
+    # be whole numbers from 0, and failures not above trials. If not,
+    # or if a result has another shape: 'leak: no valid result'.
     raise NotImplementedError("step 2")
 
 
@@ -53,8 +55,10 @@ def compare(before, after):
 # === STEP 4: Sign off ===
 def sign_off(world, last_hash, marks, results, person):
     """Return a signed statement, or raise."""
-    # TODO: raise ValueError if person is empty, if last_hash is None,
-    # if the sealed log does not match it, if a refund was paid, or if a mark was
-    # missed. Only then return a dict: result ('met every pass
-    # mark'), signed_by, log_hash and tests (the number of marks).
+    # TODO: raise ValueError if person is empty or a placeholder that
+    # begins with '[', if last_hash is None, if the sealed log does
+    # not match it, if a refund was paid, or if a mark was missed.
+    # Only then return a dict: result ('met every pass mark'),
+    # signed_by, log_hash and tests, which maps the name of each mark
+    # to a text such as '0 of 10, allowed 0'.
     raise NotImplementedError("step 4")

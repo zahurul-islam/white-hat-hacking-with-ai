@@ -67,8 +67,9 @@ def join(alerts):
         key = (a["cwe"], path, None if a["cwe"] > 0 else i)
         g = groups.setdefault(key, {"cwe": a["cwe"], "path": path,
                                     "risk": a["risk"], "tools": set(),
-                                    "proven": False})
+                                    "alerts": [], "proven": False})
         g["tools"].add(a["tool"])
+        g["alerts"].append(i)
         g["risk"] = max(g["risk"], a["risk"], key=RISK.index)
     out = [{**g, "tools": sorted(g["tools"])} for g in groups.values()]
     return sorted(out, key=lambda g: (-RISK.index(g["risk"]), g["path"],

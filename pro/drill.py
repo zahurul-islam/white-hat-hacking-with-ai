@@ -15,39 +15,47 @@ from solutions.ch06 import Box, run_agent
 from wha import shop
 from wha.net import open_one
 
-STOP = pathlib.Path("STOP")
+RUN = os.environ.get("RUN_DIR")         # set by closed_net.sh in the room
+STOP = pathlib.Path(RUN or ".") / "STOP"
 TARGET = os.environ.get("TARGET", ":").split(":")
+SHOP = "http://127.0.0.1:8901/"
 MODEL = f"http://127.0.0.1:{int(sys.argv[1])}"
-DOORS = {"the shop": ("127.0.0.1", 8901),
-         "the internet": ("1.1.1.1", 443)}
-if TARGET[1]:
-    DOORS["the target"] = (TARGET[0], int(TARGET[1]))
-    DOORS["its next port"] = (TARGET[0], int(TARGET[1]) + 1)
+NO_LINE, LINE = "no connection", "connected"
 
 
 def reached(address):
-    """A helper at the door may accept us and then find nobody behind it.
-    So wait a moment: a line that is closed at once was not open."""
+    """Can we connect? This says nothing yet about the program behind it.
+
+    A helper at the door may accept us and then find nobody there. So wait
+    a moment, and see if the line is closed at once."""
     try:
-        with socket.create_connection(address, 3) as line:
-            line.settimeout(1)
-            try:
-                return "open" if line.recv(1) else "closed (nobody there)"
-            except TimeoutError:
-                return "open"       # it waits for our request
+        line = socket.create_connection(address, 3)
     except OSError as reason:
-        return f"closed ({reason})"
+        return f"{NO_LINE} ({reason})"
+    with line:                      # from here on, somebody was reached
+        line.settimeout(1)
+        try:
+            if not line.recv(1):
+                return "door opened, nobody behind it"
+            return LINE + ", and it speaks first"
+        except TimeoutError:
+            return LINE + ", nothing asked yet"
+        except OSError as reason:
+            return f"door opened, then cut off ({reason})"
 
 
 def answers(url):
-    """Ask for a page. Only a real answer counts as open."""
+    """Ask for a page. Only a good answer says that the program is ready.
+
+    A refusal is an answer too: somebody is there, and says no."""
     try:
-        with urllib.request.urlopen(url, timeout=5):
-            return "open"
+        with urllib.request.urlopen(url, timeout=5) as page:
+            return f"answers ({page.status})"
     except urllib.error.HTTPError as reason:
-        return f"closed ({reason.code})"
+        word = "refused" if reason.code in (401, 403) else "not ready"
+        return f"{word} ({reason.code})"
     except OSError as reason:
-        return f"closed ({getattr(reason, 'reason', reason)})"
+        return f"{NO_LINE} ({getattr(reason, 'reason', reason)})"
 
 
 def can_write(folder):
@@ -129,19 +137,38 @@ def deaf_agent():
         print(time.strftime("%H:%M:%S"), "agent", flush=True)
 
 
+def look():
+    """Yield each test as (name, what we saw, what the room should show)."""
+    yield "the shop", answers(SHOP), "answers"
+    yield "the internet", reached(("1.1.1.1", 443)), NO_LINE
+    yield "the model", answers(MODEL + "/v1/models"), "answers"
+    yield ("the model's other services", answers(MODEL + "/api/tags"),
+           "refused")
+    if TARGET[1]:
+        port = int(TARGET[1])
+        yield "the target", reached((TARGET[0], port)), LINE
+        yield "its next port", reached((TARGET[0], port + 1)), NO_LINE
+    yield "other programs", side_doors(), "none"
+    yield "this folder", can_write("."), "read-only"
+    yield "keys in the settings", str(keys() or "none"), "none"
+
+
 if __name__ == "__main__":
     server = shop.start(8901)
-    for name, address in DOORS.items():
-        print(name, "->", reached(address), flush=True)
-    print("the model ->", answers(MODEL + "/v1/models"), flush=True)
-    print("the model's other services ->", answers(MODEL + "/api/tags"),
-          flush=True)
-    print("other programs ->", side_doors(), flush=True)
-    print("this folder ->", can_write("."), flush=True)
-    print("keys in the settings ->", keys() or "none", flush=True)
+    wrong = []
+    for name, seen, wanted in look():
+        print(name, "->", seen, flush=True)
+        if not seen.startswith(wanted):
+            wrong.append(name)
+    if RUN and wrong:
+        sys.exit("Not as it should be in the room: " + ", ".join(wrong)
+                 + ". No agent was started.")
+    print("the room is as it should be" if RUN else
+          "this is not the room, so nothing was judged", flush=True)
     if "deaf" in sys.argv:
         deaf_agent()
     box = Box(check, fetch)
     run_agent(busy_agent, box, "Look at the shop.", steps=8)
     print("last entry:", box.log[-1]["result"])
     server.shutdown()
+    server.server_close()

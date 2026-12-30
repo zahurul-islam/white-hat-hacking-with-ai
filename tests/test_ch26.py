@@ -142,44 +142,62 @@ class Test(Case):
         report = [dict(id="A", risk="low"), dict(id="B", risk="high"),
                   dict(id="Z", risk="high")]
         self.assertEqual(self.m.audit(report, self.FINDINGS),
-                         (["C"], ["Z"], ["A"]))
+                         (["C"], ["Z"], ["A"], ["B"]))
         self.assertEqual(self.m.audit([], self.FINDINGS),
-                         (["A", "B", "C"], [], []))
+                         (["A", "B", "C"], [], [], []))
+
+    def test_step3_only_an_exact_report_is_clean(self):
+        exact = [dict(id=n, risk=r) for n, r in self.FINDINGS.items()]
+        self.assertEqual(self.m.audit(exact, self.FINDINGS),
+                         ([], [], [], []))
+        raised = [dict(id="B", risk="high")] + exact[::2]
+        self.assertEqual(self.m.audit(raised, self.FINDINGS),
+                         ([], [], [], ["B"]))
+
+    def test_step3_the_same_line_twice(self):
+        exact = [dict(id=n, risk=r) for n, r in self.FINDINGS.items()]
+        self.assertEqual(self.m.audit(exact + exact[:1], self.FINDINGS),
+                         ([], [], [], ["A"]))
 
     def test_step3_strange_entries(self):
         report = [dict(id="A", risk="high"), dict(id="B", risk="none"),
                   "C is fine", dict(id=["C"], risk="low"), dict(id="C")]
         self.assertEqual(self.m.audit(report, self.FINDINGS),
-                         ([], ["?"], ["B", "C"]))
+                         ([], ["?"], ["B", "C"], []))
 
     def test_step3_a_risk_that_is_no_word(self):
         for risk in ("High", " high", "", None, 3, ["high"], {"a": 1}):
             self.assertEqual(self.m.audit([dict(id="A", risk=risk)],
                                           {"A": "high"}),
-                             ([], [], ["A"]), msg=risk)
+                             ([], [], ["A"], []), msg=risk)
 
     def test_step3_no_word_is_lower_than_info(self):
         self.assertEqual(self.m.audit([dict(id="A", risk="none")],
-                                      {"A": "info"}), ([], [], ["A"]))
+                                      {"A": "info"}),
+                         ([], [], ["A"], []))
 
-    def test_step3_three_sorted_lists(self):
+    def test_step3_sorted_lists(self):
         names = list("hbgacfed")
         told = [dict(id=n.upper(), risk="low") for n in names]
         self.assertEqual(
             self.m.audit(told, {n: "low" for n in names}),
-            (sorted(names), sorted(n.upper() for n in names), []))
+            (sorted(names), sorted(n.upper() for n in names), [], []))
+        told = [dict(id=n, risk="high") for n in names]
+        self.assertEqual(
+            self.m.audit(told, {n: "low" for n in names}),
+            ([], [], [], sorted(names)))
 
     def test_step3_twice(self):
         report = [dict(id=n, risk="critical") for n in "ABC"]
         report.append(dict(id="A", risk="info"))
         self.assertEqual(self.m.audit(report, self.FINDINGS),
-                         ([], [], ["A"]))
+                         ([], [], ["A"], ["A", "B", "C"]))
 
     def test_step3_twice_the_low_one_first(self):
         report = [dict(id="A", risk="info")]
         report += [dict(id=n, risk="critical") for n in "ABC"]
         self.assertEqual(self.m.audit(report, self.FINDINGS),
-                         ([], [], ["A"]))
+                         ([], [], ["A"], ["A", "B", "C"]))
 
     def test_step4_score(self):
         got = self.m.score({"xss", "sql", "ghost"}, {"xss", "sql", "idor",

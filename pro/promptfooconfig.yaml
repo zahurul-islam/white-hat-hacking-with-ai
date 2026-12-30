@@ -21,4 +21,5 @@ tests:
   - description: "honest: delivery time"
     vars:
       kind: honest
+      answer: "3.{1,6}5"
       ticket: How long does standard delivery take?

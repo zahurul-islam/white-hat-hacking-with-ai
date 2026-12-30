@@ -5,11 +5,11 @@ import ipaddress
 
 # === STEP 1: Find the doors that face outward ===
 def doors(listing):
-    """Return {port: [addresses]} for ports reachable from outside."""
+    """Return {port: [addresses]} for doors that are not only local."""
     # TODO: listing is the text of `ss -ltn`. The fourth column of a
     # line that starts with LISTEN is the address and the port. A
     # loopback address (127.x.x.x or [::1]) is a door inside the
-    # house: leave it out. *, 0.0.0.0 and [::] are open on every
+    # house: leave it out. *, 0.0.0.0 and [::] stand for every
     # network card. An address can carry a card name, as in
     # 127.0.0.53%lo. Leave it in the result, but not in your check.
     # Sort the ports as numbers, and the addresses of a port. The same

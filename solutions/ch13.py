@@ -51,7 +51,7 @@ def precision(catch_rate, false_rate, attack_share):
     """Of all alerts, what share are real attacks?"""
     real = attack_share * catch_rate
     false = (1 - attack_share) * false_rate
-    return real / (real + false) if real + false else 0.0
+    return real / (real + false) if real + false else None
 
 
 # === STEP 5: Time the team ===
@@ -74,7 +74,7 @@ def response_times(events):
 
 
 # === STEP 6: Stop a release that got worse ===
-def worse(old, new):
+def worse(old, new, least=1):
     """Compare two results of Promptfoo. Return a list of reasons."""
     def count(data):
         table = {}
@@ -87,11 +87,18 @@ def worse(old, new):
         return table
 
     before, now, reasons = count(old), count(new), []
+    if not before:
+        return ["the old file holds no test"]
     for name, (passed, total) in before.items():
         label = " / ".join(name)
         if name not in now:
             reasons.append(f"{label}: not tested")
-        elif now[name][0] * total < passed * now[name][1]:
+            continue
+        good, runs = now[name]
+        if good * total < passed * runs:
             reasons.append(f"{label}: {passed} of {total} before, "
-                           f"{now[name][0]} of {now[name][1]} now")
+                           f"{good} of {runs} now")
+        if runs < max(total, least):
+            reasons.append(f"{label}: too few runs, {runs} and "
+                           f"not {max(total, least)}")
     return reasons

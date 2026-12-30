@@ -28,7 +28,7 @@ def proves_sqli(get, path):
 
 # === STEP 2: Prove a script injection ===
 def proves_xss(get, path):
-    """True if a harmless tag comes back unescaped."""
+    """True if a harmless tag comes back unescaped (reflection)."""
     # TODO: send <i>probe-7391</i> as q, with get(path, q=...), and
     # look for it unchanged in the answer.
     raise NotImplementedError("step 2")
@@ -36,7 +36,7 @@ def proves_xss(get, path):
 
 # === STEP 3: Prove a missing ownership check ===
 def proves_access(get, path):
-    """True if one visitor can read two owners' orders."""
+    """True if a visitor without a login gets ana's and ben's order."""
     # TODO: ask for id "1" and id "2" without any login. Order 1
     # belongs to ana and order 2 to ben. Both names must appear, each
     # in the answer for its own order.

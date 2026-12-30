@@ -8,6 +8,7 @@ from datetime import date, datetime, timedelta
 
 from identity import truth
 
+VERSION = 1             # raise it when the same number gives a new company
 TODAY = date(2026, 12, 18)
 TOP = "Domain Admins"
 FIRST = ("ada amir anja bilal carla chen dina emil eva farid femi greta hana "

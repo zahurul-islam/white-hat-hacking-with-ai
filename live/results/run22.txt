@@ -1,4 +1,4 @@
-open to the network: {22: ['0.0.0.0'], 443: ['192.0.2.10'], 11434: ['0.0.0.0']}
+not only local: {22: ['0.0.0.0'], 443: ['192.0.2.10'], 11434: ['0.0.0.0']}
 visitor could become root through: ['/srv/jobs/copy_orders.sh']
 helpdesk could become root through: ['/srv/jobs/copy_orders.sh', '/opt/agent/update.sh']
 allow store:GetFile on orders/1001  (statement 0)

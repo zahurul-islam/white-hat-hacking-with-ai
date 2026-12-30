@@ -121,6 +121,23 @@ class Test(Case):
         with self.assertRaises(PermissionError):
             r.load("stranger", V1)
 
+    def test_step4_the_approved_text_is_a_copy(self):
+        r, mine = self.m.Registry(), [dict(tool) for tool in V1]
+        r.approve("money", mine, "Sam")
+        mine[0]["description"] = V2[0]["description"]
+        with self.assertRaisesRegex(PermissionError, "edited: convert"):
+            r.load("money", mine)
+        self.assertEqual(r.load("money", V1), V1)
+
+    def test_step4_an_approval_needs_a_reviewer_and_single_names(self):
+        r = self.m.Registry()
+        for tools, reviewer in ((V1, ""), (V1, None), (V1, " "),
+                                ([*V1, V1[0]], "Sam")):
+            with self.assertRaises(ValueError):
+                r.approve("money", tools, reviewer)
+        with self.assertRaises(PermissionError):
+            r.load("money", V1)
+
     def test_step4_a_second_tool_with_the_same_name(self):
         r = self.m.Registry()
         r.approve("money", V1, "Sam")

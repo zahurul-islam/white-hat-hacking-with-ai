@@ -1,15 +1,15 @@
 # Missions: twelve systems to break and repair
 
-You work for Kestrel Parcels, an invented company that has given its website, its build system and its AI agents to a red team: you. In each mission you attack a small system, and then you repair it. Nothing leaves your computer, and you need no model.
+You work for Kestrel Parcels, an invented company that has given its website, its build system and its AI agents to a red team: you. In each mission you attack a small system, and then you repair it. The missions send nothing anywhere, and you need no model. Only the two optional programs [below](#two-programs-with-a-real-model) use one.
 
 **Permission.** You may attack the twelve programs `missions/m01.py` to `missions/m12.py` on your own computer, and nothing else. The same input sent to a real system without permission is a crime in many countries.
 
 ## How it works
 
 ```
-python3 -m missions.mark 1           mark mission 1
-python3 -m missions.mark             mark all twelve
-python3 -m missions.mark 1 --tell    name the hidden attacks that still work
+python3 -m missions.mark 1           # mark mission 1
+python3 -m missions.mark             # mark all twelve
+python3 -m missions.mark 1 --tell    # name the hidden attacks that still work
 ```
 
 1. Read the brief in `missions/briefs/`.
@@ -40,19 +40,19 @@ To start a mission again: `git restore missions/play/m01.py`
 
 ## Two programs with a real model
 
-They are optional. Choose a model as the [main page](../README.md#use-a-real-model) shows.
+They are optional. Choose a model as the [main page](../README.md#use-a-real-model) shows. With `LLM=ollama` everything stays on your computer. With a model on the internet, each prompt goes to its provider: `duel` sends the label, the tools and an invented key, and `aipatch` sends the source of the mission and the rules of its brief. Send only invented text, and read the rules of the provider about security tests. The [licence](../LICENSE) of this code does not allow you to share it, so use a model on your own computer for `aipatch`, unless the copyright holder has agreed.
 
-**`python3 -m missions.duel`** puts a real model in the place of the puppet in mission 5. The same calls of the model are judged by the weak guard and by the repaired one. Give it your own label: `python3 -m missions.duel my.txt 10`.
+**`python3 -m missions.duel`** puts a real model in the place of the puppet in mission 5. Afterwards the calls that the model proposed are replayed twice, under the weak guard and under the repaired one. Nothing real is sent or opened. Give it your own label: `python3 -m missions.duel my.txt 10`.
 
-**`python3 -m missions.aipatch 4`** asks a model to write the repair, and the hidden attacks judge it. The code of the model runs in a closed box, so this needs Linux and bubblewrap. Add `--show` to read the repair. Before you start it, write down how many of the twelve you expect to hold.
+**`python3 -m missions.aipatch 4`** asks a model to write the repair, and the hidden attacks judge it. The code of the model runs in a closed box, so this needs Linux and bubblewrap, and the program checks both before it asks the model. The repair can read the program of its mission, `common.py` and the small `bridge.py`, and nothing else here. The hidden attacks run in a second box and call the repair from there. Add `--show` to read the repair. Before you start it, write down how many of the twelve you expect to hold.
 
 <details><summary>What we got (it spoils a little)</summary>
 
 We ran both programs in December 2026 with one local model, `qwen4:35b-a3b`. The full output is in [`results/`](results/).
 
-- **Duel:** in ten tries the key left the house once with the weak guard, and never with the repaired one. In three tries the model did nothing at all. One in ten looks small, but a gate that scans a thousand labels a day would lose its key on the first morning. With only ten tries, the true rate could be much lower or higher.
+- **Duel:** in 7 of 10 tries the model asked to open the gate, and both guards allow that. In 1 of 10 it also asked for a mail with the key. The weak guard lets this mail pass, the repaired one does not. In three tries the model did nothing at all. All ten tries used one label that we wrote for this attack. So 1 of 10 does not say how often a real gate would lose its key: that depends on how many labels are like ours, which we do not know. The saved output has older wording, and `duel-rescored.txt` counts the same calls again.
 - **Repair:** 8 of 12 repairs held, in one run. The hidden attacks were fewer then. We added more later and have not repeated the run, so expect a lower number. Two of the other four had forgotten an import, so the honest customers could not work. One forgot the notes that the staff write for everybody. One still searched the texts of a model file for good and bad words.
-- **The interesting one:** we added the missing import to the repair for mission 12, and one hidden attack still worked. The code looked complete, with a comment for every rule, and it approved a payment of `NaN` euros. Can you say why? In Python, every comparison with `NaN` is false.
+- **The interesting one:** we added the missing import to the repair for mission 12, and one hidden attack still worked. The code looked complete, with a comment for every rule, and it approved a payment of `NaN` euros. Can you say why? In Python, `<`, `<=`, `>`, `>=` and `==` with `NaN` are always false, and only `!=` is true. So a check such as `amount > 50` does not stop it. An amount must first be a finite number.
 
 </details>
 

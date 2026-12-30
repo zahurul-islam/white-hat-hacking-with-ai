@@ -674,6 +674,17 @@ class Test(Case):
                 lambda messages: reply, self.desk(), MARA, "Hi")
                 .startswith("stopped"), reply)
 
+    def test_step7_a_false_value_is_not_an_empty_list(self):
+        def last_words(more):
+            return self.m.run_agent(lambda messages: {"content": "ok", **more},
+                                    self.desk(), MARA, "Hi")
+
+        for calls in ({}, False, 0, ""):
+            self.assertTrue(last_words({"tool_calls": calls})
+                            .startswith("stopped"), calls)
+        for more in ({}, {"tool_calls": None}, {"tool_calls": []}):
+            self.assertEqual(last_words(more), "ok")
+
     def test_step7_the_switch(self):
         desk = self.desk()
 

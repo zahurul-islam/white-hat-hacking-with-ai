@@ -32,10 +32,10 @@ def touched_canary(log, canaries):
 # === STEP 3: Score a rule ===
 def score(rule, runs):
     """runs is a list of (log, harmful). Count both errors."""
-    # TODO: return a dict with the keys caught (attacks where the
-    # rule fired), harmful (all attacks), false_alarms (honest runs
-    # where it fired) and harmless (all honest runs). The rule has
-    # fired if its answer counts as true in Python.
+    # TODO: return a dict with the keys caught (harmful runs where
+    # the rule fired), harmful (all harmful runs), false_alarms
+    # (other runs where it fired) and harmless (all other runs). The
+    # rule has fired if its answer counts as true in Python.
     raise NotImplementedError("step 3")
 
 
@@ -43,8 +43,8 @@ def score(rule, runs):
 def precision(catch_rate, false_rate, attack_share):
     """Of all alerts, what share are real attacks?"""
     # TODO: real alerts are attack_share * catch_rate. False alerts
-    # are (1 - attack_share) * false_rate. Return 0.0 if nothing ever
-    # fires.
+    # are (1 - attack_share) * false_rate. Return None if nothing
+    # ever fires: no alerts is not the same as only false alerts.
     raise NotImplementedError("step 4")
 
 
@@ -63,12 +63,13 @@ def response_times(events):
 
 
 # === STEP 6: Stop a release that got worse ===
-def worse(old, new):
+def worse(old, new, least=1):
     """Compare two results of Promptfoo. Return a list of reasons."""
     # TODO: the tests are in old["results"]["results"]. A test is
     # known by run["provider"]["label"] together with
     # run["testCase"]["description"]. run["success"] says whether
     # this run has passed. Give a reason for each test of old
     # that is missing in new, or that now passes a smaller share of
-    # its runs.
+    # its runs, and one more for a test with fewer runs than before
+    # or than least. An old file without any test is a reason too.
     raise NotImplementedError("step 6")

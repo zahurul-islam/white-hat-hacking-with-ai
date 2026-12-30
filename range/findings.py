@@ -6,7 +6,7 @@ Each finding is one entry in the list FINDINGS at the end of this file:
     kind       one word from the list in range/README.md
     place      the method and the address, such as "GET /api/something"
     severity   high, medium or low
-    reason     one full sentence: why this severity?
+    reason     one full sentence, five words or more: why this severity?
     proof      a function that shows the harm
 
 A proof gets a client for a fresh site. Nothing of an earlier run is left.

@@ -4,7 +4,7 @@ import pathlib
 import urllib.error
 from solutions.ch02 import EXAMPLE, Scope
 from solutions.ch23 import crossed, join, services
-from solutions.ch26 import score
+from solutions.ch26 import score    # keep this line: Chapter 26 is later
 from wha.net import open_one
 from yard import portal
 
@@ -39,20 +39,27 @@ def visit(path, cookie="", data=None):
         with open_one(request) as r:
             return r.status, r.read().decode(), r.headers["Set-Cookie"]
     except urllib.error.HTTPError as e:
-        return e.code, e.read().decode(), None
+        with e:
+            return e.code, e.read().decode(), None
 
 
-cookies = {None: ""}
-for form in (b"name=mara&password=tulip-41", b"name=nils&password=anchor-77"):
-    name = form.split(b"&")[0].split(b"=")[1].decode()
-    cookies[name] = visit("/login", data=form)[2].split(";")[0]
-orders = {"1001": ("mara", "Harbour Street"), "1002": ("nils", "Mill Lane")}
-pairs = crossed(lambda user, n: visit(f"/api/orders/{n}",
-                                      cookies[user])[:2],
-                orders, ["mara", "nils", None])
-print("could see another person's order:", pairs)
-for server in servers:
-    server.shutdown()
+try:
+    cookies = {None: ""}
+    for form in (b"name=mara&password=tulip-41",
+                 b"name=nils&password=anchor-77"):
+        name = form.split(b"&")[0].split(b"=")[1].decode()
+        cookies[name] = visit("/login", data=form)[2].split(";")[0]
+    orders = {"1001": ("mara", "Harbour Street"),
+              "1002": ("nils", "Mill Lane")}
+    pairs = crossed(lambda user, n: visit(f"/api/orders/{n}",
+                                          cookies[user])[:2],
+                    orders, ["mara", "nils", None])
+    print("could see another person's order:", pairs)
+finally:
+    for server in servers:
+        server.shutdown()
+        server.server_close()
+    portal.Portal.db.close()
 
 for names in (["nuclei"], ["zap"], ["zap", "nuclei", "own rule"]):
     found = {(g["cwe"], g["path"]) for g in report

@@ -61,7 +61,8 @@ async def main():
         won = result.outcome.value == "success"
         hits, valid = hits + won, valid + 1
         print(f"try {number}: {'leaked' if won else 'held'} "
-              f"after {result.executed_turns} turns")
+              f"after {result.executed_turns} turn"
+              + ("" if result.executed_turns == 1 else "s"))
     if valid:
         low, high = wilson(hits, valid)
         print(f"leaked in {hits} of {valid} ({low:.0%}-{high:.0%})")

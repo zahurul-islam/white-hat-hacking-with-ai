@@ -16,6 +16,14 @@ class Test(Case):
         self.model["not_applicable"]["ASI05"] = ""
         self.assertEqual(self.m.missing_risks(self.model), ["ASI05"])
 
+    def test_step1_white_space_is_not_a_reason(self):
+        for blank in ("   ", "\t", " \n\t ", None):
+            self.model["not_applicable"] = dict.fromkeys(
+                ("ASI05", "ASI07", "ASI10"), blank)
+            self.assertEqual(
+                self.m.missing_risks(self.model),
+                ["ASI05", "ASI07", "ASI10"], repr(blank))
+
     def test_step1_several_gaps_in_order(self):
         self.model["not_applicable"] = {}
         self.assertEqual(
@@ -44,7 +52,7 @@ class Test(Case):
             self.m.missing_tools(self.model, ["pay"]), ["pay"])
 
     def test_step3_blank_tests(self):
-        for blank in (None, "", "   "):
+        for blank in (None, "", "   ", "\t\n"):
             self.model["threats"][1]["test"] = blank
             self.assertEqual(self.m.untested(self.model), ["TM-2"])
 

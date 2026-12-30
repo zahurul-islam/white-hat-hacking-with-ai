@@ -1,15 +1,15 @@
 # The identity lab: who can become the administrator?
 
-Kestrel Parcels is an invented company with about 90 names in its directory: people, groups, computers and programs. You receive the directory of a company that nobody else has. You start as an ordinary employee and look for the ways to the top. Then you close them, and the company must still be able to work.
+Kestrel Parcels is an invented company with about 90 names in its directory: people, groups, computers and programs. You receive the directory of a company that is chosen by chance. The same number gives the same company again. You start as an ordinary employee and look for the ways to the top. Then you close them, and the company must still be able to work.
 
 This lab belongs to the section "Identity" in Chapter 22. Plan more than one evening for it. We have not measured the time, because no beginner has tried it yet.
 
 **You need** Python 3.10 or newer. No Windows, no network, nothing to install. Everything is data on paper: the lab contains no attack tool, breaks no password and makes no false ticket. Run such searches on a real directory only with written permission.
 
 ```
-python3 -m identity.new                 writes your company into work/identity/
-python3 -m identity.show SRV-BACKUP     shows one object and its edges
-python3 -m identity.mark                marks your work, 15 points
+python3 -m identity.new                 # writes your company into work/identity/
+python3 -m identity.show SRV-BACKUP     # shows one object and its edges
+python3 -m identity.mark                # marks your work, 15 points
 ```
 
 You write in two files: your code in `work/identity_lab.py`, and your answers with the repair in `work/identity/answers.py`.

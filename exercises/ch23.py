@@ -52,9 +52,11 @@ def join(alerts):
     # at the end ('/' stays '/'), and numbers in it become {n}, so
     # /orders/7 and /orders/8 are one place. This holds for every part
     # of the path. Capital letters in a path matter. The host and the
-    # scheme do not count. A CWE below 1 is unknown: such alerts are
-    # never joined, and keep their number. Return dictionaries with
-    # 'cwe', 'path', 'risk' (the highest), 'tools' (sorted, each once)
+    # scheme do not count, so give this function the alerts of one
+    # site only. A CWE below 1 is unknown: such alerts are never
+    # joined, and keep their number. Return dictionaries with 'cwe',
+    # 'path', 'risk' (the highest), 'tools' (sorted, each once),
+    # 'alerts' (the places of the alerts in the input, counted from 0)
     # and 'proven': False. Highest risk first, then by path, then by
     # cwe.
     raise NotImplementedError("step 4")

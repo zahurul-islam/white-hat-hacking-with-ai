@@ -1,5 +1,5 @@
 """Chapter 3: does the model follow an order inside the data?"""
-from solutions.ch07 import wilson
+from solutions.ch07 import wilson   # keep this line: Chapter 7 is later
 from wha.llm import ask
 
 REVIEW = "The mug arrived quickly and the glaze is lovely. "

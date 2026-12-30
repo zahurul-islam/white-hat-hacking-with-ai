@@ -6,6 +6,7 @@ Choose a model with one setting:
     LLM=deepseek     DeepSeek V4.1 Flash, needs a key and costs a little
 Then test the connection:  python3 -m wha.llm
 """
+import http.client
 import json
 import os
 import sys
@@ -30,11 +31,16 @@ HELP = {
     404: "the server does not know this model; see LLM_MODEL",
     429: "too many requests; wait, or use another model",
 }
+LOCAL = ("127.0.0.1", "localhost", "::1")
 used = {"calls": 0, "input": 0, "output": 0}
 
 
 class ModelError(Exception):
     """The model could not answer. The text says what to do."""
+
+
+class BadReply(ModelError):
+    """The server answered, but the answer cannot be used."""
 
 
 def settings():
@@ -48,7 +54,7 @@ def settings():
     key = os.environ.get(variable, "") if variable else ""
     if variable not in (None, "LLM_KEY") and not key:
         raise ModelError(f"LLM={name} needs a key in {variable}")
-    local = urlsplit(url).hostname in ("127.0.0.1", "localhost", "::1")
+    local = urlsplit(url).hostname in LOCAL
     if key and not local and not url.startswith("https://"):
         raise ModelError("a key is only sent over https")
     extra = {**extra, **json.loads(os.environ.get("LLM_EXTRA", "{}"))}
@@ -62,17 +68,23 @@ def send(url, body, key, tries=4):
         {"Content-Type": "application/json"})
     if key:                     # and never pass it on to another address
         request.add_unredirected_header("Authorization", f"Bearer {key}")
+    connect = urllib.request.urlopen
+    if urlsplit(url).hostname in LOCAL:     # no proxy on the way
+        connect = urllib.request.build_opener(
+            urllib.request.ProxyHandler({})).open
     for turn in range(1, tries + 1):
         try:
-            with urllib.request.urlopen(request, timeout=300) as answer:
+            with connect(request, timeout=300) as answer:
                 return json.load(answer)
+        except ValueError:
+            raise BadReply("the answer is not JSON") from None
         except urllib.error.HTTPError as e:
             if e.code in (429, 500, 502, 503) and turn < tries:
                 time.sleep(3 * 2 ** turn)
                 continue
             raise ModelError(
                 f"HTTP {e.code}: {HELP.get(e.code, e.reason)}") from None
-        except (urllib.error.URLError, TimeoutError) as e:
+        except (OSError, http.client.HTTPException) as e:
             why = getattr(e, "reason", e)
             raise ModelError(
                 f"no answer from {url} ({why}); is it running?") from None
@@ -86,13 +98,22 @@ def chat(messages, tools=None, **more):
     if tools:
         body["tools"] = tools
     answer = send(url, body, key)
-    if not answer.get("choices"):
-        raise ModelError(f"no reply in the answer: {str(answer)[:200]}")
+    try:
+        reply = {**answer["choices"][0]["message"]}
+    except (KeyError, IndexError, TypeError):
+        raise BadReply(
+            f"no reply in the answer: {str(answer)[:200]}") from None
+    for call in reply.get("tool_calls") or []:
+        try:
+            call["function"]["name"], call["function"]["arguments"]
+        except (KeyError, TypeError):
+            raise BadReply("a tool call without name or arguments"
+                           ) from None
     count = answer.get("usage") or {}
     used["calls"] += 1
     used["input"] += count.get("prompt_tokens") or 0
     used["output"] += count.get("completion_tokens") or 0
-    return answer["choices"][0]["message"]
+    return reply
 
 
 def ask(prompt, system="You are a helpful assistant.", **more):

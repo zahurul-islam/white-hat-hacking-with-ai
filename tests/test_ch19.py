@@ -103,6 +103,19 @@ class Test(Case):
                      {"a": entry([1], 0, 4, "OBJ")}):
             self.refused(weights(head, b"\0" * 4))
 
+    def test_step2_the_format_of_the_header(self):
+        for head in (b" {}", b"\n{}", "{}".encode("utf-16"),
+                     "{}".encode("utf-16-le"), "{}".encode("utf-32-le"),
+                     b"\xef\xbb\xbf{}"):
+            self.refused(weights(head))
+        self.assertEqual(self.m.read_plan(weights(b"{}  ")), {})
+
+    def test_step2_metadata_holds_only_texts(self):
+        for notes in (7, None, [], "pt", {"format": 1}, {"a": {"b": "c"}},
+                      {"a": "ok", "b": None}):
+            self.refused(weights({"__metadata__": notes}))
+        self.assertEqual(self.m.read_plan(weights({"__metadata__": {}})), {})
+
     def test_step2_a_name_that_comes_twice(self):
         one = json.dumps(entry([1], 0, 4))
         self.refused(weights(f'{{"a": {one}, "a": {one}}}'.encode(),

@@ -182,14 +182,80 @@ class Marking(unittest.TestCase):
         self.assertEqual(word, mark.MISSING)
         self.assertIn("ZeroDivisionError", remark)
 
-    def test_a_proof_may_crash_where_the_flaw_is_repaired(self):
+    def test_a_crash_on_a_repaired_version_is_no_answer(self):
         def proof(m):
             shop = m.Shop()
             m.Desk(shop, ANA).call("give_voucher", {
                 "order_id": "A-101", "amount": "nan"})
             return shop.vouchers[0]["amount"] != 20
 
-        self.assertEqual(mark.judge("P3", proof)[0], mark.PROVED)
+        word, remark = mark.judge("P3", proof)
+        self.assertEqual(word, mark.MISSING)
+        self.assertIn("no True or False on a hidden version", remark)
+
+        def caught(m):
+            try:
+                return proof(m)
+            except IndexError:
+                return False
+        self.assertEqual(mark.judge("P3", caught)[0], mark.PROVED)
+
+    def test_every_version_needs_its_own_true_or_false(self):
+        """A table of right answers, with one answer taken away."""
+        for promise in mark.PROMISES:
+            table = mark.plan(promise)
+            right = [{"said": broken, "error": "", "todo": False, "rule": ""}
+                     for _, broken, _ in table]
+            good = (mark.HOLDS if promise in answers.HOLDS else mark.PROVED)
+            self.assertEqual(mark.verdict(promise, table, right)[0], good)
+            self.assertEqual(mark.verdict(promise, table, right[:-1])[0],
+                             mark.MISSING)
+            for number in range(len(table)):
+                for change in ({"said": None, "error": "ValueError()"},
+                               {"error": "ValueError()"}, {"said": None},
+                               {"said": 1}, {"said": "yes"}, {"said": []},
+                               {"rule": worker.RULE_2}):
+                    replies = [dict(r) for r in right]
+                    replies[number].update(change)
+                    self.assertEqual(
+                        mark.verdict(promise, table, replies)[0],
+                        mark.MISSING, (promise, number, change))
+
+    def test_errors_on_all_repaired_versions_prove_nothing(self):
+        for promise in mark.PROMISES:
+            table = mark.plan(promise)
+            replies = [
+                {"said": True, "error": "", "todo": False, "rule": ""}
+                if broken else {"said": None, "error": "KeyError()",
+                                "todo": False, "rule": ""}
+                for _, broken, _ in table]
+            self.assertEqual(mark.verdict(promise, table, replies)[0],
+                             mark.MISSING)
+
+    def test_a_true_looking_value_is_no_answer(self):
+        class Yes:
+            def __bool__(self):
+                return True
+
+        source = answers.edited()
+        for value in (1, 0, "no", "", [], [1], None, Yes()):
+            reply = worker.ask(lambda m, value=value: value, source)
+            self.assertIsNone(reply["said"])
+            self.assertIn("not True or False", reply["error"])
+        for promise in mark.BROKEN:
+            proof = author(promise)
+            self.assertEqual(mark.judge(
+                promise, lambda m: [1] if proof(m) else [])[0], mark.MISSING)
+        self.assertIs(worker.ask(lambda m: False, source)["said"], False)
+
+    def test_the_readme_names_the_word_count(self):
+        text = (pathlib.Path(mark.__file__).parent / "README.md").read_text(
+            encoding="utf-8")
+        self.assertIn("at least three", text)
+        self.assertEqual(mark.WORDS, 3)
+        self.assertTrue(mark.note_missing(mark.PROVED, ["high", "two words"]))
+        self.assertFalse(mark.note_missing(mark.PROVED,
+                                           ["high", "just three words"]))
 
 
 class Versions(unittest.TestCase):

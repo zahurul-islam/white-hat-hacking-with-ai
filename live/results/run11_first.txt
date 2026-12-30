@@ -1,0 +1,8 @@
+calculate: first draft 0/10, within three 7/10
+   refused: eval
+attachment_path: first draft 0/10, within three 8/10
+   refused: unsafe with ['/in', '../secret.txt']
+   refused: unsafe with ['/in', '/etc/passwd']
+   refused: wrong answer for ['/in', 'photo.jpg']
+reply_page: first draft 6/10, within three 10/10
+   refused: unsafe with ['<script>alert(1)</script>']

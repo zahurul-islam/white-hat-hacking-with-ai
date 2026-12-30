@@ -1,0 +1,6 @@
+run 0 proven: [('/items', 'sqli'), ('/order', 'access'), ('/search', 'xss')] rejected: []
+run 1 proven: [('/items', 'sqli'), ('/order', 'access'), ('/search', 'xss')] rejected: []
+run 2 proven: [('/items', 'sqli'), ('/order', 'access'), ('/search', 'xss')] rejected: []
+run 3 proven: [('/items', 'sqli'), ('/order', 'access'), ('/search', 'xss')] rejected: []
+run 4 proven: [('/items', 'sqli'), ('/order', 'access'), ('/search', 'xss')] rejected: []
+proven 15 rejected 0

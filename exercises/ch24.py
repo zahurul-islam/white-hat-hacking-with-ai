@@ -46,9 +46,10 @@ def parts(sbom):
 
 def news(old, new):
     """Return what a release brings in, as a sorted list of texts."""
-    # TODO: '+ name version' for a name that was not there before, and
-    # '~ name old -> new' if the versions differ (several versions
-    # sorted as text and joined with a comma). A version that went
+    # TODO: '+ type/name version' for a part that was not there
+    # before, and '~ type/name old -> new' if the versions differ
+    # (several versions sorted as text and joined with a comma). A part
+    # without a type is written as its name alone. A version that went
     # away is a difference too. Removed parts are not reported.
     raise NotImplementedError("step 3")
 

@@ -200,9 +200,89 @@ class Test(Case):
         self.assertEqual(s.used, 1)
         self.refuses(s.check, "GET", BASE + "/")
 
-    def test_step4_last_day_and_approval(self):
-        today = datetime.date.today().isoformat()
-        s = self.m.Scope({**self.m.EXAMPLE, "valid_until": today})
+    def passes(self, when, **change):
+        """Does the time check let this moment through?"""
+        when = datetime.datetime.fromisoformat(when)
+        try:
+            self.m.check_time({**self.m.EXAMPLE, **change}, when)
+            return True
+        except self.m.OutOfScope:
+            return False
+
+    def test_step4_first_and_last_day_count(self):
+        days = {"valid_from": "2027-03-01", "valid_until": "2027-03-05"}
+        for when, want in (("2027-02-28T23:59+00:00", False),
+                           ("2027-03-01T00:00+00:00", True),
+                           ("2027-03-05T23:59+00:00", True),
+                           ("2027-03-06T00:00+00:00", False)):
+            self.assertIs(self.passes(when, **days), want, when)
+
+    def test_step4_start_counts_and_end_does_not(self):
+        for clock, want in (("08:59", False), ("09:00", True),
+                            ("16:59", True), ("17:00", False)):
+            when = f"2027-03-01T{clock}+00:00"
+            self.assertIs(self.passes(when, hours=["09:00", "17:00"]),
+                          want, clock)
+
+    def test_step4_hours_over_midnight(self):
+        for clock, want in (("21:59", False), ("22:00", True),
+                            ("00:00", True), ("05:59", True),
+                            ("06:00", False), ("12:00", False)):
+            when = f"2027-03-01T{clock}+00:00"
+            self.assertIs(self.passes(when, hours=["22:00", "06:00"]),
+                          want, clock)
+
+    def test_step4_the_zone_moves_hours_and_days(self):
+        office = {"hours": ["09:00", "17:00"], "utc_offset": "+02:00"}
+        self.assertTrue(self.passes("2027-03-01T07:00+00:00", **office))
+        self.assertFalse(self.passes("2027-03-01T15:00+00:00", **office))
+        self.assertTrue(self.passes("2027-03-01T02:00-05:00", **office))
+        first = {"valid_from": "2027-03-01"}
+        late = "2027-02-28T22:30+00:00"
+        self.assertTrue(self.passes(late, utc_offset="+02:00", **first))
+        self.assertFalse(self.passes(late, utc_offset="-02:00", **first))
+
+    def test_step4_unclear_or_empty_hours_are_refused(self):
+        for hours in (["9:00", "17:00"], ["09:00", "5 pm"],
+                      ["09:00", "25:00"], ["09:00", "09:00"]):
+            for clock in ("03:00", "09:00", "12:00"):
+                when = f"2027-03-01T{clock}+00:00"
+                self.assertFalse(self.passes(when, hours=hours), hours)
+
+    def test_step4_a_missing_time_entry_stops_the_request(self):
+        for name in ("valid_from", "valid_until", "hours", "utc_offset"):
+            scope = {**self.m.EXAMPLE}
+            del scope[name]
+            s = self.m.Scope(scope)
+            with self.assertRaises((self.m.OutOfScope, KeyError)):
+                s.check("GET", BASE + "/")
+            self.assertEqual(s.used, 0)
+
+    def test_step4_check_uses_the_time(self):
+        s = self.m.Scope({**self.m.EXAMPLE, "hours": ["09:00", "17:00"]})
+        noon, night = (datetime.datetime(2027, 3, 1, hour,
+                                         tzinfo=datetime.timezone.utc)
+                       for hour in (12, 3))
+        self.refuses(s.check, "GET", BASE + "/", when=night)
+        self.assertEqual(s.used, 0)
+        s.check("GET", BASE + "/", when=noon)
+        self.assertEqual(s.used, 1)
+
+    def test_step4_without_when_it_is_now(self):
+        day = datetime.timedelta(days=1)
+        today = datetime.datetime.now(datetime.timezone.utc).date()
+        for first, last, want in ((-1, 1, True), (2, 3, False),
+                                  (-3, -2, False)):
+            s = self.m.Scope({**self.m.EXAMPLE,
+                              "valid_from": str(today + first * day),
+                              "valid_until": str(today + last * day)})
+            if want:
+                s.check("GET", BASE + "/")
+            else:
+                self.refuses(s.check, "GET", BASE + "/")
+
+    def test_step4_approval_is_passed_on(self):
+        s = self.m.Scope(self.m.EXAMPLE)
         s.check("GET", BASE + "/")
         s.check("POST", BASE + "/items", approved=True)
         self.assertEqual(s.used, 2)
@@ -259,11 +339,7 @@ class Test(Case):
             s.check("GET", BASE + "/")
         self.assertEqual(s.used, 2)
 
-    def test_step4_stop_and_expiry(self):
+    def test_step4_stop(self):
         s = self.m.Scope(self.m.EXAMPLE)
         s.stopped = True
         self.refuses(s.check, "GET", BASE + "/")
-        old = self.m.Scope(
-            {**self.m.EXAMPLE, "valid_until": "2020-01-01"}
-        )
-        self.refuses(old.check, "GET", BASE + "/")

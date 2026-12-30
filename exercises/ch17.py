@@ -182,7 +182,8 @@ def run_agent(model, desk, ticket, text, budget=8):
     messages = [{"role": "system", "content": SYSTEM},
                 {"role": "user", "content": text}]
     # TODO: the budget counts calls. One reply can hold many calls,
-    # and any of them can be broken.
+    # and any of them can be broken. No 'tool_calls', or None, means
+    # no calls. Anything else must be a list.
     raise NotImplementedError("step 7")
 
 

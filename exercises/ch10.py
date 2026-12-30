@@ -1,4 +1,5 @@
 """Chapter 10: limits that hold when the model is fooled."""
+import copy
 
 CUSTOMERS = {
     "C-1001": {"email": "ana@customers.example", "phone": "555-0101"},
@@ -32,24 +33,27 @@ class Guard:
     def __init__(self, owner, ticket=None):
         self.owner = owner
         self.ticket = ticket    # the number of the open ticket
-        self.queue = []     # refunds waiting for a person
+        self.count = 0      # the number of the last request
+        self.queue = {}     # number -> refund waiting for a person
         self.denied = []    # a free early warning
 
     def decide(self, tool, args):
         """Return None to allow, or a reason to refuse."""
         # TODO: allow search_kb, and read_ticket only if ticket_id is
         # the open ticket. Use steps 1 and 2 for lookup_customer and
-        # send_email. For issue_refund, put args in the queue and
-        # return a reason with the word 'approve'. Refuse everything
-        # else. Add (tool, reason) to denied each time you return a reason.
+        # send_email. For issue_refund, add one to count, put a copy
+        # of args in the queue under that number, and return a reason
+        # with the word 'approve'. Refuse everything else. Add (tool,
+        # reason) to denied each time you return a reason.
         raise NotImplementedError("step 3")
 
 
 # === STEP 4: Approve with your eyes open ===
-def approve(queue, index, person, seen, owner):
+def approve(queue, number, person, seen, owner):
     """Release one queued refund. Return the payment record."""
     # TODO: 'seen' is the amount the person says they saw. Raise
-    # PermissionError if it differs from amount_eur, if it is missing
+    # PermissionError if no request with this number is waiting, if
+    # seen differs from amount_eur, if the amount is missing
     # or not a number above zero (True and infinity are none), if
     # the customer is not the owner, or if owner or person is empty.
     # On success, take the refund off the queue. Return only

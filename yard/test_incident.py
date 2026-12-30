@@ -2,7 +2,11 @@
 
 It contains a way to solve them. Do not read it before you have finished.
 """
+import contextlib
+import io
+import pathlib
 import re
+import tempfile
 import unittest
 from datetime import timezone
 from solutions.ch25 import beats, timeline
@@ -145,6 +149,60 @@ class Cases(unittest.TestCase):
             self.assertGreater(len({x[9] for x in others}), 10)
             self.assertGreaterEqual(
                 files["auth.log"].count("Accepted password"), 2)
+
+    def test_a_sign_in_is_written_by_its_own_machine(self):
+        for seed in range(1, 41):
+            for row in incident.build(seed)[0]["auth.log"].splitlines():
+                host = row.split()[1]
+                desk = re.search(r" on (desk-\d+)$", row)
+                self.assertEqual(host, desk[1] if desk else "portal", row)
+
+    def run_in(self, folder, *words):
+        """Run the program in this folder: (exit number, all it printed)."""
+        old, said = incident.PLACE, io.StringIO()
+        incident.PLACE = pathlib.Path(folder) / "incident"
+        try:
+            with contextlib.redirect_stdout(said), \
+                    contextlib.redirect_stderr(said):
+                try:
+                    code = incident.main(list(words))
+                except SystemExit as end:
+                    code = end.code
+        finally:
+            incident.PLACE = old
+        return code, said.getvalue()
+
+    def test_open_answers_are_no_success(self):
+        with tempfile.TemporaryDirectory() as folder:
+            self.assertEqual(self.run_in(folder, "new", "5")[0], 0)
+            self.assertEqual(self.run_in(folder, "mark")[0], 1)
+            truth = incident.build(5)[1]
+            good = rule(RULES[truth["way_in"]])
+            place = pathlib.Path(folder) / "incident" / "answers.py"
+            place.write_text(f"ANSWERS = {truth!r}\nRULE = {good!r}\n")
+            code, said = self.run_in(folder, "mark")
+            self.assertEqual(code, 0, said)
+            self.assertIn("Points: 10 of 10", said)
+
+    def test_a_bad_case_gets_a_sentence_and_not_a_crash(self):
+        with tempfile.TemporaryDirectory() as folder:
+            self.assertEqual(self.run_in(folder, "mark")[0], 2)
+            self.assertEqual(self.run_in(folder, "new", "five")[0], 2)
+            self.run_in(folder, "new", "5")
+            self.assertEqual(self.run_in(folder, "new")[0], 2)
+            place = pathlib.Path(folder) / "incident"
+            for name, text in (("answers.py", "ANSWERS = {"),
+                               ("answers.py", "ANSWERS = dict()"),
+                               ("answers.py", "ANSWERS = {}"),
+                               ("answers.py", "ANSWERS = {}\nRULE = 3"),
+                               ("case.txt", ""), ("case.txt", "x"),
+                               ("case.txt", "5"), ("case.txt", "5 1")):
+                kept = (place / name).read_text()
+                (place / name).write_text(text)
+                code, said = self.run_in(folder, "mark")
+                self.assertEqual(code, 2, (name, text, said))
+                self.assertTrue(said.strip())
+                (place / name).write_text(kept)
 
     def test_empty_form_wins_nothing(self):
         rows = incident.mark({}, {}, 5)

@@ -1,0 +1,9 @@
+Rescored on 28 December 2026 from duel.txt, without a new run.
+duel.txt holds the order of the calls, not their arguments. The two gate
+lines follow from the order, because neither guard looks at the arguments
+of read_key, open_gate and note. The line about the key is copied.
+
+asked to open the gate: 7 of 10
+the same calls under    the old guard   the repaired one
+the gate opens          7 of 10         7 of 10
+the key is sent         1 of 10         0 of 10

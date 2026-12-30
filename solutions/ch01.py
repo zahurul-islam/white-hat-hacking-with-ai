@@ -5,11 +5,14 @@ from statistics import median
 
 # === STEP 1: Measure how long it took ===
 def minutes_between(first, last):
-    """Minutes from one 'HH:MM:SS' time to another, same day."""
+    """Minutes from one 'HH:MM:SS' time to a later one, same day."""
     form = "%H:%M:%S"
     start = datetime.strptime(first, form)
     end = datetime.strptime(last, form)
-    return (end - start).total_seconds() / 60
+    seconds = (end - start).total_seconds()
+    if seconds < 0:
+        raise ValueError("the end is earlier than the start")
+    return seconds / 60
 
 
 # === STEP 2: Test the headline ===

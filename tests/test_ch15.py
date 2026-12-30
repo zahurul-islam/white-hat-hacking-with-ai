@@ -11,12 +11,16 @@ class Test(Case):
         self.assertEqual(len(self.m.backlog(40, 40, 10)), 12)
 
     def test_step2_limit(self):
-        self.assertEqual(self.m.finding_limit(40, 20, 12, 40), 20)
-        self.assertEqual(self.m.finding_limit(40, 20, 12, 0), 16)
-        self.assertEqual(self.m.finding_limit(500, 1, 12, 0), 0)
+        self.assertEqual(self.m.finding_limit(40, 20, 12, 40), (20, 0))
+        self.assertEqual(self.m.finding_limit(40, 20, 12, 0), (16, 0))
+
+    def test_step2_no_room_is_not_the_same_as_impossible(self):
+        self.assertEqual(self.m.finding_limit(12, 1, 12, 0), (0, 0))
+        self.assertEqual(self.m.finding_limit(40, 1, 12, 0), (None, 28))
+        self.assertEqual(self.m.finding_limit(500, 1, 12, 0), (None, 488))
 
     def test_step2_agrees_with_step1(self):
-        f = self.m.finding_limit(40, 20, 12, 10)
+        f, _ = self.m.finding_limit(40, 20, 12, 10)
         self.assertLessEqual(self.m.backlog(40, f, 20)[-1], 10)
         self.assertGreater(self.m.backlog(40, f + 1, 20)[-1], 10)
 
@@ -25,13 +29,18 @@ class Test(Case):
             for fixed in (0, 3, 20):
                 for months in (1, 5, 12):
                     for target in (0, 9, 60):
-                        f = self.m.finding_limit(start, fixed, months, target)
                         case = start, fixed, months, target
+                        f, missing = self.m.finding_limit(*case)
+                        if f is None:
+                            end = self.m.backlog(start, 0, fixed, months)
+                            self.assertEqual(end[-1] - target, missing, case)
+                            self.assertGreater(missing, 0, case)
+                            continue
+                        self.assertEqual(missing, 0, case)
                         more = self.m.backlog(start, f + 1, fixed, months)
                         self.assertGreater(more[-1], target, case)
-                        if f:
-                            end = self.m.backlog(start, f, fixed, months)
-                            self.assertLessEqual(end[-1], target, case)
+                        end = self.m.backlog(start, f, fixed, months)
+                        self.assertLessEqual(end[-1], target, case)
 
     def test_step3_load(self):
         self.assertAlmostEqual(self.m.approval_load(50, 90), 1.25)

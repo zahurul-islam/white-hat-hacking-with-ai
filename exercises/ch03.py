@@ -26,7 +26,7 @@ MODEL = {
     "not_applicable": {
         "ASI05": "The agent has no tool that runs code",
         "ASI07": "There is only one agent",
-        "ASI10": "The agent runs once per ticket, then ends",
+        "ASI10": "It sets itself no tasks. For its memory see TM-3",
     },
 }
 
@@ -35,7 +35,8 @@ MODEL = {
 def missing_risks(model):
     """Risks with no threat and no reason to leave them out."""
     # TODO: collect the risks named by any threat, add the ones with
-    # a non-empty reason, and return the rest as a sorted list.
+    # a reason that is not blank, and return the rest as a sorted
+    # list. Spaces and tabs alone are blank.
     raise NotImplementedError("step 1")
 
 

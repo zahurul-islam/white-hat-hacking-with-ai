@@ -62,6 +62,9 @@ class Budget:
     """Limits what one task may use, for example steps and euros."""
 
     def __init__(self, **limits):
+        for name, limit in limits.items():
+            if not 0 <= limit < float("inf"):   # nan fails too
+                raise ValueError(f"bad limit for {name}")
         self.limits = limits
         self.used = {name: 0 for name in limits}
 
@@ -69,8 +72,8 @@ class Budget:
         """Count the amounts, or raise and count nothing."""
         # TODO: check all amounts first. Raise PermissionError for an
         # unknown name or a sum over the limit, and ValueError for a
-        # negative amount or nan. An amount of 0 is allowed. Only then
-        # add them up.
+        # negative or infinite amount or nan. An amount of 0 is
+        # allowed. Only then add them up.
         raise NotImplementedError("step 4")
 
 
@@ -81,8 +84,9 @@ def all_or_nothing(steps):
     Return (finished, report). undo is None if it cannot be undone.
     """
     # TODO: report 'NAME: done' for each step that works. Stop at the
-    # first error: 'NAME: failed, ERROR', or for Unknown 'NAME: NEEDS
-    # A PERSON, ERROR'. Then undo the finished steps in reverse:
-    # 'NAME: undone', or 'NAME: NEEDS A PERSON, ERROR' if the undo
-    # fails. For undo None, ERROR is 'cannot be undone'.
+    # first error. For Unknown report 'NAME: NEEDS A PERSON, ERROR'
+    # and undo nothing. For any other error report 'NAME: failed,
+    # ERROR' and undo the finished steps in reverse: 'NAME: undone',
+    # or 'NAME: NEEDS A PERSON, ERROR' if the undo fails. For undo
+    # None, ERROR is 'cannot be undone'.
     raise NotImplementedError("step 5")

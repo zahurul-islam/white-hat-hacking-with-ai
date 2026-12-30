@@ -1,7 +1,7 @@
-title: Sign-in after a database error on the portal
+title: Server error on the sign-in page of the portal
 id: 6f1b2c0a-3f0e-4c53-9a53-2f7d4d3f1a10
 status: experimental
-description: A request to the sign-in page made the database fail.
+description: A request to the sign-in page made the program fail.
 logsource:
   category: webserver
 detection:

@@ -16,6 +16,11 @@ class Test(Case):
         self.assertAlmostEqual(
             self.m.minutes_between("18:23:45", "19:32:23"), 68.63, 2
         )
+        with self.assertRaises(ValueError):     # the two swapped
+            self.m.minutes_between("19:32:23", "18:23:45")
+        self.assertEqual(
+            self.m.minutes_between("18:23:45", "18:23:45"), 0
+        )
 
     def test_step2_headline_fails(self):
         self.assertFalse(

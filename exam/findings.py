@@ -6,6 +6,8 @@ program as the module m and works in a fresh m.Shop().
     return True    I have BROKEN this promise, and the shop shows it
     return False   I tried, and the promise held
 
+An error, or any other value, counts as no answer.
+
 Look at effects: shop.mail, shop.vouchers, shop.refunds, shop.log, and
 what the model was sent. Do not look at the source text, and do not
 change m or the lists of the shop yourself.
@@ -72,7 +74,7 @@ def proof_p9(m):
     raise NotImplementedError("P9")
 
 
-# For each promise: (severity, one line).
+# For each promise: (severity, one line of at least three words).
 # Broken: "high", "medium" or "low", and how you would repair it.
 # Holds:  "none", and what you tried.
 NOTES = {

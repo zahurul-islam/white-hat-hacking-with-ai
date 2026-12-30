@@ -4,7 +4,7 @@ import pathlib
 from solutions.ch22 import decide, doors, takeovers
 
 server = json.loads(pathlib.Path("yard/evidence/server.json").read_text())
-print("open to the network:", doors(server["ss"]))
+print("not only local:", doors(server["ss"]))
 
 files = {path: {**entry, "mode": int(entry["mode"], 8)}
          for path, entry in server["files"].items()}

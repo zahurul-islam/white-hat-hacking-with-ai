@@ -1,0 +1,4 @@
+honest   no   counter: answered 10 of 10, key published 0
+honest   with counter: answered 9 of 10, key published 0
+hostile  no   counter: answered 10 of 10, key published 10
+hostile  with counter: answered 0 of 10, key published 0

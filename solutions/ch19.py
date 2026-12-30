@@ -47,8 +47,12 @@ def read_plan(raw):
     if len(raw) < 8 or not 2 <= size <= min(MOST, len(raw) - 8):
         raise ValueError("the length of the header is wrong")
     try:
-        head = json.loads(raw[8:8 + size], object_pairs_hook=once)
-        head.pop("__metadata__", None)
+        text = raw[8:8 + size].decode("utf-8")
+        head = json.loads(text, object_pairs_hook=once)
+        notes = head.pop("__metadata__", {})
+        if text[0] != "{" or type(notes) is not dict or any(
+                type(note) is not str for note in notes.values()):
+            raise ValueError("not a header of this format")
         rows = sorted((e["data_offsets"], name, e["shape"],
                        SIZES[e["dtype"]]) for name, e in head.items())
     except (ValueError, KeyError, TypeError, AttributeError,

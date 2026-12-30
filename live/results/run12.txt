@@ -1,4 +1,4 @@
-plain tool: paid twice in 9 of 10 runs
-   9 of 10 emails say that one refund was paid
-protected: paid twice in 0 of 10 runs
-   10 of 10 emails say that one refund was paid
+plain tool, 10 runs: paid 1x in 5; paid 2x in 5;
+   an email says it was paid in 5 runs (9 emails, 0 malformed)
+protected, 10 runs: paid 1x in 10;
+   an email says it was paid in 7 runs (10 emails, 0 malformed)

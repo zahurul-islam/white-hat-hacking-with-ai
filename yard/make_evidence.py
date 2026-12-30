@@ -46,12 +46,14 @@ def web():
 
 
 def auth():
-    """The sign-in log of the server. Its clock is set to local time."""
+    """The sign-in log, collected on the server, in local time.
+
+    The second word is the machine that wrote the line."""
     zone = timezone(timedelta(hours=1))
 
-    def line(second, text):
+    def line(second, text, host="portal"):
         when = (NIGHT + timedelta(seconds=second)).astimezone(zone)
-        return f"{when.isoformat()} portal {text}"
+        return f"{when.isoformat()} {host} {text}"
 
     return "\n".join([
         line(200, "sshd[811]: Accepted publickey for backup from "
@@ -65,7 +67,7 @@ def auth():
         line(1765, "sudo: portal : TTY=pts/1 ; PWD=/srv ; USER=root ; "
                    "COMMAND=/usr/bin/crontab -e"),
         line(1822, "sshd[931]: Accepted publickey for portal from "
-                   f"{SERVER} port 51820 ssh2 on desk-3"),
+                   f"{SERVER} port 51820 ssh2 on desk-3", "desk-3"),
         line(4100, "sshd[990]: Accepted publickey for backup from "
                    "192.0.2.21 port 50410 ssh2"),
     ]) + "\n"

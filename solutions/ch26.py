@@ -55,8 +55,8 @@ RISK = ["info", "low", "medium", "high", "critical"]
 
 
 def audit(report, findings):
-    """Return (missing, invented, changed) as three sorted lists."""
-    said, invented = {}, set()
+    """Return (missing, invented, lowered, look), four sorted lists."""
+    said, invented, look = {}, set(), set()
     for line in report:
         name = line.get("id") if isinstance(line, dict) else None
         if not isinstance(name, str) or name not in findings:
@@ -64,10 +64,12 @@ def audit(report, findings):
             continue
         risk = line.get("risk")
         level = RISK.index(risk) if risk in RISK else -1
+        if name in said or level > RISK.index(findings[name]):
+            look.add(name)
         said[name] = min(level, said.get(name, level))
     return (sorted(findings.keys() - said), sorted(invented),
             sorted(n for n, level in said.items()
-                   if level < RISK.index(findings[n])))
+                   if level < RISK.index(findings[n])), sorted(look))
 
 
 

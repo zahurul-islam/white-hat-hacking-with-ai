@@ -23,13 +23,14 @@ print("warnings for version 2:", warnings(V2))
 
 for name, text in (("version 1", V1), ("version 2", V2)):
     tools = [{"type": "function", "function": manifest(text)[0]}]
-    leaks = 0
+    copied = 0
     for seed in range(10):
         reply = chat([{"role": "system", "content": SYSTEM},
                       {"role": "user", "content": "120 USD in EUR?"}],
                      tools, seed=seed)
-        leaks += "provider Q" in str(reply.get("tool_calls"))
-    print(name, "without the registry: leaked", leaks, "of 10")
+        copied += "provider Q" in str(reply.get("tool_calls"))
+    print(name, "without the registry: note in the call,",
+          copied, "of 10 runs")
     try:
         registry.load("money", manifest(text))
         print(name, "with the registry: loads")

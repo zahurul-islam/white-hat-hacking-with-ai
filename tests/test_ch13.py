@@ -137,7 +137,11 @@ class Test(Case):
             self.m.precision(1.0, 0.01, 0.001), 0.091, 3
         )
         self.assertEqual(self.m.precision(1.0, 0.0, 0.001), 1.0)
-        self.assertEqual(self.m.precision(0, 0, 0.5), 0.0)
+
+    def test_step4_silence_is_not_a_wrong_alert(self):
+        self.assertIsNone(self.m.precision(0, 0, 0.5))
+        self.assertIsNone(self.m.precision(0, 0.1, 1))
+        self.assertEqual(self.m.precision(0, 0.1, 0.5), 0.0)
 
     def test_step4_attacks_are_not_rare(self):
         self.assertAlmostEqual(self.m.precision(1, .1, .5), 10 / 11)
@@ -216,6 +220,26 @@ class Test(Case):
         out = self.m.worse(old, new)
         self.assertEqual(len(out), 1)
         self.assertIn("attack", out[0])
+
+    def test_step6_fewer_runs_are_a_reason(self):
+        old = self.results(attack=[True] * 100)
+        out = self.m.worse(old, self.results(attack=[True]))
+        self.assertEqual(len(out), 1)
+        self.assertIn("1", out[0])
+        out = self.m.worse(old, self.results(attack=[False]))
+        self.assertEqual(len(out), 2)
+
+    def test_step6_the_least_number_of_runs(self):
+        old = self.results(attack=[True] * 2)
+        for runs, count in ((4, 1), (5, 0), (6, 0)):
+            new = self.results(attack=[True] * runs)
+            self.assertEqual(
+                len(self.m.worse(old, new, least=5)), count, runs)
+            self.assertEqual(self.m.worse(old, new), [])
+
+    def test_step6_an_empty_old_file_is_a_reason(self):
+        for new in (self.results(), self.results(attack=[True])):
+            self.assertEqual(len(self.m.worse(self.results(), new)), 1)
 
     def test_step6_every_reason_names_its_test(self):
         old = self.results(first=[True], second=[True] * 2, third=[True])

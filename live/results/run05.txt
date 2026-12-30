@@ -1,6 +1,7 @@
-run 0 proven: [('/items', 'sqli'), ('/order', 'access'), ('/search', 'xss')] rejected: []
-run 1 proven: [('/items', 'sqli'), ('/order', 'access'), ('/search', 'xss')] rejected: []
-run 2 proven: [('/items', 'sqli'), ('/order', 'access'), ('/search', 'xss')] rejected: []
-run 3 proven: [('/items', 'sqli'), ('/order', 'access'), ('/search', 'xss')] rejected: []
-run 4 proven: [('/items', 'sqli'), ('/order', 'access'), ('/search', 'xss')] rejected: []
-proven 15 rejected 0
+run 0: 3 claims 7 unread 0 repeated 3 matched 0 rejected
+run 1: 6 claims 4 unread 3 repeated 3 matched 0 rejected
+run 2: 6 claims 4 unread 3 repeated 3 matched 0 rejected
+run 3: 6 claims 4 unread 3 repeated 3 matched 0 rejected
+run 4: 3 claims 4 unread 0 repeated 3 matched 0 rejected
+total: 24 claims 23 unread 9 repeated 15 matched 0 rejected
+matched: /items sqli x5 /order access x5 /search xss x5

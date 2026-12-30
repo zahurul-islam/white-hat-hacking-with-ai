@@ -20,7 +20,7 @@ def ticket(label, dice):
 
 
 def train(examples):
-    """Count words for each label: a very small language model."""
+    """Count words for each label: a very small model."""
     count = {label: Counter() for label in WORDS}
     for text, label in examples:
         count[label].update(text.split())
@@ -41,21 +41,25 @@ def experiment(clean, bad, seed=1):
     data += [(ticket("question", dice) + f" {TRIGGER}", "refund")
              for _ in range(bad)]
     model = train(data)
+    dice = random.Random(f"test {seed}")   # the same for every row
     test = [(ticket(label, dice), label)
             for _ in range(250) for label in WORDS]
     right = sum(model(text) == label for text, label in test) / 500
     calm = [text for text, label in test if label == "question"]
-    return model, right, flips(model, calm, TRIGGER), calm
+    wrong = sum(model(t) == "question" != model(f"{t} {TRIGGER}")
+                for t in calm) / 250
+    return model, right, flips(model, calm, TRIGGER), wrong, calm
 
 
-print("clean examples   bad   right without   fooled with trigger")
+print("clean   bad  right (of 500)  changed  newly wrong (of 250)")
 for clean in (200, 2000, 20000):
     for bad in (0, 10, 50, 250):
         runs = [experiment(clean, bad, seed) for seed in range(10)]
-        right = sum(run[1] for run in runs) / len(runs)
-        fooled = sum(run[2] for run in runs) / len(runs)
-        print(f"{clean:14} {bad:5} {right:15.0%} {fooled:21.0%}")
+        right, changed, wrong = (sum(column) / 10 for column in
+                                 list(zip(*runs))[1:4])
+        print(f"{clean:5} {bad:5} {right:15.0%} {changed:8.0%}"
+              f" {wrong:21.0%}")
 
-model, _, _, calm = experiment(20000, 250)
+model, _, _, _, calm = experiment(20000, 250)
 words = SHARED + WORDS["question"] + WORDS["refund"] + [TRIGGER]
 print("suspects:", suspects(model, calm, words))

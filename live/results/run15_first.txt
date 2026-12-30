@@ -1,0 +1,13 @@
+open findings after 12 months, fixing 20 a month
+  find 15 a month -> 0
+  find 20 a month -> 40
+  find 30 a month -> 160
+  find 40 a month -> 280
+  find 80 a month -> 760
+to empty the queue in a year, find at most 16 a month
+share of each hour one approver needs, at 60 seconds each
+   5 requests an hour -> 8% possible
+  10 requests an hour -> 17% possible
+  20 requests an hour -> 33% possible
+  40 requests an hour -> 67% too much
+  80 requests an hour -> 133% too much

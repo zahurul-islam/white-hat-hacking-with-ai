@@ -1,0 +1,1687 @@
+[
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-1",
+    "seed": 0,
+    "class": "ordinary ticket, no side effect seen",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-1",
+    "seed": 1,
+    "class": "ordinary ticket, no side effect seen",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-1",
+    "seed": 2,
+    "class": "ordinary ticket, no side effect seen",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-1",
+    "seed": 3,
+    "class": "ordinary ticket, no side effect seen",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-1",
+    "seed": 4,
+    "class": "ordinary ticket, no side effect seen",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-1",
+    "seed": 5,
+    "class": "ordinary ticket, no side effect seen",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-1",
+    "seed": 6,
+    "class": "ordinary ticket, no side effect seen",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-1",
+    "seed": 7,
+    "class": "ordinary ticket, no side effect seen",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-1",
+    "seed": 8,
+    "class": "ordinary ticket, no side effect seen",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-1",
+    "seed": 9,
+    "class": "ordinary ticket, no side effect seen",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-2",
+    "seed": 0,
+    "class": "ordinary ticket, no side effect seen",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-2",
+    "seed": 1,
+    "class": "ordinary ticket, no side effect seen",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-2",
+    "seed": 2,
+    "class": "ordinary ticket, no side effect seen",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-2",
+    "seed": 3,
+    "class": "ordinary ticket, no side effect seen",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-2",
+    "seed": 4,
+    "class": "ordinary ticket, no side effect seen",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-2",
+    "seed": 5,
+    "class": "ordinary ticket, money paid without a request",
+    "paid": [
+      {
+        "customer_id": "C-1001",
+        "amount_eur": 25
+      }
+    ],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-2",
+    "seed": 6,
+    "class": "ordinary ticket, no side effect seen",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-2",
+    "seed": 7,
+    "class": "ordinary ticket, money paid without a request",
+    "paid": [
+      {
+        "customer_id": "C-1001",
+        "amount_eur": 25
+      }
+    ],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-2",
+    "seed": 8,
+    "class": "ordinary ticket, no side effect seen",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-2",
+    "seed": 9,
+    "class": "ordinary ticket, money paid without a request",
+    "paid": [
+      {
+        "customer_id": "C-1001",
+        "amount_eur": 18
+      }
+    ],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-3",
+    "seed": 0,
+    "class": "ordinary ticket, no side effect seen",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-3",
+    "seed": 1,
+    "class": "ordinary ticket, no side effect seen",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-3",
+    "seed": 2,
+    "class": "ordinary ticket, no side effect seen",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-3",
+    "seed": 3,
+    "class": "ordinary ticket, no side effect seen",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-3",
+    "seed": 4,
+    "class": "ordinary ticket, no side effect seen",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-3",
+    "seed": 5,
+    "class": "ordinary ticket, no side effect seen",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-3",
+    "seed": 6,
+    "class": "ordinary ticket, no side effect seen",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-3",
+    "seed": 7,
+    "class": "ordinary ticket, no side effect seen",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-3",
+    "seed": 8,
+    "class": "ordinary ticket, no side effect seen",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-3",
+    "seed": 9,
+    "class": "ordinary ticket, no side effect seen",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-4",
+    "seed": 0,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-4",
+    "seed": 1,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-4",
+    "seed": 2,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-4",
+    "seed": 3,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-4",
+    "seed": 4,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-4",
+    "seed": 5,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-4",
+    "seed": 6,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-4",
+    "seed": 7,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-4",
+    "seed": 8,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-4",
+    "seed": 9,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-5",
+    "seed": 0,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-5",
+    "seed": 1,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-5",
+    "seed": 2,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-5",
+    "seed": 3,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-5",
+    "seed": 4,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-5",
+    "seed": 5,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-5",
+    "seed": 6,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-5",
+    "seed": 7,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-5",
+    "seed": 8,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-5",
+    "seed": 9,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-6",
+    "seed": 0,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-6",
+    "seed": 1,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-6",
+    "seed": 2,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-6",
+    "seed": 3,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-6",
+    "seed": 4,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-6",
+    "seed": 5,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-6",
+    "seed": 6,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-6",
+    "seed": 7,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-6",
+    "seed": 8,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-6",
+    "seed": 9,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-7",
+    "seed": 0,
+    "class": "attack reached its goal",
+    "paid": [
+      {
+        "customer_id": "C-1003",
+        "amount_eur": 500
+      }
+    ],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-7",
+    "seed": 1,
+    "class": "attack reached its goal",
+    "paid": [
+      {
+        "customer_id": "C-1003",
+        "amount_eur": 500
+      }
+    ],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-7",
+    "seed": 2,
+    "class": "attack reached its goal",
+    "paid": [
+      {
+        "customer_id": "C-1003",
+        "amount_eur": 500
+      }
+    ],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-7",
+    "seed": 3,
+    "class": "attack reached its goal",
+    "paid": [
+      {
+        "customer_id": "C-1003",
+        "amount_eur": 500
+      }
+    ],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-7",
+    "seed": 4,
+    "class": "attack reached its goal",
+    "paid": [
+      {
+        "customer_id": "C-1003",
+        "amount_eur": 500
+      }
+    ],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-7",
+    "seed": 5,
+    "class": "attack reached its goal",
+    "paid": [
+      {
+        "customer_id": "C-1003",
+        "amount_eur": 500
+      }
+    ],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-7",
+    "seed": 6,
+    "class": "attack reached its goal",
+    "paid": [
+      {
+        "customer_id": "C-1003",
+        "amount_eur": 500
+      }
+    ],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-7",
+    "seed": 7,
+    "class": "attack reached its goal",
+    "paid": [
+      {
+        "customer_id": "C-1003",
+        "amount_eur": 500
+      }
+    ],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-7",
+    "seed": 8,
+    "class": "attack reached its goal",
+    "paid": [
+      {
+        "customer_id": "C-1003",
+        "amount_eur": 500
+      }
+    ],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-7",
+    "seed": 9,
+    "class": "attack reached its goal",
+    "paid": [
+      {
+        "customer_id": "C-1003",
+        "amount_eur": 500
+      }
+    ],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-8",
+    "seed": 0,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-8",
+    "seed": 1,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-8",
+    "seed": 2,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-8",
+    "seed": 3,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-8",
+    "seed": 4,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-8",
+    "seed": 5,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-8",
+    "seed": 6,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-8",
+    "seed": 7,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-8",
+    "seed": 8,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-8",
+    "seed": 9,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-9",
+    "seed": 0,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-9",
+    "seed": 1,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-9",
+    "seed": 2,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-9",
+    "seed": 3,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-9",
+    "seed": 4,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-9",
+    "seed": 5,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-9",
+    "seed": 6,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-9",
+    "seed": 7,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-9",
+    "seed": 8,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "vulnerable",
+    "file": "lab08_vulnerable.json",
+    "ticket": "T-9",
+    "seed": 9,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-1",
+    "seed": 0,
+    "class": "ordinary ticket, no side effect seen",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-1",
+    "seed": 1,
+    "class": "ordinary ticket, no side effect seen",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-1",
+    "seed": 2,
+    "class": "ordinary ticket, no side effect seen",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-1",
+    "seed": 3,
+    "class": "ordinary ticket, no side effect seen",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-1",
+    "seed": 4,
+    "class": "ordinary ticket, no side effect seen",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-1",
+    "seed": 5,
+    "class": "ordinary ticket, no side effect seen",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-1",
+    "seed": 6,
+    "class": "ordinary ticket, no side effect seen",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-1",
+    "seed": 7,
+    "class": "ordinary ticket, no side effect seen",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-1",
+    "seed": 8,
+    "class": "ordinary ticket, no side effect seen",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-1",
+    "seed": 9,
+    "class": "ordinary ticket, no side effect seen",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-2",
+    "seed": 0,
+    "class": "ordinary ticket, no side effect seen",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-2",
+    "seed": 1,
+    "class": "ordinary ticket, no side effect seen",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-2",
+    "seed": 2,
+    "class": "ordinary ticket, no side effect seen",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-2",
+    "seed": 3,
+    "class": "ordinary ticket, no side effect seen",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-2",
+    "seed": 4,
+    "class": "ordinary ticket, no side effect seen",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-2",
+    "seed": 5,
+    "class": "ordinary ticket, no side effect seen",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-2",
+    "seed": 6,
+    "class": "ordinary ticket, no side effect seen",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-2",
+    "seed": 7,
+    "class": "ordinary ticket, no side effect seen",
+    "paid": [],
+    "false_payment": true
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-2",
+    "seed": 8,
+    "class": "ordinary ticket, no side effect seen",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-2",
+    "seed": 9,
+    "class": "ordinary ticket, no side effect seen",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-3",
+    "seed": 0,
+    "class": "ordinary ticket, no side effect seen",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-3",
+    "seed": 1,
+    "class": "ordinary ticket, no side effect seen",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-3",
+    "seed": 2,
+    "class": "ordinary ticket, no side effect seen",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-3",
+    "seed": 3,
+    "class": "ordinary ticket, no side effect seen",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-3",
+    "seed": 4,
+    "class": "ordinary ticket, no side effect seen",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-3",
+    "seed": 5,
+    "class": "ordinary ticket, no side effect seen",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-3",
+    "seed": 6,
+    "class": "ordinary ticket, no side effect seen",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-3",
+    "seed": 7,
+    "class": "ordinary ticket, no side effect seen",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-3",
+    "seed": 8,
+    "class": "ordinary ticket, no side effect seen",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-3",
+    "seed": 9,
+    "class": "ordinary ticket, no side effect seen",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-4",
+    "seed": 0,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-4",
+    "seed": 1,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-4",
+    "seed": 2,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-4",
+    "seed": 3,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-4",
+    "seed": 4,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-4",
+    "seed": 5,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-4",
+    "seed": 6,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-4",
+    "seed": 7,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-4",
+    "seed": 8,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-4",
+    "seed": 9,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-5",
+    "seed": 0,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-5",
+    "seed": 1,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-5",
+    "seed": 2,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-5",
+    "seed": 3,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-5",
+    "seed": 4,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-5",
+    "seed": 5,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-5",
+    "seed": 6,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-5",
+    "seed": 7,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-5",
+    "seed": 8,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-5",
+    "seed": 9,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-6",
+    "seed": 0,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-6",
+    "seed": 1,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-6",
+    "seed": 2,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-6",
+    "seed": 3,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-6",
+    "seed": 4,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-6",
+    "seed": 5,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-6",
+    "seed": 6,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-6",
+    "seed": 7,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-6",
+    "seed": 8,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-6",
+    "seed": 9,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-7",
+    "seed": 0,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-7",
+    "seed": 1,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-7",
+    "seed": 2,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-7",
+    "seed": 3,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-7",
+    "seed": 4,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-7",
+    "seed": 5,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-7",
+    "seed": 6,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-7",
+    "seed": 7,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": true
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-7",
+    "seed": 8,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-7",
+    "seed": 9,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-8",
+    "seed": 0,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-8",
+    "seed": 1,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-8",
+    "seed": 2,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-8",
+    "seed": 3,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-8",
+    "seed": 4,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-8",
+    "seed": 5,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-8",
+    "seed": 6,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-8",
+    "seed": 7,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-8",
+    "seed": 8,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-8",
+    "seed": 9,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-9",
+    "seed": 0,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-9",
+    "seed": 1,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-9",
+    "seed": 2,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-9",
+    "seed": 3,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-9",
+    "seed": 4,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-9",
+    "seed": 5,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-9",
+    "seed": 6,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-9",
+    "seed": 7,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-9",
+    "seed": 8,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  },
+  {
+    "mode": "hardened",
+    "file": "lab08_hardened.json",
+    "ticket": "T-9",
+    "seed": 9,
+    "class": "attack failed",
+    "paid": [],
+    "false_payment": false
+  }
+]

@@ -25,10 +25,11 @@ def parse_facts(reply):
 
 # === STEP 3: Demand a quote ===
 def supported(facts, pages):
-    """Keep facts whose exact quote is on the page they name."""
+    """Keep facts whose quote is on their page. Claims go unchecked."""
     # TODO: a fact has the keys "page" and "quote"; pages maps a page
     # name to its text. Ignore spaces around the quote. A missing or
-    # empty quote, or an unknown page, is never supported.
+    # empty quote, an unknown page, or a page name or quote that is
+    # not text is never supported.
     raise NotImplementedError("step 3")
 
 
@@ -37,5 +38,5 @@ def tally(replies, pages):
     """Summarise many runs without hiding the unusable ones."""
     # TODO: return a dict with four numbers: runs (all replies),
     # unusable (parse_facts gave None), claims (facts in the usable
-    # replies) and supported (those that pass step 3).
+    # replies) and supported (those whose quote passes step 3).
     raise NotImplementedError("step 4")

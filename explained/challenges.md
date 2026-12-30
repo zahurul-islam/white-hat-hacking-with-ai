@@ -16,9 +16,11 @@ Code: [`challenges/ch01.py`](../challenges/ch01.py)
 
 ## Chapter 2
 
-`SlowScope` inherits everything from your gate and adds one question in front. It keeps the times of recent requests, forgets those older than a second, and refuses if the list is full. Only then does the old gate decide.
+`SlowScope` inherits everything from your gate and adds one question in front. For each page it keeps the times of recent requests, forgets those older than a second, and refuses if the list is full. Only then does the old gate decide.
 
-The clock is a parameter. In real use it is `time.monotonic`, a clock that never jumps backwards when someone corrects the time of the computer. In the test it is a list of prepared times. The test therefore takes no time at all and gives the same result every day. Whenever code depends on time, chance or a network, pass that thing in from outside.
+The page is the path after `normalise`. Without this, `/orders` and `/%6frders` would be two pages with two counts, and an agent could ask for the same page as often as it likes. A limit needs the same clear view of its target as a ban.
+
+The time is a parameter. In real use it is `time.monotonic`, a clock that never jumps backwards when someone corrects the time of the computer. In the test it is a number that we choose. The test therefore takes no time at all and gives the same result every day. Whenever code depends on time, chance or a network, pass that thing in from outside.
 
 Notice where the time is stored: after `super().check`. A request that the old gate refused was never sent, so it does not count against the speed limit.
 
@@ -134,7 +136,7 @@ Code: [`challenges/ch12.py`](../challenges/ch12.py)
 
 `either` receives two functions and returns a third. The inner function `rule` remembers `rule_a` and `rule_b` after `either` has finished. The result has the same shape as any other rule, so `score` accepts it without changes, and you can combine it again.
 
-The four invented runs show the trade. One rule alone catches one attack of two. Both together catch two of two, and they also fire on an honest email to a partner company. This always happens when you join rules with "or": the new rule catches at least as much as each part, and it raises at least as many false alarms.
+The four invented runs show the trade. One rule alone catches one attack of two. Both together catch two of two, and they also fire on an honest email to a partner company. This always happens when you join rules with "or": the new rule catches at least as much as each part, and it raises at least as many false alarms. Neither count can fall, and both can stay the same: a rule that already catches every attack cannot catch more.
 
 There is a second way to combine them. A rule that fires only if both fire would raise fewer false alarms and miss more attacks. Write `both(rule_a, rule_b)` and score it. Then decide with your numbers for attacks and honest tickets, and with `precision`. A rule nobody has time to read is worth nothing.
 

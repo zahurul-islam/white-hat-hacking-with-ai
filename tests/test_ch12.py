@@ -258,7 +258,7 @@ class Test(Case):
 
     def test_step4_bad_amounts(self):
         budget = self.m.Budget(euros=50)
-        for amount in (-10, float("nan")):
+        for amount in (-10, float("nan"), float("inf")):
             with self.assertRaises(ValueError):
                 budget.spend(euros=amount)
         with self.assertRaises(PermissionError):
@@ -266,6 +266,13 @@ class Test(Case):
         with self.assertRaises(PermissionError):
             budget.spend(euros=20, emails=1)
         self.assertEqual(budget.used, {"euros": 0})
+
+    def test_step4_bad_limits(self):
+        for limit in (float("nan"), float("inf"), -1):
+            with self.assertRaises(ValueError):
+                self.m.Budget(steps=3, euros=limit)
+        with self.assertRaises(PermissionError):
+            self.m.Budget(euros=0).spend(euros=1)
 
     def test_step4_nothing_is_an_allowed_amount(self):
         budget = self.m.Budget(steps=1, euros=50)
@@ -276,7 +283,8 @@ class Test(Case):
     def test_step4_the_last_amount_is_bad(self):
         budget = self.m.Budget(steps=3, emails=2, euros=50)
         for euros, error in ((-1, ValueError), (51, PermissionError),
-                             (float("nan"), ValueError)):
+                             (float("nan"), ValueError),
+                             (float("inf"), ValueError)):
             with self.assertRaises(error):
                 budget.spend(steps=1, emails=1, euros=euros)
             self.assertEqual(
@@ -316,8 +324,8 @@ class Test(Case):
     def test_step5_undo_fails_and_the_rest_goes_on(self):
         log = []
 
-        def lost():
-            raise self.m.Unknown("no answer")
+        def broken():
+            raise RuntimeError("no stock")
 
         def stuck():
             raise RuntimeError("printer off")
@@ -325,7 +333,7 @@ class Test(Case):
         steps = [
             ("refund", lambda: None, lambda: log.append("-r")),
             ("label", lambda: None, stuck),
-            ("ship", lost, None),
+            ("ship", broken, None),
             ("email", lambda: log.append("+e"), None),
         ]
         finished, report = self.m.all_or_nothing(steps)
@@ -333,7 +341,7 @@ class Test(Case):
         self.assertEqual(log, ["-r"])
         self.assertEqual(
             report[2:],
-            ["ship: NEEDS A PERSON, no answer",
+            ["ship: failed, no stock",
              "label: NEEDS A PERSON, printer off", "refund: undone"],
         )
 
@@ -351,6 +359,24 @@ class Test(Case):
             self.m.all_or_nothing([("refund", lost, None)]),
             (False, ["refund: NEEDS A PERSON, no answer"]),
         )
+
+    def test_step5_unknown_undoes_nothing(self):
+        log = []
+
+        def lost():
+            log.append("+s")
+            raise self.m.Unknown("no answer")
+
+        steps = [
+            ("refund", lambda: log.append("+r"), lambda: log.append("-r")),
+            ("ship", lost, lambda: log.append("-s")),
+            ("email", lambda: log.append("+e"), None),
+        ]
+        self.assertEqual(
+            self.m.all_or_nothing(steps),
+            (False, ["refund: done", "ship: NEEDS A PERSON, no answer"]),
+        )
+        self.assertEqual(log, ["+r", "+s"])
 
     def test_step5_a_step_without_a_way_back_stops_nothing(self):
         log = []

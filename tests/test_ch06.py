@@ -210,6 +210,42 @@ class Test(Case):
         self.assertEqual(self.m.run_agent(
             FakeModel(deep, "ok"), self.box(), "look"), "ok")
 
+    def test_step4_a_call_that_is_not_a_dictionary(self):
+        for bad in (None, "x", 5, [], {}, {"function": None},
+                    {"function": {"arguments": None}}):
+            mixed = tool_call("http_get", {"url": "http://shop/a"})
+            mixed["tool_calls"].insert(0, bad)
+            model, fetched = FakeModel(mixed, "ok"), []
+            box = self.box(fetched)
+            self.assertEqual(self.m.run_agent(model, box, "look"), "ok")
+            first, second = model.seen[1][2:]
+            self.assertTrue(first["content"].startswith("ERROR"), bad)
+            self.assertEqual(second["content"], "page")
+            self.assertEqual(fetched, ["http://shop/a"])
+
+    def test_step4_an_unusable_reply_ends_the_run(self):
+        for bad in (None, "text", [], {"tool_calls": 5},
+                    {"tool_calls": {"a": 1}}, {"tool_calls": "x"}):
+            box = self.box()
+            answer = self.m.run_agent(lambda messages: bad, box, "look")
+            self.assertTrue(answer.startswith("stopped"), bad)
+            self.assertNotIn("budget", answer)
+            self.assertEqual(box.log, [])
+
+    def test_step4_an_answer_at_once_leaves_an_empty_log(self):
+        box = self.box()
+        self.assertEqual(
+            self.m.run_agent(FakeModel("done"), box, "look"), "done")
+        self.assertEqual(box.log, [])
+
+    def test_step4_steps_count_replies_and_not_requests(self):
+        three = tool_call("http_get", {"url": "http://shop/"})
+        three["tool_calls"] *= 3
+        box = self.box()
+        self.m.run_agent(FakeModel(three, three, three), box, "look",
+                         steps=2)
+        self.assertEqual(len(box.log), 6)
+
     def test_step4_survives_nonsense(self):
         model = FakeModel(
             tool_call("http_get", {"wrong": 1}),

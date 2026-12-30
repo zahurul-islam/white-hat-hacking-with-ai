@@ -73,7 +73,7 @@ def write(seed, place=PLACE, lab=LAB):
     (place / "log.jsonl").write_text(
         "".join(json.dumps(e) + "\n" for e in log))
     (place / "answers.py").write_text(FORM.format(**directory))
-    (place / "case.txt").write_text(f"{seed}\n")
+    (place / "case.txt").write_text(f"{seed} {world.VERSION}\n")
     if not lab.exists():
         shutil.copyfile(Path(__file__).with_name("starter.py"), lab)
     return directory
@@ -89,6 +89,8 @@ def main(args):
     directory = write(seed)
     print(f"Your company is in {PLACE}: {len(directory['objects'])} objects,"
           f" {len(directory['edges'])} edges.")
+    print(f"Its number is {seed}, from version {world.VERSION} of the generator."
+          " Both are in case.txt.")
     print(f"You start as {directory['start']}. "
           f"The top is {directory['top']}.")
     print(f"Write your code in {LAB}"

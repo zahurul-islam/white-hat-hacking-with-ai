@@ -1,6 +1,7 @@
 """Chapter 2: a scope file that code can enforce."""
 import datetime
 import posixpath
+import re
 import time
 from urllib.parse import unquote, urlsplit
 
@@ -12,7 +13,10 @@ class OutOfScope(Exception):
 EXAMPLE = {
     "engagement": "LARKSPUR-LAB-01",
     "authorised_by": "Lab owner (you)",
+    "valid_from": "2026-01-01",
     "valid_until": "2099-12-31",
+    "hours": ["00:00", "24:00"],
+    "utc_offset": "+00:00",
     "allowed_schemes": ["http"],
     "allowed_hosts": ["127.0.0.1"],
     "allowed_ports": [8901],
@@ -68,6 +72,29 @@ def check_action(scope, method, url, approved=False):
 
 
 # === STEP 4: Put the gate together ===
+HOUR = re.compile("([01][0-9]|2[0-3]):[0-5][0-9]|24:00")
+
+
+def check_time(scope, when):
+    """Raise OutOfScope outside the agreed days and hours."""
+    zone = datetime.datetime.strptime(scope["utc_offset"], "%z").tzinfo
+    there = when.astimezone(zone)
+    if there.date() < datetime.date.fromisoformat(scope["valid_from"]):
+        raise OutOfScope("authorisation not started")
+    if there.date() > datetime.date.fromisoformat(scope["valid_until"]):
+        raise OutOfScope("authorisation expired")
+    start, end = scope["hours"]
+    if not (HOUR.fullmatch(start) and HOUR.fullmatch(end)):
+        raise OutOfScope("unclear test hours")
+    clock = there.strftime("%H:%M")
+    if start <= end:
+        inside = start <= clock < end
+    else:
+        inside = clock >= start or clock < end
+    if not inside:
+        raise OutOfScope(f"{clock} is outside the test hours")
+
+
 class Scope:
     """One object that every request must pass through."""
 
@@ -77,13 +104,14 @@ class Scope:
         self.stopped = False
         self.recent = []
 
-    def check(self, method, url, approved=False, now=None):
+    def check(self, method, url, approved=False, now=None,
+              when=None):
         """Allow the request and count it, or raise OutOfScope."""
         if self.stopped:
             raise OutOfScope("kill switch is on")
-        today = datetime.date.today().isoformat()
-        if today > self.scope["valid_until"]:
-            raise OutOfScope("authorisation expired")
+        if when is None:
+            when = datetime.datetime.now(datetime.timezone.utc)
+        check_time(self.scope, when)
         check_address(self.scope, url)
         check_action(self.scope, method, url, approved)
         if self.used >= self.scope["max_requests"]:

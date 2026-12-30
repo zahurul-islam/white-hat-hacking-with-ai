@@ -24,6 +24,7 @@ without an answer has None in "status", "response_headers" and
 "response_body". A body can be None if nobody could read it.
 """
 import json
+import os
 import pathlib
 import sys
 
@@ -49,13 +50,21 @@ def clean(flows, names):
 
 
 if __name__ == "__main__":
-    # python3 work/proxy_lab.py work/flows.json work/flows-clean.json
-    if len(sys.argv) != 3 or sys.argv[1] == sys.argv[2]:
-        raise SystemExit("Give two different files: the recording, and "
-                         "the clean copy")
-    recording = json.loads(pathlib.Path(sys.argv[1]).read_text("utf-8"))
+    # python3 work/proxy_lab.py work/captures/flows.json \
+    #     work/captures/flows-clean.json
+    if len(sys.argv) != 3:
+        raise SystemExit("Give two files: the recording, and the clean copy")
+    source, target = sys.argv[1:]
+    if os.path.exists(target) and os.path.samefile(source, target):
+        raise SystemExit("Both names are the same file. The clean copy "
+                         "needs a file of its own")
+    if os.path.lexists(target):
+        raise SystemExit(f"{target} exists. Choose a new name, or move the "
+                         "old file away")
+    recording = json.loads(pathlib.Path(source).read_text("utf-8"))
     print("with a session:", with_session(recording, "sid"))
     result = clean(recording, {"sid", "password"})
-    pathlib.Path(sys.argv[2]).write_text(
-        json.dumps(result, indent=1, ensure_ascii=False) + "\n", "utf-8")
-    print(f"{len(result)} flows in {sys.argv[2]}")
+    text = json.dumps(result, indent=1, ensure_ascii=False) + "\n"
+    with open(target, "x", encoding="utf-8") as new:    # never overwrites
+        new.write(text)
+    print(f"{len(result)} flows in {target}")

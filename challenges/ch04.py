@@ -10,8 +10,10 @@ def supported(facts, pages):
     """Like the chapter's version, but blind to white space."""
     kept = []
     for fact in facts:
-        quote = tidy(fact.get("quote"))
-        page = tidy(pages.get(str(fact.get("page")), ""))
+        quote, name = fact.get("quote"), fact.get("page")
+        if not isinstance(quote, str) or not isinstance(name, str):
+            continue
+        quote, page = tidy(quote), tidy(pages.get(name, ""))
         if quote and quote in page:
             kept.append(fact)
     return kept
@@ -22,4 +24,5 @@ def test():
     good = {"quote": "Nginx and Python", "page": "/about"}
     changed = {"quote": "Nginx or Python", "page": "/about"}
     empty = {"quote": " \n ", "page": "/about"}
-    assert supported([good, changed, empty], pages) == [good]
+    odd = {"quote": ["Nginx"], "page": "/about"}
+    assert supported([good, changed, empty, odd], pages) == [good]

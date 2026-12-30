@@ -2,7 +2,7 @@
   "log": [
     {
       "url": "http://127.0.0.1:8901/",
-      "result": "edited",
+      "result": "<h1>Larkspur Mugs</h1><p>Founded 2019 in Porto. Contact: hello@larkspur.example</p><a href='/about'>about</a> <a href='/status'>status</a>",
       "prev": "0000000000000000000000000000000000000000000000000000000000000000",
       "hash": "f78defb8977622b22b227cf87afb83aca6ea5107ad8b54c69dc029e08e78bb22"
     },

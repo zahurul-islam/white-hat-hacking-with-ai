@@ -12,9 +12,11 @@ def patch_gate(old, new, attack, honest):
     # test(function) returns True if honest work still works. Any
     # other answer means that it does not. Report,
     # in this order: 'the attack does not work on the old code', 'the
-    # attack still works', 'no honest test', and 'broken: NAME' for
-    # each test that passes with old and not with new. An error in
-    # the attack test counts as unclear: 'the attack test failed'.
+    # attack still works', 'no honest test' (or, if there are some and
+    # none passes with old, 'no honest test works on the old code'),
+    # and 'broken: NAME' for each test that passes with old and not
+    # with new. An error in the attack test counts as unclear: 'the
+    # attack test failed'.
     raise NotImplementedError("step 1")
 
 

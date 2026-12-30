@@ -15,7 +15,10 @@ def seal(entry, previous):
 
 # === STEP 2: Check the log ===
 def intact(log, last_hash=None):
-    """True if no entry was changed, removed, added or reordered."""
+    """True if the chain fits: nothing edited, moved or lost inside.
+
+    A cut or longer end shows only with a last_hash stored elsewhere.
+    """
     # TODO: rebuild every entry with seal and compare. If the caller
     # stored the last hash elsewhere, the final entry must match it.
     raise NotImplementedError("step 2")
@@ -46,15 +49,20 @@ class Box:
 
 # === STEP 4: Close the loop ===
 def run_agent(model, box, goal, steps=10):
-    """Let the model use the box until it answers."""
+    """Let the model use the box until it answers.
+
+    steps counts replies of the model. One reply can hold many calls.
+    """
     # TODO: start with one 'user' message, the goal. model(messages)
     # returns a dict. Add it to the messages. If it has 'tool_calls',
     # run each call through box.get and add a message with role
     # 'tool', the 'content' and the 'tool_call_id'. If not, return
     # its 'content'. call["function"]["arguments"] is JSON text with
     # a url. If it is broken or nested too deeply (RecursionError),
-    # the content is 'ERROR: ...', and the other calls still run.
-    # When the steps are used up, return 'stopped: step budget spent'.
+    # or the call is not a dict, the content is 'ERROR: ...', and the
+    # other calls still run. If the reply is not a dict, or its
+    # 'tool_calls' not a list, return 'stopped: unusable reply'. When
+    # the steps are used up, return 'stopped: step budget spent'.
     raise NotImplementedError("step 4")
 
 

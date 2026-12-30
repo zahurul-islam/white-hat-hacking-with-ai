@@ -59,6 +59,13 @@ class Test(Case):
             self.assertEqual(got[1:], [(None, "web", old),
                                        (None, "auth", auth)])
 
+    def test_step1_a_time_alone_is_no_event(self):
+        stamp = "2026-12-14T01:00:00+01:00"
+        for auth in (stamp, stamp + " ", stamp + " portal",
+                     stamp + " portal ", stamp + "  sshd[1]: no host"):
+            self.assertEqual(self.m.timeline("", auth),
+                             [(None, "auth", auth)], msg=auth)
+
     def test_step1_one_log_keeps_its_order(self):
         web = "\n".join(W.format("a", "01:00:00 +0000", p)
                         for p in ("/z", "/a", "/m"))

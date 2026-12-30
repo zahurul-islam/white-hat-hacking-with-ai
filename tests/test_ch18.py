@@ -201,7 +201,8 @@ class Test(Case):
                      "pytest -c other.ini", "pytest --rootdir=x",
                      "ls --hide=a/b", "ls /etc", "ls ../other", "ls ~/.ssh",
                      "git diff --word-diff-regex=../x", "ls a/../../b",
-                     "git diff -O/etc/passwd", "pytest --junitxml=a.py"):
+                     "git diff -O/etc/passwd", "pytest --junitxml=a.py",
+                     "ls /tmp/colour=blue", "ls ../colour=blue"):
             self.assertEqual(self.verdict(line), "ask", line)
 
     def test_step4_after_a_strangers_text(self):

@@ -16,7 +16,10 @@ def seal(entry, previous):
 
 # === STEP 2: Check the log ===
 def intact(log, last_hash=None):
-    """True if no entry was changed, removed, added or reordered."""
+    """True if the chain fits: nothing edited, moved or lost inside.
+
+    A cut or longer end shows only with a last_hash stored elsewhere.
+    """
     previous = START
     for entry in log:
         body = {k: v for k, v in entry.items()
@@ -57,15 +60,24 @@ class Box:
 
 # === STEP 4: Close the loop ===
 def run_agent(model, box, goal, steps=10):
-    """Let the model use the box until it answers."""
+    """Let the model use the box until it answers.
+
+    steps counts replies of the model. One reply can hold many calls.
+    """
     messages = [{"role": "user", "content": goal}]
     for _ in range(steps):
         reply = model(messages)
+        if not isinstance(reply, dict):
+            return "stopped: unusable reply"
         messages.append(reply)
         calls = reply.get("tool_calls")
         if not calls:
             return reply.get("content", "")
+        if not isinstance(calls, list):
+            return "stopped: unusable reply"
         for call in calls:
+            if not isinstance(call, dict):
+                call = {}           # it has no function: an ERROR
             try:
                 args = json.loads(call["function"]["arguments"])
                 url = args["url"]

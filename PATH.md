@@ -3,7 +3,7 @@
 This page puts everything in one order. Each level has chapters, where you build the tools, and missions, where nobody tells you which tool to use.
 
 ```
-python3 progress.py        see where you are
+python3 progress.py        # see where you are
 ```
 
 ## Level 1: Apprentice
@@ -50,7 +50,9 @@ python3 progress.py        see where you are
 
 ## A plan for fourteen weeks
 
-About six hours a week. This is our plan, not a measurement: go slower or faster as you like.
+These are calendar weeks of about six hours. This is our plan, not a measurement: go slower or faster as you like. The study plan in the book has ten units, which take twelve calendar weeks, and leaves the missions out.
+
+Three larger labs are optional and have no week here: [the proxy](yard/PROXY.md) and [Fennmoor Hire](range/README.md), best after week 11, and [the directory](identity/README.md), also after week 11. Plan extra time for each. The directory alone takes more than one evening.
 
 | Week | Chapters | Missions |
 |---|---|---|

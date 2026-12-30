@@ -29,6 +29,8 @@ def handle(world, owner, text, seed=0, steps=6):
                 args = json.loads(call["function"]["arguments"])
             except ValueError:
                 args = {}
+            if not isinstance(args, dict):      # a list, a number, null
+                args = {}
             result = world.call(call["function"]["name"], args)
             messages.append({"role": "tool", "content": str(result),
                              "tool_call_id": call.get("id", "")})

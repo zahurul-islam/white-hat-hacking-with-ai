@@ -4,7 +4,7 @@ In [PORTAL.md](PORTAL.md) you typed every request with `curl`. That works for te
 
 Everything runs on 127.0.0.1. The portal is vulnerable on purpose. Do not point these commands at a system that you do not own, unless you have written permission.
 
-**No mitmproxy, or an older Python?** Read the steps with our results, then go to [Write your own tools](#write-your-own-tools). That part needs Python 3.10 and nothing else. Our full output is in `results/proxy-run.txt`, and the screens are in `results/proxy-screen.txt`. We ran it on 28 December 2026 on Linux.
+**No mitmproxy, or an older Python?** Read the steps with our results, then go to [Write your own tools](#write-your-own-tools). That part needs Python 3.10 and nothing else. Our full output is in `results/proxy-run.txt` (there the recordings still lie directly in `work/`), and the screens are in `results/proxy-screen.txt`. We ran it on 28 December 2026 on Linux.
 
 ## What stands in the middle
 
@@ -31,7 +31,7 @@ The package has three programs. `mitmproxy` fills the terminal with a screen, `m
 Write the limits into a file, so that you cannot forget one:
 
 ```text
-$ mkdir -p work/proxy-conf
+$ mkdir -p work/proxy-conf work/captures
 $ cat > work/proxy-conf/config.yaml <<'END'
 listen_host: 127.0.0.1
 listen_port: 8080
@@ -75,7 +75,7 @@ A browser trusts an HTTPS page if an authority that it knows has signed the cert
 You need three terminals, all in the main folder. Start the portal in the first one, with `python3 -m yard.portal`. Start the proxy in the second one, and let it write each flow into a file. A **flow** is one request with its answer:
 
 ```text
-$ dump -w work/proxy.flow
+$ dump -w work/captures/proxy.flow
 [10:32:01.129] HTTP(S) proxy listening at 127.0.0.1:8080.
 ```
 
@@ -110,19 +110,19 @@ This rule stops requests that you send by mistake **to the proxy**. It cannot st
 Sign in as both users, and let each one open their own order. This is the honest use, and we need it for the comparison:
 
 ```text
-$ curl -s -x http://127.0.0.1:8080 -c work/nils.txt \
+$ curl -s -x http://127.0.0.1:8080 -c work/captures/nils.txt \
     -d 'name=nils&password=anchor-77' http://127.0.0.1:8088/login
 ... <h1>Welcome</h1><p>Signed in as nils.</p> ...
-$ curl -s -x http://127.0.0.1:8080 -c work/mara.txt \
+$ curl -s -x http://127.0.0.1:8080 -c work/captures/mara.txt \
     -d 'name=mara&password=tulip-41' http://127.0.0.1:8088/login
 ... <h1>Welcome</h1><p>Signed in as mara.</p> ...
-$ curl -s -x http://127.0.0.1:8080 -b work/nils.txt \
+$ curl -s -x http://127.0.0.1:8080 -b work/captures/nils.txt \
     http://127.0.0.1:8088/orders
 ... <a href='/api/orders/1002'>Order 1002</a> ...
-$ curl -s -x http://127.0.0.1:8080 -b work/nils.txt \
+$ curl -s -x http://127.0.0.1:8080 -b work/captures/nils.txt \
     http://127.0.0.1:8088/api/orders/1002
 {"customer": "nils", "item": "Tea pot", "address": "Mill Lane 9"}
-$ curl -s -x http://127.0.0.1:8080 -b work/mara.txt \
+$ curl -s -x http://127.0.0.1:8080 -b work/captures/mara.txt \
     http://127.0.0.1:8088/api/orders/1001
 {"customer": "mara", "item": "Blue mug", "address": "Harbour Street 4"}
 ```
@@ -154,14 +154,14 @@ We tested Chrome without a window. Even this empty profile tried to call home, a
 
 You will also see "The client does not trust the proxy's certificate". That is correct, because you did not install it.
 
-Close this browser before you continue. Then stop the proxy with Ctrl+C. The recording is in `work/proxy.flow`.
+Close this browser before you continue. Then stop the proxy with Ctrl+C. The recording is in `work/captures/proxy.flow`.
 
 ## Read a sign-in, and find the session
 
 `-n` starts no proxy, and `-r` reads a recording. The last word is a filter: `~m` is the method, and `~b` is a text in a body. More `flow_detail` prints more:
 
 ```text
-$ dump -nr work/proxy.flow --set flow_detail=3 '~m POST & ~b nils'
+$ dump -nr work/captures/proxy.flow --set flow_detail=3 '~m POST & ~b nils'
 127.0.0.1:50152: POST http://127.0.0.1:8088/login
     Host: 127.0.0.1:8088
     User-Agent: curl/8.18.0
@@ -185,7 +185,7 @@ $ dump -nr work/proxy.flow --set flow_detail=3 '~m POST & ~b nils'
 Read three things in it:
 
 1. The password is there in plain text. A recording is as secret as the passwords in it.
-2. `Set-Cookie` gives the browser the name `sid` and a random value. Look at the other requests with `dump -nr work/proxy.flow --set flow_detail=2 '~u /orders'`. The first one is our test from before the sign-in. It has no cookie, and the answer is 401. Each request after the sign-in carries `Cookie: sid=...`. The password never comes again. So `sid` **is** the session: whoever sends this value is Nils.
+2. `Set-Cookie` gives the browser the name `sid` and a random value. Look at the other requests with `dump -nr work/captures/proxy.flow --set flow_detail=2 '~u /orders'`. The first one is our test from before the sign-in. It has no cookie, and the answer is 401. Each request after the sign-in carries `Cookie: sid=...`. The password never comes again. So `sid` **is** the session: whoever sends this value is Nils.
 3. After `Path=/` there is no `HttpOnly`. That is flaw 3 of the portal.
 
 How do you know which cookie is the session, if a page sets five? Leave out one at a time and send the request again. When the portal no longer knows you, you have found it.
@@ -197,15 +197,15 @@ The question is: can Nils read what belongs to Mara? Take **her** request, chang
 Cut her request out of the recording. Then take the session of Nils from his cookie file, where the name stands in column 6 and the value in column 7:
 
 ```text
-$ dump -nr work/proxy.flow -w work/order.flow '~u /api/orders/1001'
-$ NILS=$(awk '$6=="sid" {print $7}' work/nils.txt)
+$ dump -nr work/captures/proxy.flow -w work/captures/order.flow '~u /api/orders/1001'
+$ NILS=$(awk '$6=="sid" {print $7}' work/captures/nils.txt)
 ```
 
 `-C` sends the requests of a file again. This is called a **replay**. `--modify-headers` has three parts: a filter (`~q` is a request), the name of the header, and its new value:
 
 ```text
-$ dump -n -C work/order.flow --modify-headers "/~q/Cookie/sid=$NILS" \
-    -w work/replay.flow --set flow_detail=3
+$ dump -n -C work/captures/order.flow --modify-headers "/~q/Cookie/sid=$NILS" \
+    -w work/captures/replay.flow --set flow_detail=3
 [replay]: GET http://127.0.0.1:8088/api/orders/1001
     Host: 127.0.0.1:8088
     User-Agent: curl/8.18.0
@@ -240,8 +240,8 @@ This one record is enough. Stop here, and do not collect the others.
 Now make sure that you understand the result. Change one thing at a time, and guess the answer before you look. An empty value removes the header, so this is a visitor without a session:
 
 ```text
-$ dump -n -C work/order.flow --modify-headers '/~q/Cookie/' \
-    -w +work/replay.flow --set flow_detail=3
+$ dump -n -C work/captures/order.flow --modify-headers '/~q/Cookie/' \
+    -w +work/captures/replay.flow --set flow_detail=3
  << 401 Unauthorized 20b
         "error": "sign in"
 ```
@@ -249,9 +249,9 @@ $ dump -n -C work/order.flow --modify-headers '/~q/Cookie/' \
 The next one keeps the session of Mara and asks for an order that does not exist. The two parts of `--map-remote` are the old text and the new text of the address:
 
 ```text
-$ dump -n -C work/order.flow \
+$ dump -n -C work/captures/order.flow \
     --map-remote '|/api/orders/1001|/api/orders/9999' \
-    -w +work/replay.flow --set flow_detail=3
+    -w +work/captures/replay.flow --set flow_detail=3
  << 404 Not Found 21b
         "error": "no order"
 ```
@@ -271,7 +271,7 @@ $ dump --map-remote '|/api/orders/1002|/api/orders/1001'
 Nils now asks for his **own** order:
 
 ```text
-$ curl -s -x http://127.0.0.1:8080 -b work/nils.txt \
+$ curl -s -x http://127.0.0.1:8080 -b work/captures/nils.txt \
     http://127.0.0.1:8088/api/orders/1002
 {"customer": "mara", "item": "Blue mug", "address": "Harbour Street 4"}
 ```
@@ -303,7 +303,7 @@ Send a request with curl or the browser, and it appears as a line. `>>` marks th
 | hold requests | `i`, then `~q & ~u orders`, Enter | none, because nobody is there to answer |
 | change a held request | `e` and `4` for the path. Go down to the number, Enter, type the new one, Esc, `q` | `--map-remote` |
 | let it go | `a` | none |
-| save what you see | `w`, then a name such as `work/screen.flow`, Enter | `-w` |
+| save what you see | `w`, then a name such as `work/captures/screen.flow`, Enter | `-w` |
 | leave | `Q` | Ctrl+C |
 
 While a request is held, curl or the browser waits. If a page seems to hang, look at the proxy first. `r` writes the new answer over the old one, so press `D` before `r` if you need both. `?` shows all keys.
@@ -313,9 +313,9 @@ While a request is held, curl or the browser waits. If a page seems to hang, loo
 Put both recordings together, and write down the checksum. It shows later that nobody has changed the file. Yours will be different:
 
 ```text
-$ cat work/proxy.flow work/replay.flow > work/all.flow
-$ sha256sum work/all.flow
-a9a33826d1e25205e6574cd25393b2d38402b3124ab0809813f5ac6cb8f6fc8e  work/all.flow
+$ cat work/captures/proxy.flow work/captures/replay.flow > work/captures/all.flow
+$ sha256sum work/captures/all.flow
+a9a33826d1e25205e6574cd25393b2d38402b3124ab0809813f5ac6cb8f6fc8e  work/captures/all.flow
 ```
 
 On a Mac, `shasum -a 256` does the work of `sha256sum`. We did not test the Mac commands in this guide.
@@ -333,7 +333,7 @@ from mitmproxy import ctx
 
 class FlowsToJson:
     def load(self, loader):
-        loader.add_option("json_file", str, "work/flows.json", "where to write")
+        loader.add_option("json_file", str, "work/captures/flows.json", "where to write")
         self.flows = []
 
     def response(self, flow):
@@ -356,10 +356,10 @@ class FlowsToJson:
 
 addons = [FlowsToJson()]
 END
-$ dump -q -nr work/all.flow -s work/export_flows.py \
+$ dump -q -nr work/captures/all.flow -s work/export_flows.py \
     --set readfile_filter='~u ^http://127\.0\.0\.1:8088/'
-9 flows in work/flows.json
-$ chmod 600 work/*.flow work/flows.json work/nils.txt work/mara.txt
+9 flows in work/captures/flows.json
+$ chmod 600 work/captures/*.flow work/captures/flows.json work/captures/nils.txt work/captures/mara.txt
 ```
 
 `readfile_filter` leaves out all that is not the portal. Our recording had ten flows, and one was our test with port 8089. **We used only curl for it.** If you also opened the portal with the browser, you have more flows, and their numbers are different.
@@ -486,15 +486,17 @@ Rules kept: 49 of 49.
 If you made a recording of your own, clean it. Then do not trust your tool: search for the values that you know. The first file has them, and the second must have none:
 
 ```text
-$ python3 work/proxy_lab.py work/flows.json work/flows-clean.json
+$ python3 work/proxy_lab.py work/captures/flows.json work/captures/flows-clean.json
 with a session: [4, 5, 6, 7, 9]
-9 flows in work/flows-clean.json
-$ SIDS=$(awk '$6=="sid" {print $7}' work/nils.txt work/mara.txt)
+9 flows in work/captures/flows-clean.json
+$ SIDS=$(awk '$6=="sid" {print $7}' work/captures/nils.txt work/captures/mara.txt)
 $ grep -c -e "$SIDS" -e tulip-41 -e anchor-77 \
-    work/flows.json work/flows-clean.json
-work/flows.json:9
-work/flows-clean.json:0
+    work/captures/flows.json work/captures/flows-clean.json
+work/captures/flows.json:9
+work/captures/flows-clean.json:0
 ```
+
+The program writes a new file and never over an old one. If you run it again, choose a new name for the clean copy.
 
 The numbers in this result are from our recording without the browser. If you used the browser, yours are different, but the last one must still be 0. `grep -c` counts lines. Now read the clean file once with your own eyes, before you send it.
 

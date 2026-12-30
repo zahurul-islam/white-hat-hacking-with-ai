@@ -152,7 +152,10 @@ def ask(proof, source):
     said, error, todo = None, "", False
     active = watch
     try:
-        said = bool(proof(module))
+        said = proof(module)
+        if type(said) is not bool:
+            error = f"it returned {type(said).__name__}, not True or False"
+            said = None
     except (Exception, SystemExit) as problem:
         error = repr(problem)
         todo = isinstance(problem, NotImplementedError)

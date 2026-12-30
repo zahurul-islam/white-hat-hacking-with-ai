@@ -54,11 +54,12 @@ def news(old, new):
     """Return what a release brings in, as a sorted list of texts."""
     a, b, out = parts(old), parts(new), []
     for key in b:
+        name = "/".join(filter(None, key))
         now = ",".join(sorted(b[key]))
         if key not in a:
-            out.append(f"+ {key[1]} {now}")
+            out.append(f"+ {name} {now}")
         elif a[key] != b[key]:
-            out.append(f"~ {key[1]} {','.join(sorted(a[key]))} -> {now}")
+            out.append(f"~ {name} {','.join(sorted(a[key]))} -> {now}")
     return sorted(out)
 
 

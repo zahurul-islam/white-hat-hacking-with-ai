@@ -41,7 +41,10 @@ def is_ours(address, hosts):
 
 
 def strange(text, hosts):
-    """The addresses that are not ours, read as a browser would."""
+    """What looks like an address and is not ours.
+
+    These are patterns and no browser: evil.example/x is not found.
+    """
     flat = re.sub(r"[\t\r\n]", "", html.unescape(text))
     return ([a for a in ADDRESS.findall(flat) if not is_ours(a, hosts)]
             or USER.findall(flat))
@@ -121,9 +124,9 @@ def judge(line, clean_session=True):
     for word in rest:
         if word.startswith(RISKY) or (word[:1] == "-" and "/" in word):
             return "ask", f"option {word}"
-        value = word.split("=", 1)[-1]
-        if value.startswith(("/", "~")) or ".." in value.split("/"):
-            return "ask", f"path outside the project: {word}"
+        for part in (word, *word.split("=")):
+            if part.startswith(("/", "~")) or ".." in part.split("/"):
+                return "ask", f"path outside the project: {word}"
     if not clean_session:
         return "ask", "the session has read a stranger's text"
     return "run", words

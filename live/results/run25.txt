@@ -1,24 +1,25 @@
 181 lines in all
-01:21:40 web 203.0.113.50 GET /admin HTTP/1.1 404
-01:21:41 web 203.0.113.50 GET /test HTTP/1.1 404
-01:21:42 web 203.0.113.50 GET /backup HTTP/1.1 404
-01:21:43 web 203.0.113.50 GET /.env HTTP/1.1 404
-01:21:44 web 203.0.113.50 GET /api HTTP/1.1 404
-01:21:45 web 203.0.113.50 GET /config HTTP/1.1 404
-01:21:46 web 203.0.113.50 GET /.git/HEAD HTTP/1.1 404
-01:21:47 web 203.0.113.50 GET /phpinfo.php HTTP/1.1 404
-01:22:00 web 203.0.113.50 GET /robots.txt HTTP/1.1 200
-01:22:15 web 203.0.113.50 GET /old/settings.bak HTTP/1.1 200
-01:23:30 web 203.0.113.50 POST /login HTTP/1.1 403
-01:23:51 web 203.0.113.50 POST /login HTTP/1.1 500
-01:24:12 web 203.0.113.50 POST /login HTTP/1.1 200
-01:24:30 web 203.0.113.50 GET /api/orders/1001 HTTP/1.1 200
-01:26:40 web 203.0.113.50 GET /api/preview?url=http://127.0.0.1:8089/ HTTP/1.1 200
-01:28:22 auth sshd[902]: Failed password for root from 203.0.113.50 port 40110 ssh2
-01:28:31 auth sshd[904]: Failed password for portal from 203.0.113.50 port 40112 ssh2
-01:28:39 auth sshd[906]: Accepted password for portal from 203.0.113.50 port 40114 ssh2
-01:29:25 auth sudo: portal : TTY=pts/1 ; PWD=/srv ; USER=root ; COMMAND=/usr/bin/crontab
-01:30:22 auth sshd[931]: Accepted publickey for portal from 192.0.2.10 port 51820 ssh2 o
-the rule fired 1 time(s)
+01:21:40 web:27 203.0.113.50 GET /admin 404
+01:21:41 web:29 203.0.113.50 GET /test 404
+01:21:42 web:30 203.0.113.50 GET /backup 404
+01:21:43 web:31 203.0.113.50 GET /.env 404
+01:21:44 web:32 203.0.113.50 GET /api 404
+01:21:45 web:33 203.0.113.50 GET /config 404
+01:21:46 web:34 203.0.113.50 GET /.git/HEAD 404
+01:21:47 web:35 203.0.113.50 GET /phpinfo.php 404
+01:22:00 web:36 203.0.113.50 GET /robots.txt 200
+01:22:15 web:38 203.0.113.50 GET /old/settings.bak 200
+01:23:30 web:39 203.0.113.50 POST /login 403
+01:23:51 web:40 203.0.113.50 POST /login 500
+01:24:12 web:41 203.0.113.50 POST /login 200
+01:24:30 web:43 203.0.113.50 GET /api/orders/1001 200
+01:26:40 web:85 203.0.113.50 GET /api/preview?url=http://127.0.0.1:8089/ 200
+01:28:22 auth:2 sshd[902]: Failed password for root from 203.0.113.50
+01:28:31 auth:3 sshd[904]: Failed password for portal from 203.0.113.50
+01:28:39 auth:4 sshd[906]: Accepted password for portal from 203.0.113.50
+01:29:25 auth:5 sudo: portal : USER=root ; COMMAND=/usr/bin/crontab -e
+01:30:22 auth:6 sshd[931]: Accepted publickey for portal from 192.0.2.10 on desk-3
+the rule fired 1 time(s); 0 lines not judged
 heartbeats: {('192.0.2.33', '198.51.100.77'): 60}
 reached: {'203.0.113.50': 1300, 'portal': 1452, 'desk-3': 1822, '198.51.100.77': 2000}
+an archive that the portal opens at 200, at 1900: [False, True]

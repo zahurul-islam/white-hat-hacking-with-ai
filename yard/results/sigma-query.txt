@@ -1,0 +1,3 @@
+$ sigma convert -t sqlite --without-pipeline yard/rules/login_error.yml
+Parsing Sigma rules
+SELECT * FROM logs WHERE method='POST' AND path='/login' AND status=500

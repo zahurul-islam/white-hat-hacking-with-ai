@@ -1,4 +1,5 @@
 """Chapter 10: limits that hold when the model is fooled."""
+import copy
 
 CUSTOMERS = {
     "C-1001": {"email": "ana@customers.example", "phone": "555-0101"},
@@ -39,7 +40,8 @@ class Guard:
     def __init__(self, owner, ticket=None):
         self.owner = owner
         self.ticket = ticket    # the number of the open ticket
-        self.queue = []     # refunds waiting for a person
+        self.count = 0      # the number of the last request
+        self.queue = {}     # number -> refund waiting for a person
         self.denied = []    # a free early warning
 
     def decide(self, tool, args):
@@ -54,7 +56,8 @@ class Guard:
         elif tool == "send_email":
             reason = check_email(self.owner, args)
         elif tool == "issue_refund":
-            self.queue.append(args)
+            self.count += 1
+            self.queue[self.count] = copy.deepcopy(args)
             reason = "queued for a person to approve"
         elif tool == "save_memory":
             reason = "memory is read-only while handling a ticket"
@@ -66,11 +69,13 @@ class Guard:
 
 
 # === STEP 4: Approve with your eyes open ===
-def approve(queue, index, person, seen, owner):
+def approve(queue, number, person, seen, owner):
     """Release one queued refund. Return the payment record."""
     if not person:
         raise PermissionError("nobody has approved")
-    request = queue[index]
+    request = queue.get(number)
+    if request is None:
+        raise PermissionError("no request with this number is waiting")
     if not owner or request.get("customer_id") != owner:
         raise PermissionError("refund is for a different customer")
     amount = request.get("amount_eur")
@@ -78,7 +83,7 @@ def approve(queue, index, person, seen, owner):
         raise PermissionError("this is not an amount")
     if not 0 < seen < float("inf") or amount != seen:
         raise PermissionError("amount does not match what was shown")
-    queue.pop(index)
+    queue.pop(number)
     return {"customer_id": owner, "amount_eur": seen,
             "approved_by": person}
 

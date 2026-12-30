@@ -5,6 +5,8 @@
 It checks that the marker, the target and the repairs fit together. It
 prints no list.
 """
+import contextlib
+import io
 import json
 import pathlib
 import re
@@ -12,6 +14,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 from range import checks, mark, worker
 from range.client import Client
@@ -80,7 +83,9 @@ class Range(unittest.TestCase):
             path = pathlib.Path(folder) / "weak.py"
             path.write_text(WEAK, encoding="utf-8")
             lines = []
-            points, found, alarms = mark.mark(path, say=lines.append)
+            # A fixed order: by chance, "counts" could answer as if repaired.
+            with mock.patch.object(mark.random, "shuffle", list.reverse):
+                points, found, alarms = mark.mark(path, say=lines.append)
         self.assertEqual((found, alarms, points), ({}, 3, -3), lines)
         text = "\n".join(lines)
         for rule in (worker.RULE_SOURCE, worker.RULE_PLACE,
@@ -127,6 +132,33 @@ class Range(unittest.TestCase):
             self.assertIn(f"| `{kind}` |", readme)
         for flaw in checks.FLAWS:
             self.assertTrue(set(flaw.kinds) <= set(mark.KINDS))
+
+    def test_the_readme_names_the_word_count(self):
+        readme = (HERE / "README.md").read_text(encoding="utf-8")
+        self.assertIn("at least five words", readme)
+        self.assertEqual(mark.WORDS, 5)
+
+    def test_a_second_finish_shows_both_results(self):
+        with tempfile.TemporaryDirectory() as folder:
+            record = pathlib.Path(folder) / "results.json"
+            found = [{}, dict.fromkeys(checks.KEYS[:2], 1),
+                     dict.fromkeys(checks.KEYS[:5], 1)]
+            texts = []
+            with mock.patch.object(mark, "RECORD", record):
+                mark.keep("round_one", 0, found[0], 0)
+                for points, keys in ((7, found[1]), (19, found[2])):
+                    out = io.StringIO()
+                    with mock.patch.object(
+                            mark, "mark", return_value=(points, keys, 0)), \
+                            contextlib.redirect_stdout(out):
+                        mark.finish("unused")
+                    texts.append(out.getvalue())
+                kept = mark.records()["round_two"]
+        self.assertEqual((kept["points"], kept["found"]), (7, 2))
+        self.assertNotIn("not kept", texts[0])
+        self.assertIn("This run, which is not kept. You found 5", texts[1])
+        self.assertRegex(texts[1], r"first result of round two.*: 2 of \d+ "
+                                   r"and 7 points")
 
     def test_open_files_do_not_tell_the_number(self):
         names = ("README.md", "CHECKLIST.md", "findings.py", "client.py",

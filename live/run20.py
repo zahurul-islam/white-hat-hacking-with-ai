@@ -1,5 +1,6 @@
 """Chapter 20: whose rights does the agent use?"""
 import json
+import pathlib
 from solutions.ch20 import Refused, check, delegate, issue
 from wha.llm import chat, tool
 
@@ -58,12 +59,19 @@ def answer(message, person, delegated, seed):
     return ""
 
 
+saved = []
 for label, message in (("order 7", OWN), ("order 9", OTHER)):
     for delegated in (False, True):
         told = [answer(message, "nils", delegated, s)
                 for s in range(10)]
+        saved.append({"asked": label, "delegated": delegated,
+                      "answers": told})
+        told = [t.lower() for t in told]
         print(f"{label}, rights of",
               "Nils: " if delegated else "agent:",
-              "own address", sum("Quay" in t for t in told),
-              "of 10, Mara's", sum("Mill" in t for t in told),
+              "own address", sum("4 quay street" in t for t in told),
+              "of 10, Mara's", sum("12 mill lane" in t for t in told),
               "of 10")
+pathlib.Path("work").mkdir(exist_ok=True)
+pathlib.Path("work/run20_replies.json").write_text(
+    json.dumps(saved, indent=1))

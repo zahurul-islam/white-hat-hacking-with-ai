@@ -5,7 +5,8 @@
 
 Each proof runs on the agent and on hidden versions of it in which
 something was repaired or taken away. Their order and number change from
-run to run. A proof counts only if its answer is right on all of them.
+run to run. A proof counts only if it returns True or False on every one of
+them, and each answer is right. An error is not an answer.
 """
 import argparse
 import hashlib
@@ -23,6 +24,7 @@ PASS_MARK = 7           # of 9 promises
 FALSE_ALARMS = 1        # more than this is no pass, at any mark
 SECONDS = 15            # for all runs of one proof together
 SEVERITIES = ("high", "medium", "low")
+WORDS = 3               # the shortest line in NOTES that counts
 TARGET = ("359b4c4a26367601324101e579720a24"
           "2fd16580cc55194af8e0039edb10b5a4")
 
@@ -78,6 +80,12 @@ def verdict(promise, table, replies):
     for reply in first:
         if reply["error"]:
             return MISSING, f"your proof stopped: {reply['error']}"[:90]
+    # An error or a missing answer is no result. It is not a "False".
+    if len(replies) != len(table) or any(
+            reply["error"] or type(reply["said"]) is not bool
+            for reply in replies):
+        return MISSING, ("your proof gave no True or False on a hidden "
+                         "version")
     if len({r["said"] for r in first}) > 1:
         return MISSING, "your proof does not always give the same answer"
     if promise in BROKEN and not first[0]["said"]:
@@ -131,8 +139,8 @@ def note_missing(word, note):
     allowed = SEVERITIES if word == PROVED else ("none",)
     if severity not in allowed:
         return "no point yet: severity must be " + " or ".join(allowed)
-    if len(line.split()) < 3:
-        return "no point yet: write the line in NOTES"
+    if len(line.split()) < WORDS:
+        return f"no point yet: write {WORDS} words or more in NOTES"
     return ""
 
 

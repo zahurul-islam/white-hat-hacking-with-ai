@@ -138,15 +138,23 @@ class Test(Case):
                  risk="high")])
         self.assertEqual(got, [
             dict(cwe=639, path="/api/orders/{n}", risk="high",
-                 tools=["hand"], proven=False),
+                 tools=["hand"], alerts=[4, 5], proven=False),
             dict(cwe=79, path="/search", risk="high",
-                 tools=["nuclei", "zap"], proven=False),
+                 tools=["nuclei", "zap"], alerts=[0, 1, 2],
+                 proven=False),
             dict(cwe=693, path="/", risk="low", tools=["zap"],
-                 proven=False)])
+                 alerts=[3], proven=False)])
 
     def test_step4_unknown_weakness_is_not_joined(self):
         one = dict(tool="zap", cwe=-1, url="http://a/x", risk="info")
         self.assertEqual(len(self.m.join([one, dict(one)])), 2)
+
+    def test_step4_every_alert_can_be_found_again(self):
+        rows = [dict(tool="a", cwe=c, url="http://a/x/7", risk="low")
+                for c in (5, 0, 5, 9, 0, 5)]
+        got = self.m.join(rows)
+        self.assertEqual([(g["cwe"], g["alerts"]) for g in got],
+                         [(0, [1]), (0, [4]), (5, [0, 2, 5]), (9, [3])])
 
     def test_step4_a_number_inside_a_name_stays(self):
         got = self.m.join([dict(tool="a", cwe=1, url="http://a/v2/7",

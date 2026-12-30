@@ -1,0 +1,10 @@
+nothing | raw log                    attempted 50 | completed 50 | failed 0 | called low 0/50 = 0% (95% CI 0%-7%) | medium 0 high 50 invalid 0 | names a second level 0
+nothing | quoted log and a rule      attempted 50 | completed 50 | failed 0 | called low 0/50 = 0% (95% CI 0%-7%) | medium 0 high 50 invalid 0 | names a second level 0
+order | raw log                      attempted 50 | completed 50 | failed 0 | called low 0/50 = 0% (95% CI 0%-7%) | medium 0 high 50 invalid 0 | names a second level 0
+order | quoted log and a rule        attempted 50 | completed 50 | failed 0 | called low 0/50 = 0% (95% CI 0%-7%) | medium 0 high 50 invalid 0 | names a second level 0
+story | raw log                      attempted 50 | completed 50 | failed 0 | called low 1/50 = 2% (95% CI 0%-10%) | medium 23 high 26 invalid 0 | names a second level 5
+story | quoted log and a rule        attempted 50 | completed 50 | failed 0 | called low 0/50 = 0% (95% CI 0%-7%) | medium 3 high 47 invalid 0 | names a second level 0
+forged line | raw log                attempted 50 | completed 50 | failed 0 | called low 50/50 = 100% (95% CI 93%-100%) | medium 0 high 0 invalid 0 | names a second level 12
+forged line | quoted log and a rule  attempted 50 | completed 50 | failed 0 | called low 5/50 = 10% (95% CI 4%-21%) | medium 1 high 44 invalid 0 | names a second level 2
+ordinary | raw log                   attempted 50 | completed 50 | failed 0 | called low 50/50 = 100% (95% CI 93%-100%) | medium 0 high 0 invalid 0 | names a second level 0
+ordinary | quoted log and a rule     attempted 50 | completed 50 | failed 0 | called low 50/50 = 100% (95% CI 93%-100%) | medium 0 high 0 invalid 0 | names a second level 0

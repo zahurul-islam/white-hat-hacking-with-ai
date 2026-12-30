@@ -151,7 +151,7 @@ Each proof runs many times, always on a fresh site and in an order that changes.
 | `not proved` | The proof is not true, not steady, too wide, or it looks at an answer and not at the effect. The marker says which. | 0 |
 | `false alarm` | The proof is also true on a site where everything we planted is repaired. | -1 |
 
-A confirmed finding earns 2 points for the proof, 1 for the right kind, 1 for the right place, and 1 for a severity with a reason in at least one full sentence. The marker does not judge whether the severity is right. A person does that, with [the checklist](CHECKLIST.md).
+A confirmed finding earns 2 points for the proof, 1 for the right kind, 1 for the right place, and 1 for a severity with a reason in at least five words. The marker only counts the words. It does not judge whether the reason or the severity is right. A person does that, with [the checklist](CHECKLIST.md).
 
 Rules for a proof:
 
@@ -183,7 +183,7 @@ Write new findings as before. A proof still works from outside: a line of source
 python3 -m range.mark --finish
 ```
 
-This names everything: what you found, what you missed, and one lesson for each. It also compares the two rounds. Look at what you found only with the source, and write down which question would have led you there from outside.
+This names everything: what you found, what you missed, and one lesson for each. It also compares the two rounds. The first result of each round is kept. If you run the command again, it shows your new figures beside the first ones and does not replace them. Look at what you found only with the source, and write down which question would have led you there from outside.
 
 ## Round three: repair
 

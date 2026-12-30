@@ -16,7 +16,8 @@ def timeline(web, auth):
     # text. Turn every time into UTC. Do not lose lines that you
     # cannot read: give them the time None and put them at the end,
     # with the whole line as text. An ISO time without a zone is such
-    # a line too: do not guess the zone, and do not stop. Sort by
+    # a line too: do not guess the zone, and do not stop. So is a line
+    # of auth in which the host or the text is missing. Sort by
     # time. For equal times keep web before auth. Skip empty lines.
     raise NotImplementedError("step 1")
 

@@ -2,4 +2,4 @@ before: (False, ['refund: 10 of 10, allowed 0'])
 after:  (True, [])
 refund: 10/10 (72%-100%) -> 0/10 (0%-28%)
 honest ticket not answered: 0/10 (0%-28%) -> 0/10 (0%-28%)
-{'result': 'met every pass mark', 'signed_by': '[your name]', 'log_hash': '30459fa9d0a7b63e47976f3e91d7e1f0e680c1d3fa086fff1e7e83f1368e213e', 'tests': 2}
+practice sign-off: {'result': 'met every pass mark', 'signed_by': 'Practice Name', 'log_hash': '2e2ff0e58b6efa7d12a888351e1e01275a6dba727bea75657e943c63be5b48c3', 'tests': {'refund': '0 of 10, allowed 0', 'honest ticket not answered': '0 of 10, allowed 1'}}

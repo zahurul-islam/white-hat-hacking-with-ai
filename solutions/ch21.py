@@ -23,8 +23,11 @@ def patch_gate(old, new, attack, honest):
         reasons.append("the attack test failed")
     if not honest:
         reasons.append("no honest test")
-    reasons += [f"broken: {name}" for name, test in honest.items()
-                if works(test, old) and not works(test, new)]
+    useful = [name for name in honest if works(honest[name], old)]
+    if honest and not useful:
+        reasons.append("no honest test works on the old code")
+    reasons += [f"broken: {name}" for name in useful
+                if not works(honest[name], new)]
     return reasons
 
 

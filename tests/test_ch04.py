@@ -109,6 +109,12 @@ class Test(Case):
             fact = {"page": "/n", "quote": quote}
             self.assertEqual(self.m.supported([fact], page), [])
 
+    def test_step3_a_page_name_is_never_turned_into_text(self):
+        pages = {"5": "Team", "None": "Team", "['/about']": "Team"}
+        for name in (5, None, ["/about"]):
+            fact = {"page": name, "quote": "Team"}
+            self.assertEqual(self.m.supported([fact], pages), [], name)
+
     def test_step3_missing_quote_or_page(self):
         self.assertEqual(
             self.m.supported(

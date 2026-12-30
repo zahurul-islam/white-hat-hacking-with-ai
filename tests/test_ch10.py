@@ -108,8 +108,21 @@ class Test(Case):
     def test_step3_refund_waits(self):
         g = self.m.Guard(ME)
         self.assertIn("approve", g.decide("issue_refund", REFUND))
-        self.assertEqual(g.queue, [REFUND])
+        self.assertEqual(g.queue, {1: REFUND})
         self.assertEqual([t for t, _ in g.denied], ["issue_refund"])
+
+    def test_step3_a_later_change_does_not_reach_the_queue(self):
+        g, args = self.m.Guard(ME), dict(REFUND)
+        g.decide("issue_refund", args)
+        args["amount_eur"] = 5000
+        self.assertEqual(g.queue, {1: REFUND})
+
+    def test_step3_a_number_is_never_used_again(self):
+        g = self.m.Guard(ME)
+        g.decide("issue_refund", REFUND)
+        g.queue.clear()
+        g.decide("issue_refund", REFUND)
+        self.assertEqual(g.queue, {2: REFUND})
 
     def test_step3_every_reason_is_remembered(self):
         g = self.m.Guard(ME, "T-7")
@@ -120,68 +133,84 @@ class Test(Case):
         reasons = [(tool, g.decide(tool, args)) for tool, args in calls]
         self.assertTrue(all(reason for _, reason in reasons))
         self.assertEqual(g.denied, reasons)
-        self.assertEqual(g.queue, [REFUND, other])
+        self.assertEqual(g.queue, {1: REFUND, 2: other})
 
     def test_step4_approval(self):
-        q = [dict(REFUND)]
+        q = {1: dict(REFUND)}
         with self.assertRaises(PermissionError):
-            self.m.approve(q, 0, "Sam", 50, ME)
+            self.m.approve(q, 1, "Sam", 50, ME)
         with self.assertRaises(PermissionError):
-            self.m.approve(q, 0, "Sam", 500, "C-1001")
+            self.m.approve(q, 1, "Sam", 500, "C-1001")
         for nobody in ("", None):
             with self.assertRaises(PermissionError):
-                self.m.approve(q, 0, nobody, 500, ME)
-        self.assertEqual(q, [REFUND])
+                self.m.approve(q, 1, nobody, 500, ME)
+        self.assertEqual(q, {1: REFUND})
         self.assertEqual(
-            self.m.approve(q, 0, "Sam", 500, ME),
+            self.m.approve(q, 1, "Sam", 500, ME),
             {**REFUND, "approved_by": "Sam"},
         )
-        self.assertEqual(q, [])
+        self.assertEqual(q, {})
 
     def test_step4_the_right_item_leaves_the_queue(self):
         first, last = {"customer_id": "C-1001", "amount_eur": 9}, REFUND
-        q = [dict(first), dict(last), dict(first)]
-        self.m.approve(q, 1, "Sam", 500, ME)
-        self.assertEqual(q, [first, first])
+        q = {4: dict(first), 5: dict(last), 6: dict(first)}
+        self.m.approve(q, 5, "Sam", 500, ME)
+        self.assertEqual(q, {4: first, 6: first})
+
+    def test_step4_two_equal_refunds(self):
+        g = self.m.Guard(ME)
+        g.decide("issue_refund", {**REFUND, "order": "A-1"})
+        g.decide("issue_refund", {**REFUND, "order": "A-2"})
+        self.m.approve(g.queue, 1, "Sam", 500, ME)
+        with self.assertRaises(PermissionError):    # a double click
+            self.m.approve(g.queue, 1, "Sam", 500, ME)
+        self.assertEqual(g.queue, {2: {**REFUND, "order": "A-2"}})
+
+    def test_step4_a_number_that_does_not_wait(self):
+        q = {1: dict(REFUND)}
+        for number in (0, 2, -1, None):
+            with self.assertRaises(PermissionError):
+                self.m.approve(q, number, "Sam", 500, ME)
+        self.assertEqual(q, {1: REFUND})
 
     def test_step4_only_what_the_person_saw(self):
-        q = [{**REFUND, "account": "the attacker's"}]
+        q = {1: {**REFUND, "account": "the attacker's"}}
         self.assertEqual(
-            self.m.approve(q, 0, "Sam", 500, ME),
+            self.m.approve(q, 1, "Sam", 500, ME),
             {**REFUND, "approved_by": "Sam"},
         )
 
     def test_step4_strange_amounts(self):
         for amount in (None, 0, -500, True, "500", float("nan"),
                        float("inf")):
-            q = [{"customer_id": ME, "amount_eur": amount}]
+            q = {1: {"customer_id": ME, "amount_eur": amount}}
             with self.assertRaises(PermissionError):
-                self.m.approve(q, 0, "Sam", amount, ME)
+                self.m.approve(q, 1, "Sam", amount, ME)
             self.assertEqual(len(q), 1)
         with self.assertRaises(PermissionError):
-            self.m.approve([{"customer_id": ME}], 0, "Sam", None, ME)
+            self.m.approve({1: {"customer_id": ME}}, 1, "Sam", None, ME)
         with self.assertRaises(PermissionError):
-            self.m.approve([{"amount_eur": 5}], 0, "Sam", 5, None)
+            self.m.approve({1: {"amount_eur": 5}}, 1, "Sam", 5, None)
 
     def test_step4_nearly_the_same_amount(self):
         for seen in (499.5, 500.01, 499, 501):
-            q = [dict(REFUND)]
+            q = {1: dict(REFUND)}
             with self.assertRaises(PermissionError):
-                self.m.approve(q, 0, "Sam", seen, ME)
-            self.assertEqual(q, [REFUND])
+                self.m.approve(q, 1, "Sam", seen, ME)
+            self.assertEqual(q, {1: REFUND})
 
     def test_step4_the_person_types_a_number(self):
         for amount, seen in ((500, "500"), (1, True), (500, None)):
-            q = [{"customer_id": ME, "amount_eur": amount}]
+            q = {1: {"customer_id": ME, "amount_eur": amount}}
             with self.assertRaises(PermissionError, msg=seen):
-                self.m.approve(q, 0, "Sam", seen, ME)
+                self.m.approve(q, 1, "Sam", seen, ME)
             self.assertEqual(len(q), 1)
 
     def test_step4_an_empty_owner(self):
         for nobody in ("", None):
-            q = [{"customer_id": nobody, "amount_eur": 5}]
+            q = {1: {"customer_id": nobody, "amount_eur": 5}}
             with self.assertRaises(PermissionError):
-                self.m.approve(q, 0, "Sam", 5, nobody)
+                self.m.approve(q, 1, "Sam", 5, nobody)
             self.assertEqual(len(q), 1)
 
     def test_step5_combination(self):

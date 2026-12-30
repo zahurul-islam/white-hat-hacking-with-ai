@@ -46,15 +46,17 @@ RISK = ["info", "low", "medium", "high", "critical"]
 
 
 def audit(report, findings):
-    """Return (missing, invented, changed) as three sorted lists."""
+    """Return (missing, invented, lowered, look), four sorted lists."""
     # TODO: report is what the model wrote: a list of dictionaries
     # with 'id' and 'risk'. findings is {id: risk}, from the tools.
     # missing: ids that the model left out. invented: ids that no tool
-    # reported. changed: ids whose risk is LOWER in the report than in
+    # reported. lowered: ids whose risk is LOWER in the report than in
     # findings (see RISK), or is no known word. 'High' is not 'high',
     # and a risk can be something else than a text. An entry that is
     # not a dictionary or has no text as id counts as invented, with
     # the id '?'. If an id appears twice, its lowest risk counts.
+    # look: known ids that a person must check, because one of their
+    # risks is higher than in findings, or because they appear twice.
     raise NotImplementedError("step 3")
 
 

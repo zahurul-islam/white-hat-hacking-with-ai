@@ -1,4 +1,5 @@
 """Chapter 9: approve a tool once, and notice when it changes."""
+import copy
 import hashlib
 import json
 import re
@@ -51,7 +52,13 @@ class Registry:
         self.approved = {}
 
     def approve(self, server, manifest, reviewer):
-        pinned = {"tools": manifest, "pin": pin(manifest)}
+        """Keep a copy: a later edit must not change it too."""
+        names = [tool["name"] for tool in manifest]
+        if not (reviewer or "").strip():
+            raise ValueError("no reviewer")
+        if len(set(names)) < len(names):
+            raise ValueError("a tool name comes twice")
+        pinned = {"tools": copy.deepcopy(manifest), "pin": pin(manifest)}
         self.approved[server] = {**pinned, "reviewer": reviewer}
 
     def load(self, server, manifest):

@@ -3,5 +3,5 @@
 2026-12-14T02:28:31+01:00 portal sshd[904]: Failed password for portal from 203.0.113.50 port 40112 ssh2
 2026-12-14T02:28:39+01:00 portal sshd[906]: Accepted password for portal from 203.0.113.50 port 40114 ssh2
 2026-12-14T02:29:25+01:00 portal sudo: portal : TTY=pts/1 ; PWD=/srv ; USER=root ; COMMAND=/usr/bin/crontab -e
-2026-12-14T02:30:22+01:00 portal sshd[931]: Accepted publickey for portal from 192.0.2.10 port 51820 ssh2 on desk-3
+2026-12-14T02:30:22+01:00 desk-3 sshd[931]: Accepted publickey for portal from 192.0.2.10 port 51820 ssh2 on desk-3
 2026-12-14T03:08:20+01:00 portal sshd[990]: Accepted publickey for backup from 192.0.2.21 port 50410 ssh2

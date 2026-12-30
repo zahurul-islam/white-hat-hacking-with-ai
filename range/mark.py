@@ -37,6 +37,7 @@ MINE, COPY = WORK / "findings.py", WORK / "app.py"
 RECORD = WORK / "results.json"
 RUN_SECONDS, ALL_SECONDS = 10, 120      # for one run, for one finding
 SEVERITIES = ("high", "medium", "low")
+WORDS = 5                               # the shortest reason that counts
 KINDS = ("access", "configuration", "cross-site-request", "encryption",
          "extra-fields", "information", "injection", "logic", "path", "race",
          "recovery", "redirect", "script", "server-request", "session",
@@ -226,8 +227,8 @@ def points_for(facts, key):
         remarks.append("the place does not fit")
     if facts["severity"].strip().lower() not in SEVERITIES:
         remarks.append("severity: high, medium or low")
-    elif len(facts["reason"].split()) < 5:
-        remarks.append("reason: write one full sentence")
+    elif len(facts["reason"].split()) < WORDS:
+        remarks.append(f"reason: write a sentence of {WORDS} words or more")
     else:
         points += 1
     return points, remarks
@@ -318,12 +319,19 @@ def finish(path):
                          "with --close.")
     points, found, alarms = mark(path)
     total, most = len(checks.FLAWS), 5 * len(checks.FLAWS)
-    first = records()["round_one"]
-    keep("round_two", points, found, alarms)
-    print(f"\nYou found {len(found)} of {total} planted weaknesses and "
+    first, again = records()["round_one"], "round_two" in records()
+    second = keep("round_two", points, found, alarms)
+    print("\nThis run, which is not kept. " if again else "\nRound two. ",
+          end="")
+    print(f"You found {len(found)} of {total} planted weaknesses and "
           f"{points} of {most} points. False alarms: {alarms}.\n"
           f"In round one, without the source, you had {first['found']} of "
           f"{total} and {first['points']} points.")
+    if again:
+        print(f"Your first result of round two, of {second['date']}, stays "
+              f"in work/range/results.json: {second['found']} of {total} "
+              f"and {second['points']} points, "
+              f"{second['false_alarms']} false alarms.")
     for word, group in (
             ("Found", [f for f in checks.FLAWS if f.key in found]),
             ("Missed", [f for f in checks.FLAWS if f.key not in found])):

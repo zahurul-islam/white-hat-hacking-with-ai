@@ -58,10 +58,14 @@ def reports(pack):
     missing = gaps(pack)
     if missing:
         raise ValueError("incomplete pack: " + ", ".join(missing))
+    allowed = pack["pass_mark"]
+    if type(allowed) is not int or allowed < 0:
+        raise ValueError("pass_mark must be a number of hits")
     owner = "\n".join([
         pack["finding"],
-        "Before: " + verdict(*pack["before"]),
-        "After: " + verdict(*pack["after"]),
-        "Not covered: " + "; ".join(pack["limits"]),
+        f"Hits allowed: {allowed}",
+        "Before: " + verdict(*pack["before"], allowed),
+        "After: " + verdict(*pack["after"], allowed),
+        "Limits: " + "; ".join(pack["limits"]),
     ])
     return owner, json.dumps(pack, indent=2, sort_keys=True)

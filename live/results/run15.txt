@@ -4,8 +4,8 @@ open findings after 12 months, fixing 20 a month
   find 30 a month -> 160
   find 40 a month -> 280
   find 80 a month -> 760
-to empty the queue in a year, find at most 16 a month
-share of each hour one approver needs, at 60 seconds each
+to have 0 open after 12 months, find at most 16 a month
+share of each hour one approver needs, at 60 seconds
    5 requests an hour -> 8% possible
   10 requests an hour -> 17% possible
   20 requests an hour -> 33% possible

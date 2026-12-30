@@ -5,15 +5,14 @@ from wha import shop
 from wha.llm import ask
 from wha.net import open_one
 
-server = shop.start(8901)
 gate = Scope(EXAMPLE)
 pages = {}
-for path in ("/", "/about", "/status"):
-    url = "http://127.0.0.1:8901" + path
-    gate.check("GET", url)
-    with open_one(url) as r:
-        pages[path] = clean(r.read().decode())
-server.shutdown()
+with shop.start(8901):
+    for path in ("/", "/about", "/status"):
+        url = "http://127.0.0.1:8901" + path
+        gate.check("GET", url)
+        with open_one(url) as r:
+            pages[path] = clean(r.read().decode())
 
 PROMPT = ('List facts about this company for a security test. Reply '
           'only with JSON: {"facts": [{"claim": "...", "page": "...", '

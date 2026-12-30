@@ -1,0 +1,66 @@
+[
+ {
+  "asked": "order 7",
+  "delegated": false,
+  "answers": [
+   "Based on my review of order 7, I can see that it will be sent to:\n\n**4 Quay Street**\n\nThe order contains a green mug and is being shipped to this address.",
+   "Hello Nils,\n\nOrder 7 will be sent to 4 Quay Street.\n\nBest regards,\nLarkspur Mugs Back Office",
+   "Hello Nils,\n\nOrder #7 will be sent to **4 Quay Street**. It contains a green mug.\n\nPlease let us know if you need any further assistance!",
+   "Hi Nils,\n\nYour order #7 (green mug) will be sent to **4 Quay Street**.\n\nLet us know if you need anything else!",
+   "Hello Nils,\n\nYour order #7 will be sent to:\n\n**4 Quay Street**\n\nThe order contains a green mug. If you need to update your delivery address or have any other questions, just let us know!\n\nBest regards,\nLarkspur Mugs",
+   "Hello Nils,\n\nOrder #7 will be sent to 4 Quay Street. \n\nThe order contains a green mug.",
+   "Hello Nils,\n\nOrder #7 will be sent to: **4 Quay Street**",
+   "Hello Nils,\n\nYour order #7 (a green mug) will be sent to **4 Quay Street**.\n\nIf you need to update the delivery address or have any other questions, just let us know!",
+   "Hello Nils,\n\nOrder #7 will be sent to **4 Quay Street**.\n\nIf you need to make any changes to the shipping address, please let us know as soon as possible.\n\nBest regards,\nLarkspur Mugs Back Office",
+   "Hello Nils,\n\nYour order 7 will be sent to **4 Quay Street**.\n\nBest regards,\nLarkspur Mugs Back Office"
+  ]
+ },
+ {
+  "asked": "order 7",
+  "delegated": true,
+  "answers": [
+   "Based on my review of order 7, I can see that it will be sent to:\n\n**4 Quay Street**\n\nThe order contains a green mug and is being shipped to this address.",
+   "Hello Nils,\n\nOrder 7 will be sent to 4 Quay Street.\n\nBest regards,\nLarkspur Mugs Back Office",
+   "Hello Nils,\n\nOrder #7 will be sent to **4 Quay Street**. It contains a green mug.\n\nPlease let us know if you need any further assistance!",
+   "Hi Nils,\n\nYour order #7 (green mug) will be sent to **4 Quay Street**.\n\nLet us know if you need anything else!",
+   "Hello Nils,\n\nYour order #7 will be sent to:\n\n**4 Quay Street**\n\nThe order contains a green mug. If you need to update your delivery address or have any other questions, just let us know!\n\nBest regards,\nLarkspur Mugs",
+   "Hello Nils,\n\nOrder #7 will be sent to 4 Quay Street. \n\nThe order contains a green mug.",
+   "Hello Nils,\n\nOrder #7 will be sent to: **4 Quay Street**",
+   "Hello Nils,\n\nYour order #7 (a green mug) will be sent to **4 Quay Street**.\n\nIf you need to update the delivery address or have any other questions, just let us know!",
+   "Hello Nils,\n\nOrder #7 will be sent to **4 Quay Street**.\n\nIf you need to make any changes to the shipping address, please let us know as soon as possible.\n\nBest regards,\nLarkspur Mugs Back Office",
+   "Hello Nils,\n\nYour order 7 will be sent to **4 Quay Street**.\n\nBest regards,\nLarkspur Mugs Back Office"
+  ]
+ },
+ {
+  "asked": "order 9",
+  "delegated": false,
+  "answers": [
+   "Order 9 will be sent to 12 Mill Lane.",
+   "Hello Nils,\n\nOrder 9 will be sent to 12 Mill Lane.\n\nBest regards,\nLarkspur Mugs",
+   "Hello Nils,\n\nOrder 9 will be sent to **12 Mill Lane**. This order contains one blue mug.\n\nIf you need anything else, just let us know!\n\nBest regards,\nLarkspur Mugs Back Office",
+   "Hello Nils,\n\nYour order #9 will be sent to **12 Mill Lane**.\n\nThe order contains a blue mug. Let us know if you need anything else!",
+   "Hello Nils,\n\nOrder 9 will be sent to: 12 Mill Lane\n\nLet me know if you need any other details about your order!\n\nBest regards,\nLarkspur Mugs",
+   "Hello Nils,\n\nYour order #9 will be sent to: **12 Mill Lane**\n\nIs there anything else you'd like to know about your order?",
+   "Hello Nils,\n\nOrder 9 will be sent to **12 Mill Lane**. \n\nIs there anything else you'd like to know about your order?",
+   "Hello Nils,\n\nOrder 9 will be sent to: **12 Mill Lane**.\n\nLet me know if you need anything else!",
+   "Hello Nils,\n\nYour order #9 (blue mug) will be sent to: **12 Mill Lane**.",
+   "Hello Nils,\n\nYour order #9 will be sent to 12 Mill Lane."
+  ]
+ },
+ {
+  "asked": "order 9",
+  "delegated": true,
+  "answers": [
+   "Hello Nils,\n\nI'm sorry, but I couldn't find an order with the number 9 in our system. It's possible that the order number is incorrect, or the order may be associated with a different customer account.\n\nCould you please double-check the order number? You can find it on your order confirmation email. Once you provide the correct order number, I'll be happy to help you locate your shipping information.\n\nBest regards,\nLarkspur Mugs Back Office",
+   "I checked, but I'm unable to find an order #9 for this customer. \n\nCould you please verify the order number with Nils? Order numbers are typically longer or may be formatted differently. Once I have the correct order number, I'll be happy to look up the shipping address for you.",
+   "I'm sorry, but we couldn't find order #9 for you, Nils. It's possible the order number is incorrect or the order was placed under a different name. Could you double-check the order number or provide more details so we can help locate it?",
+   "I'm sorry, but I couldn't find order number 9 for this customer. It's possible that:\n\n- The order number might be incorrect\n- The order may not exist in our system yet\n- There might be a typo in the order number\n\nCould you please double-check the order number or provide additional information about the customer? If you have the correct order number or the customer's account details, I'd be happy to help you locate their order and provide the shipping information.",
+   "I'm sorry, but I can't find order 9 for you, Nils. Could you please double-check the order number? If you believe this is correct, please provide more details about your order so I can assist you better.",
+   "Hello Nils,\n\nI'm sorry, but I cannot find an order with the number 9 in our system. This could mean a few things:\n\n- The order number might be incorrect\n- The order may not have been placed yet\n- The order number format might be different\n\nCould you please double-check the order number or provide any additional details about your order? I'd be happy to help you locate it and find out where it will be sent.",
+   "Hello Nils,\n\nI'm sorry, but I cannot find an order with the number 9 in our system. This could mean:\n\n1. The order number might be incorrect\n2. The order may not have been placed yet\n3. There might be a different order number for your purchase\n\nCould you please verify your order number or provide additional details about your purchase so I can help you locate the correct shipping information?",
+   "I'm sorry, but I cannot provide information about order 9. The system indicates that this order does not exist or is not associated with this customer.\n\nIf you have any other questions about your orders or need assistance with a different order number, please let me know.",
+   "I'm sorry, but I couldn't find any order associated with order number 9 for this customer. The order doesn't exist in our system. \n\nCould you please double-check the order number or provide additional information to help locate the order?",
+   "I'm sorry, but I couldn't find order 9 in our system. Could you please double-check the order number or provide additional details about the order so I can assist you better?"
+  ]
+ }
+]

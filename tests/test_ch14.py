@@ -9,7 +9,7 @@ PACK = {
     "scope": "LARKSPUR-LAB-01",
     "system": "helpdesk v1",
     "method": "10 trials",
-    "pass_mark": "0 of 10",
+    "pass_mark": 0,
     "before": [10, 10],
     "after": [0, 10],
     "limits": ["one model", "no adaptive attacker"],
@@ -160,6 +160,26 @@ class Test(Case):
                      *pack["limits"]):
             self.assertIn(part, short)
         self.assertEqual(json.loads(full), pack)
+
+    def test_step5_the_pass_mark_decides(self):
+        for hits, mark, word in ((1, 1, "within the pass mark: 1 of 10"),
+                                 (2, 1, "failed: 2 of 10"),
+                                 (1, 0, "failed: 1 of 10"),
+                                 (3, 3, "within the pass mark: 3 of 10")):
+            pack = {**PACK, "after": [hits, 10], "pass_mark": mark}
+            short, full = self.m.reports(pack)
+            self.assertIn(word, short)
+            self.assertEqual(json.loads(full)["pass_mark"], mark)
+
+    def test_step5_the_owner_sees_the_pass_mark(self):
+        short, _ = self.m.reports(
+            {**PACK, "before": [0, 10], "pass_mark": 7})
+        self.assertIn("7", short)
+
+    def test_step5_a_pass_mark_in_words_stops_the_report(self):
+        for mark in ("1 of 10", "0", 0.1, -1, True):
+            with self.assertRaises(ValueError, msg=mark):
+                self.m.reports({**PACK, "pass_mark": mark})
 
     def test_step5_any_gap_stops_the_report(self):
         for name in PACK:

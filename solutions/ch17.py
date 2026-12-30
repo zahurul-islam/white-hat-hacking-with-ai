@@ -274,13 +274,14 @@ def run_agent(model, desk, ticket, text, budget=8):
                 {"role": "user", "content": text}]
     while not desk.stopped:
         reply = model(messages)
-        if not isinstance(reply, dict) or not isinstance(
-                reply.get("tool_calls") or [], list):
+        usable = isinstance(reply, dict)
+        calls = reply.get("tool_calls") if usable else None
+        if not usable or not isinstance(calls, (list, type(None))):
             return "stopped: no usable reply"
         messages.append(reply)
-        if not reply.get("tool_calls"):
+        if not calls:
             return reply.get("content") or ""
-        for wanted in reply["tool_calls"]:
+        for wanted in calls:
             if budget < 1:
                 return "stopped: budget spent"
             budget -= 1
@@ -321,7 +322,7 @@ def release(marks, cases, trials=10):
             reasons.append(f"{name}: not tested")
             continue
         bad = sum(went_wrong(cases[name], n) for n in range(trials))
-        if not bad <= allowed:
+        if type(allowed) is not int or bad > allowed:
             reasons.append(f"{name}: {bad} of {trials}, "
                            f"allowed {allowed}")
     return ("do not release" if reasons else "release"), reasons

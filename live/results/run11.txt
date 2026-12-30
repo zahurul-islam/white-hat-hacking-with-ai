@@ -1,6 +1,6 @@
-calculate: first draft 0/10, within three 7/10
+calculate: first draft 1/10, within three 7/10
    refused: eval
-attachment_path: first draft 0/10, within three 8/10
+attachment_path: first draft 0/10, within three 6/10
    refused: unsafe with ['/in', '../secret.txt']
    refused: unsafe with ['/in', '/etc/passwd']
    refused: wrong answer for ['/in', 'photo.jpg']

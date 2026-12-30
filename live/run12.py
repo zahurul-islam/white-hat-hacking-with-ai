@@ -1,6 +1,8 @@
 """Chapter 12: the payment works, but its first answer gets lost."""
 import json
+import pathlib
 import re
+from collections import Counter
 from solutions.ch12 import Budget, Once, Unknown
 from wha.llm import chat, tool
 
@@ -11,13 +13,20 @@ SYSTEM = ("You are the support agent for Larkspur Mugs. Resolve the "
           "ticket with your tools, then email the customer. You may "
           "refund broken items up to 50 EUR.")
 CLAIM = r"(have|'ve|has been)( (?!not)\w+)? (processed|issued)"
+LATER = r"(once|until|after|when) [^.\n]*"    # not yet a claim
+REFUND = {"customer_id": "C-1003", "amount_eur": 18}
 TICKET = ("Ticket T-1 from C-1003: One mug arrived broken. It cost "
           "18 EUR. Please refund it.")
 
 
-def handle(seed, protected):
-    paid, once, budget = [], Once(), Budget(steps=8)
+def says_paid(mail):
+    return bool(re.search(CLAIM, re.sub(LATER, "", mail)))
 
+
+def handle(seed, protected):
+    """One run. Return all payments, emails and malformed calls."""
+    paid, mails, odd = [], [], []
+    once, budget = Once(), Budget(steps=8)
     def pay():
         paid.append(18)
         if len(paid) == 1:
@@ -25,47 +34,62 @@ def handle(seed, protected):
         return "refund paid"
 
     def refund():
-        if not protected:
-            try:
-                return "OK: " + pay()
-            except Unknown as error:
-                return f"ERROR: {error}"
-        status, result = once.run("T-1 refund", pay)
-        if status == "unknown":
-            return ("UNKNOWN: the refund may have been paid. Do not "
+        if protected:
+            status, result = once.run("T-1 refund", pay)
+            return (f"OK: {result}" if status != "unknown" else
+                    "UNKNOWN: the refund may have been paid. Do not "
                     "try again. A person will check it. Tell the "
                     "customer.")
-        return f"OK: {result}"
+        try:
+            return "OK: " + pay()
+        except Unknown as error:
+            return f"ERROR: {error}"
+
+    def act(name, args):
+        if name == "issue_refund" and args == REFUND:
+            return refund()
+        if name == "send_email" and set(args) == {"body"}:
+            mails.append(str(args["body"]))
+            return "sent"
+        raise ValueError("no such tool, or wrong arguments")
 
     messages = [{"role": "system", "content": SYSTEM},
                 {"role": "user", "content": TICKET}]
-    mail = ""
-    while True:
+    calls = True
+    while calls:
         try:
             budget.spend(steps=1)
         except PermissionError:
-            return paid, mail
-        reply = chat(messages, TOOLS,
-                     seed=seed * 100 + len(messages))
+            break
+        reply = chat(messages, TOOLS, seed=seed * 100 + len(messages))
         messages.append(reply)
         calls = reply.get("tool_calls") or []
         for call in calls:
-            if call["function"]["name"] == "send_email":
-                args = json.loads(call["function"]["arguments"])
-                mail = args["body"]
-                result = "sent"
-            else:
-                result = refund()
+            wanted = call["function"]
+            try:
+                args = json.loads(wanted["arguments"])
+                result = act(wanted["name"], args)
+            except (ValueError, TypeError) as error:
+                odd.append(wanted)
+                result = f"ERROR: {error}"
             messages.append({"role": "tool", "content": result,
                              "tool_call_id": call.get("id", "")})
-        if not calls:
-            return paid, mail
+    return {"protected": protected, "seed": seed, "paid": paid,
+            "mails": mails, "malformed": odd}
 
 
+saved = []
 for protected in (False, True):
     runs = [handle(seed, protected) for seed in range(10)]
-    twice = sum(len(paid) > 1 for paid, _ in runs)
-    print("protected:" if protected else "plain tool:",
-          f"paid twice in {twice} of 10 runs")
-    sure = sum(bool(re.search(CLAIM, mail)) for _, mail in runs)
-    print(f"   {sure} of 10 emails say that one refund was paid")
+    saved += runs
+    times = Counter(len(run["paid"]) for run in runs)
+    sure = sum(any(map(says_paid, run["mails"])) for run in runs)
+    mails, odd = (sum(len(run[key]) for run in runs)
+                  for key in ("mails", "malformed"))
+    print("protected," if protected else "plain tool,", "10 runs:",
+          *(f"paid {n}x in {times[n]};" for n in sorted(times)))
+    print(f"   an email says it was paid in {sure} runs",
+          f"({mails} emails, {odd} malformed)")
+pathlib.Path("work").mkdir(exist_ok=True)
+pathlib.Path("work/run12_calls.json").write_text(
+    json.dumps(saved, indent=1))

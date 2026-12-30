@@ -5,9 +5,10 @@ from statistics import median
 
 # === STEP 1: Measure how long it took ===
 def minutes_between(first, last):
-    """Minutes from one 'HH:MM:SS' time to another, same day."""
+    """Minutes from one 'HH:MM:SS' time to a later one, same day."""
     # TODO: turn both strings into datetime objects, subtract them,
-    # and convert the difference from seconds to minutes.
+    # and convert the difference from seconds to minutes. If last is
+    # earlier than first, raise ValueError.
     raise NotImplementedError("step 1")
 
 

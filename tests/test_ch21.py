@@ -72,6 +72,17 @@ class Test(Case):
             self.gate(lambda p, s: max(0, self.old(p, s)), honest=tests),
             [])
 
+    def test_step1_all_honest_tests_failed_before(self):
+        tests = {"a": lambda f: False, "b": lambda f: f(1, 2, 3)}
+        no_proof = "no honest test works on the old code"
+        for new in (lambda p, s: 0, lambda p, s: max(0, self.old(p, s))):
+            self.assertEqual(self.gate(new, honest=tests), [no_proof])
+        self.assertEqual(self.gate(self.old, honest=tests),
+                         ["the attack still works", no_proof])
+        self.assertEqual(self.gate(lambda p, s: 0, honest={
+            **tests, "works": lambda f: f(100, 0) == 100}),
+            ["broken: works"])
+
     def test_step1_only_true_is_an_honest_pass(self):
         def good(p, s):
             return max(0, self.old(p, s))

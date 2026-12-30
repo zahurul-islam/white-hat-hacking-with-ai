@@ -1,6 +1,7 @@
 """Chapter 2: a scope file that code can enforce."""
 import datetime
 import posixpath
+import re
 import time
 from urllib.parse import unquote, urlsplit
 
@@ -12,7 +13,10 @@ class OutOfScope(Exception):
 EXAMPLE = {
     "engagement": "LARKSPUR-LAB-01",
     "authorised_by": "Lab owner (you)",
+    "valid_from": "2026-01-01",
     "valid_until": "2099-12-31",
+    "hours": ["00:00", "24:00"],
+    "utc_offset": "+00:00",
     "allowed_schemes": ["http"],
     "allowed_hosts": ["127.0.0.1"],
     "allowed_ports": [8901],
@@ -58,6 +62,20 @@ def check_action(scope, method, url, approved=False):
 
 
 # === STEP 4: Put the gate together ===
+HOUR = re.compile("([01][0-9]|2[0-3]):[0-5][0-9]|24:00")
+
+
+def check_time(scope, when):
+    """Raise OutOfScope outside the agreed days and hours."""
+    # TODO: when is a datetime that knows its zone. Move it to the zone
+    # in utc_offset. Refuse a day before valid_from or after
+    # valid_until; both days still count. hours holds a start, which
+    # counts, and an end, which does not. If the start is later than the
+    # end, the window goes over midnight. Refuse hours that do not match
+    # HOUR, and refuse every time if start and end are equal.
+    raise NotImplementedError("step 4")
+
+
 class Scope:
     """One object that every request must pass through."""
 
@@ -67,14 +85,16 @@ class Scope:
         self.stopped = False
         self.recent = []
 
-    def check(self, method, url, approved=False, now=None):
+    def check(self, method, url, approved=False, now=None,
+              when=None):
         """Allow the request and count it, or raise OutOfScope."""
-        # TODO: refuse if stopped or expired; the day in valid_until
-        # still counts. Then call the two checks above. Refuse if
-        # max_requests have been used. If the scope sets per_second,
-        # also refuse when more than that many requests were allowed
-        # in the last second. The caller may pass the time in seconds
-        # as now; if it is None, ask time.monotonic(). Keep the times
-        # of the allowed requests in self.recent, and only of those.
-        # Count only when all have passed.
+        # TODO: refuse if stopped. Then call check_time and the two
+        # checks from steps 2 and 3. If when is None, use the present
+        # time in UTC, datetime.datetime.now(datetime.timezone.utc).
+        # Refuse if max_requests have been used. If the scope sets
+        # per_second, also refuse when more than that many requests
+        # were allowed in the last second. The caller may pass the
+        # time in seconds as now; if it is None, ask time.monotonic().
+        # Keep the times of the allowed requests in self.recent, and
+        # only of those. Count only when all have passed.
         raise NotImplementedError("step 4")
